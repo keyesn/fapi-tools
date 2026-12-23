@@ -99,6 +99,7 @@ export function ShopUpgradeList({
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
+                  aria-label={`Decrease ${upg.name} level`}
                   disabled={upg.id === 'uniq_main_game' || curLevel <= 0}
                   onClick={() => setUpgradeLevel(upg.id, curLevel - 1)}
                   className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center justify-center disabled:opacity-30 cursor-pointer"
@@ -107,6 +108,7 @@ export function ShopUpgradeList({
                 </button>
                 <input
                   type="number"
+                  aria-label={`${upg.name} level`}
                   value={curLevel}
                   disabled={upg.id === 'uniq_main_game'}
                   onChange={(e) => setUpgradeLevel(upg.id, Number(e.target.value) || 0)}
@@ -114,6 +116,7 @@ export function ShopUpgradeList({
                 />
                 <button
                   type="button"
+                  aria-label={`Increase ${upg.name} level`}
                   disabled={
                     upg.id === 'uniq_main_game' ||
                     (upg.maxLevel !== null && curLevel >= upg.maxLevel)

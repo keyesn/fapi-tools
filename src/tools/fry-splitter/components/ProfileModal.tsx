@@ -3,7 +3,7 @@ import { Copy } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 import { Modal } from '../../../components/ui/Modal';
 import { useToastStore } from '../../../stores/toastStore';
-import { useFrySplitterStore } from '../store/frySplitterStore';
+import { selectPersistedFrySplitterState, useFrySplitterStore } from '../store/frySplitterStore';
 import type { FrySplitterState } from '../types';
 
 interface ProfileModalProps {
@@ -12,40 +12,23 @@ interface ProfileModalProps {
 }
 
 export function ProfileModal({ mode, onClose }: ProfileModalProps) {
-  const store = useFrySplitterStore();
+  const importProfileJson = useFrySplitterStore((s) => s.importProfileJson);
   const showToast = useToastStore((s) => s.showToast);
   const [text, setText] = useState('');
 
   useEffect(() => {
     if (mode === 'export') {
-      const snapshot: FrySplitterState = {
-        availableFriesStr: store.availableFriesStr,
-        strategy: store.strategy,
-        uniqueCapPct: store.uniqueCapPct,
-        saveForAscension: store.saveForAscension,
-        prioritizeAutoPlot: store.prioritizeAutoPlot,
-        levels: store.levels,
-        liveBonuses: store.liveBonuses,
-        saveMeta: store.saveMeta,
-        mainGameBought: store.mainGameBought,
-        mainGamePriorities: store.mainGamePriorities,
-        mainGameFilter: store.mainGameFilter,
-        mainGameSearch: store.mainGameSearch,
-        uniqueWatchlist: store.uniqueWatchlist,
-        customFormulas: store.customFormulas,
-        costOverrides: store.costOverrides,
-        savedFieldMapping: store.savedFieldMapping,
-      };
+      const snapshot = selectPersistedFrySplitterState(useFrySplitterStore.getState());
       setText(JSON.stringify(snapshot, null, 2));
     } else if (mode === 'import') {
       setText('');
     }
-  }, [mode, store]);
+  }, [mode]);
 
   const handleImport = () => {
     try {
       const parsed = JSON.parse(text) as Partial<FrySplitterState>;
-      store.importProfileJson(parsed);
+      importProfileJson(parsed);
       showToast('Profile imported successfully!', '✅');
       onClose();
     } catch {

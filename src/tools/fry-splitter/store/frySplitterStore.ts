@@ -39,6 +39,29 @@ interface FrySplitterActions {
 }
 
 export type FrySplitterStore = FrySplitterState & FrySplitterActions;
+export type PersistedFrySplitterState = Omit<FrySplitterState, 'mainGameSearch'>;
+
+export function selectPersistedFrySplitterState(
+  state: FrySplitterState,
+): PersistedFrySplitterState {
+  return {
+    availableFriesStr: state.availableFriesStr,
+    strategy: state.strategy,
+    uniqueCapPct: state.uniqueCapPct,
+    saveForAscension: state.saveForAscension,
+    prioritizeAutoPlot: state.prioritizeAutoPlot,
+    levels: state.levels,
+    liveBonuses: state.liveBonuses,
+    saveMeta: state.saveMeta,
+    mainGameBought: state.mainGameBought,
+    mainGamePriorities: state.mainGamePriorities,
+    mainGameFilter: state.mainGameFilter,
+    uniqueWatchlist: state.uniqueWatchlist,
+    customFormulas: state.customFormulas,
+    costOverrides: state.costOverrides,
+    savedFieldMapping: state.savedFieldMapping,
+  };
+}
 
 function getInitialState(): FrySplitterState {
   if (typeof window !== 'undefined' && !window.localStorage.getItem(FRY_SPLITTER_STORAGE_KEY)) {
@@ -157,6 +180,7 @@ export const useFrySplitterStore = create<FrySplitterStore>()(
     }),
     {
       name: FRY_SPLITTER_STORAGE_KEY,
+      partialize: (state) => selectPersistedFrySplitterState(state),
     },
   ),
 );

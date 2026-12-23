@@ -20,7 +20,22 @@ export function getMainGameCardPriority(
   return overrides[card.index] ?? card.defaultPriority ?? 'standard';
 }
 
-export function computeAllocationPlan(state: FrySplitterState): AllocationPlan {
+export type OptimizerInputState = Pick<
+  FrySplitterState,
+  | 'availableFriesStr'
+  | 'strategy'
+  | 'uniqueCapPct'
+  | 'saveForAscension'
+  | 'prioritizeAutoPlot'
+  | 'levels'
+  | 'mainGameBought'
+  | 'mainGamePriorities'
+  | 'uniqueWatchlist'
+  | 'customFormulas'
+  | 'costOverrides'
+>;
+
+export function computeAllocationPlan(state: OptimizerInputState): AllocationPlan {
   const totalFries = BigNum.parse(state.availableFriesStr);
   let remaining: BigNumValue = { ...totalFries };
 

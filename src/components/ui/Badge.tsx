@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 import type { TagColor } from '../../data/upgrades';
 
 const COLOR_MAP: Record<TagColor, string> = {
@@ -10,16 +10,15 @@ const COLOR_MAP: Record<TagColor, string> = {
   slate: 'bg-slate-800 text-slate-300 border-slate-700',
 };
 
-interface BadgeProps {
+interface BadgeProps extends ComponentProps<'span'> {
   color?: TagColor;
-  className?: string;
-  children: ReactNode;
 }
 
-export function Badge({ color = 'slate', className = '', children }: BadgeProps) {
+export function Badge({ color = 'slate', className = '', children, ...rest }: BadgeProps) {
   return (
     <span
       className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${COLOR_MAP[color]} ${className}`}
+      {...rest}
     >
       {children}
     </span>

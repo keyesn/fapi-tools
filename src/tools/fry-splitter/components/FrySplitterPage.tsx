@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, RotateCcw, Sliders, Upload } from 'lucide-react';
+import { useShallow } from 'zustand/react/shallow';
 import { Button } from '../../../components/ui/Button';
 import { useSaveStore } from '../../../stores/saveStore';
 import { useToastStore } from '../../../stores/toastStore';
@@ -14,7 +15,23 @@ import { ShopUpgradeList } from './ShopUpgradeList';
 import { SplitSummaryCard } from './SplitSummaryCard';
 
 export function FrySplitterPage() {
-  const store = useFrySplitterStore();
+  const planInput = useFrySplitterStore(
+    useShallow((s) => ({
+      availableFriesStr: s.availableFriesStr,
+      strategy: s.strategy,
+      uniqueCapPct: s.uniqueCapPct,
+      saveForAscension: s.saveForAscension,
+      prioritizeAutoPlot: s.prioritizeAutoPlot,
+      levels: s.levels,
+      mainGameBought: s.mainGameBought,
+      mainGamePriorities: s.mainGamePriorities,
+      uniqueWatchlist: s.uniqueWatchlist,
+      customFormulas: s.customFormulas,
+      costOverrides: s.costOverrides,
+    })),
+  );
+  const applyGlobalSave = useFrySplitterStore((s) => s.applyGlobalSave);
+  const resetToDefaults = useFrySplitterStore((s) => s.resetToDefaults);
   const activeSave = useSaveStore((s) => s.activeSave);
   const showToast = useToastStore((s) => s.showToast);
 
@@ -28,7 +45,7 @@ export function FrySplitterPage() {
   useEffect(() => {
     if (!activeSave || activeSave.importedAt === lastAppliedSaveAt.current) return;
     lastAppliedSaveAt.current = activeSave.importedAt;
-    const res = store.applyGlobalSave(activeSave);
+    const res = applyGlobalSave(activeSave);
     const note =
       res.preservedOverrides + res.scaledOverrides > 0
         ? ` (${res.preservedOverrides} overrides kept, ${res.scaledOverrides} scaled)`
@@ -37,9 +54,9 @@ export function FrySplitterPage() {
       `Synced Fry Splitter: ${res.updatedCount} upgrades & ${res.availableFriesStr} Fries${note}`,
       '🍟',
     );
-  }, [activeSave, store, showToast]);
+  }, [activeSave, applyGlobalSave, showToast]);
 
-  const plan = useMemo(() => computeAllocationPlan(store), [store]);
+  const plan = useMemo(() => computeAllocationPlan(planInput), [planInput]);
 
   return (
     <div className="space-y-6">
@@ -69,7 +86,7 @@ export function FrySplitterPage() {
             size="xs"
             variant="danger"
             onClick={() => {
-              store.resetToDefaults();
+              resetToDefaults();
               showToast('Reset Fry Splitter to default save values', '🔄');
             }}
           >

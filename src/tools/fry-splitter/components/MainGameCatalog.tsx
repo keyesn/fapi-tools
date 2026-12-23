@@ -171,6 +171,7 @@ export function MainGameCatalog({ plan }: MainGameCatalogProps) {
                   </span>
                   <button
                     type="button"
+                    aria-label={`Remove ${w.name}`}
                     onClick={() => removeCustomWatchlistItem(w.id)}
                     className="text-rose-400 hover:text-rose-300 cursor-pointer"
                   >
