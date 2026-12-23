@@ -16,6 +16,12 @@ const FrySplitterPage = lazy(() =>
   })),
 );
 
+const TalentOptimizerPage = lazy(() =>
+  import('./talent-optimizer/components/TalentOptimizerPage').then((m) => ({
+    default: m.TalentOptimizerPage,
+  })),
+);
+
 /**
  * Declarative registry of tools in the FAPI Tools suite.
  * To add a new tool, create src/tools/<tool-name>/ and append one entry here.
@@ -29,5 +35,14 @@ export const TOOLS: readonly FapiToolDefinition[] = [
     path: '/fry-splitter',
     icon: '🍟',
     component: FrySplitterPage,
+  },
+  {
+    id: 'talent-optimizer',
+    name: 'Talent Tree Optimizer',
+    shortName: 'Talent Tree',
+    description: 'Main Class Talent Tree Optimizer & Auto-Talent Buy-Order Generator',
+    path: '/talent-optimizer',
+    icon: '🌳',
+    component: TalentOptimizerPage,
   },
 ];

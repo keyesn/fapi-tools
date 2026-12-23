@@ -34,3 +34,16 @@
 - **last-checked:** 2026-12-09 — negative finding
 - **excerpt:**
   - No public page in `DenysAshikhin/gameplay-planner`, the FAPI Fandom wiki, or Steam guides documented the exact per-level `FarmingShop` cost coefficients or the 133-card `FarmingShopUniqueMainGame` index-to-cost table as of 2026-12-09; `Assembly-CSharp.dll` IL inspection remains the authoritative source for `src/data/` updates.
+
+## Main Class Talent Tree (`BattleTalents`) has 462 nodes, 6 symmetric sectors, and a dynamic T2 point-spent gate
+
+- **source:** Local game binary `Farmer Against Potatoes Idle_Data/Managed/Assembly-CSharp.dll` (`BattleTalents`, `BattleTalentConnexion`, `ClickSpend`, `PointSpentRequiredCalc`) @ `FAPI GameVersion 10562`
+- **tags:** `game data / community`
+- **scope:** `FAPI v10562` (Steam Mono build)
+- **added:** 2026-12-23
+- **last-checked:** pinned
+- **excerpt:**
+  - The Main Class Talent Tree contains 462 nodes across 6 symmetric class sectors (`Farmer`, `Smasher`, `Hoer`, `Harvester`, `Rancher`, `Freeloader`): 342 Small (`Node[1..342]`, 5 pts), 84 Big (`BigNode[1..84]`, 15 pts), and 36 Giant (`GiantNode[1..36]`, 25 pts). Index 0 of each array is a `100` sentinel.
+  - Each class has 2 starting Small nodes (`S1/S2`, `S58/S62`, `S115/S119`, `S172/S176`, `S229/S233`, `S286/S290`) and 2 class-exclusive Ultimate Big nodes (`B4/B7`, `B18/B21`, `B32/B35`, `B46/B49`, `B60/B63`, `B74/B77`), leaving 452 reachable nodes (`3,720` max points) per class.
+  - T2 nodes (`90` Small, `30` Big, `18` Giant) require `TalentPointsInvested >= PointSpentRequired`, where `PointSpentRequired = 500 + 15 * t2SmallBought + 30 * t2BigBought + 50 * t2GiantBought`.
+  - Several `ClickBigNode*` C# method names retain legacy names (e.g., `ClickBigNode3EnhancingChanceUp` sets `CritDmgTitle`, `ClickBigNode11DungeonRewardUp` sets `PetLevelExpTitle`, `ClickBigNode24BoostExpUp` sets `BrewExpTitle`); `TalentTitleText` field assignments are authoritative.
