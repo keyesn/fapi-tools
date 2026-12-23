@@ -27,30 +27,30 @@
   --app-accent-border: #f3ce83;
   --app-accent-bar: #d97706;
 
-  /* Secondary Unique Corner violet accent (light) */
-  --app-unique-bar: #7c3aed;
-  --app-unique-soft: #f3e8ff;
-  --app-unique-text: #6d28d9;
-  --app-unique-border: #d8b4fe;
+  /* Secondary Unique Corner dusty plum accent (light) */
+  --app-unique-bar: #8c567d;
+  --app-unique-soft: #f6edf4;
+  --app-unique-text: #754167;
+  --app-unique-border: #dbc1d4;
 
-  /* Semantic accents (light) */
-  --app-positive-soft: #ecfdf5;
-  --app-positive-hover: #d1fae5;
-  --app-positive-text: #047857;
-  --app-positive-border: #a7f3d0;
+  /* Semantic accents (light) — Earthy Editorial */
+  --app-positive-soft: #edf5ee;
+  --app-positive-hover: #ddece0;
+  --app-positive-text: #3b6b45;
+  --app-positive-border: #bed9c3;
 
-  --app-info-soft: #ecfeff;
-  --app-info-text: #0e7490;
-  --app-info-border: #a5f3fc;
+  --app-info-soft: #eaf4f5;
+  --app-info-text: #2f6d73;
+  --app-info-border: #b7d9dc;
 
-  --app-danger-soft: #fff1f2;
-  --app-danger-hover: #ffe4e6;
-  --app-danger-text: #be123c;
-  --app-danger-border: #fecdd3;
+  --app-danger-soft: #fbefee;
+  --app-danger-hover: #f5dfdd;
+  --app-danger-text: #a63f35;
+  --app-danger-border: #e8c1bd;
 
-  --app-milestone-soft: #fdf4ff;
-  --app-milestone-text: #a21caf;
-  --app-milestone-border: #f0abfc;
+  --app-milestone-soft: #faf0e8;
+  --app-milestone-text: #9e4b28;
+  --app-milestone-border: #e6c3ae;
 
   /* Overlay & scrollbars */
   --app-scrim: rgba(28, 25, 23, 0.48);
@@ -84,30 +84,30 @@
   --app-accent-border: rgba(217, 155, 56, 0.34);
   --app-accent-bar: #d99b38;
 
-  /* Secondary Unique Corner violet accent (dark) */
-  --app-unique-bar: #9f7aea;
-  --app-unique-soft: rgba(159, 122, 234, 0.15);
-  --app-unique-text: #c4b5fd;
-  --app-unique-border: rgba(159, 122, 234, 0.35);
+  /* Secondary Unique Corner dusty plum accent (dark) */
+  --app-unique-bar: #b07aa1;
+  --app-unique-soft: rgba(176, 122, 161, 0.15);
+  --app-unique-text: #d4a8c7;
+  --app-unique-border: rgba(176, 122, 161, 0.36);
 
-  /* Semantic accents (dark) */
-  --app-positive-soft: rgba(52, 211, 153, 0.12);
-  --app-positive-hover: rgba(52, 211, 153, 0.2);
-  --app-positive-text: #6ee7b7;
-  --app-positive-border: rgba(52, 211, 153, 0.32);
+  /* Semantic accents (dark) — Earthy Editorial */
+  --app-positive-soft: rgba(122, 173, 130, 0.14);
+  --app-positive-hover: rgba(122, 173, 130, 0.22);
+  --app-positive-text: #94c19a;
+  --app-positive-border: rgba(122, 173, 130, 0.34);
 
-  --app-info-soft: rgba(56, 189, 248, 0.12);
-  --app-info-text: #7dd3fc;
-  --app-info-border: rgba(56, 189, 248, 0.3);
+  --app-info-soft: rgba(105, 166, 173, 0.14);
+  --app-info-text: #87bcc2;
+  --app-info-border: rgba(105, 166, 173, 0.34);
 
-  --app-danger-soft: rgba(244, 63, 94, 0.13);
-  --app-danger-hover: rgba(244, 63, 94, 0.22);
-  --app-danger-text: #fda4af;
-  --app-danger-border: rgba(244, 63, 94, 0.32);
+  --app-danger-soft: rgba(212, 108, 96, 0.15);
+  --app-danger-hover: rgba(212, 108, 96, 0.24);
+  --app-danger-text: #e3968c;
+  --app-danger-border: rgba(212, 108, 96, 0.35);
 
-  --app-milestone-soft: rgba(217, 70, 239, 0.14);
-  --app-milestone-text: #f0abfc;
-  --app-milestone-border: rgba(217, 70, 239, 0.34);
+  --app-milestone-soft: rgba(214, 134, 92, 0.15);
+  --app-milestone-text: #e4a481;
+  --app-milestone-border: rgba(214, 134, 92, 0.36);
 
   /* Overlay & scrollbars */
   --app-scrim: rgba(12, 11, 10, 0.72);

@@ -2,11 +2,16 @@ import { useMemo, useState } from 'react';
 import { Plus, Search, Trash2 } from 'lucide-react';
 import { BigNum } from '../../../core/bignum/bigNum';
 import { Button } from '../../../components/ui/Button';
-import { UNIQUE_MAIN_GAME_CATALOG, type WatchlistPriority } from '../../../data/mainGameCards';
+import {
+  MAIN_GAME_TYPES,
+  UNIQUE_MAIN_GAME_CATALOG,
+  type WatchlistPriority,
+} from '../../../data/mainGameCards';
 import { WATCHLIST_PRIORITIES } from '../../../data/upgrades';
 import { getMainGameCardPriority } from '../engine/optimizer';
 import { useFrySplitterStore } from '../store/frySplitterStore';
 import type { AllocationPlan, MainGameFilter } from '../types';
+import { getUpgradeIcon } from './upgradeIcons';
 
 interface MainGameCatalogProps {
   plan: AllocationPlan;
@@ -196,6 +201,8 @@ export function MainGameCatalog({ plan }: MainGameCatalogProps) {
             const prio = getMainGameCardPriority(card, mainGamePriorities);
             const isRec = recommendedIndices.has(card.index);
             const prioMeta = WATCHLIST_PRIORITIES[prio];
+            const Icon = getUpgradeIcon(`mg_${card.index}`, card.type);
+            const baseLabel = MAIN_GAME_TYPES[card.type]?.label ?? card.name;
 
             return (
               <div
@@ -214,10 +221,18 @@ export function MainGameCatalog({ plan }: MainGameCatalogProps) {
                       type="checkbox"
                       checked={isBought}
                       onChange={() => toggleMainGameBought(card.index)}
-                      className="mt-0.5 accent-unique-bar"
+                      className="mt-1 accent-unique-bar"
                     />
+                    <span className="w-7 h-7 rounded-md bg-unique-soft border border-unique-border text-unique-text flex items-center justify-center shrink-0">
+                      <Icon className="w-3.5 h-3.5" />
+                    </span>
                     <div className="min-w-0">
-                      <div className="text-[13px] font-semibold text-ink truncate">{card.name}</div>
+                      <div className="text-[13px] font-semibold text-ink truncate">
+                        {baseLabel}{' '}
+                        <span className="font-mono tabular-nums text-xs font-normal text-ink-muted">
+                          {card.tierNum}/{card.tierTotal}
+                        </span>
+                      </div>
                       <div className="text-xs text-ink-muted truncate">{card.effect}</div>
                     </div>
                   </label>

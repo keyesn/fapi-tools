@@ -42,10 +42,7 @@ export function AppShell() {
               </div>
             </div>
 
-            <nav
-              aria-label="Tools"
-              className="flex items-center gap-1 border-l border-border pl-4"
-            >
+            <nav aria-label="Tools" className="flex items-center gap-1 border-l border-border pl-4">
               {TOOLS.map((tool) => (
                 <NavLink
                   key={tool.id}

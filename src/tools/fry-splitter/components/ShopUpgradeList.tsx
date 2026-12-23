@@ -5,6 +5,7 @@ import { DEFAULT_UPGRADES, type ShopKind } from '../../../data/upgrades';
 import { getUpgradeNextCost, getUpgradeTierBonus } from '../engine/costFormula';
 import { useFrySplitterStore } from '../store/frySplitterStore';
 import type { AllocationPlan } from '../types';
+import { getUpgradeIcon } from './upgradeIcons';
 
 interface ShopUpgradeListProps {
   shop: ShopKind;
@@ -46,6 +47,7 @@ export function ShopUpgradeList({
           const planStep = plan.steps.find((s) => s.id === upg.id);
           const hasOverride = Boolean(costOverrides[upg.id]);
           const liveBonus = liveBonuses[upg.id];
+          const Icon = getUpgradeIcon(upg.id);
 
           return (
             <div
@@ -54,44 +56,55 @@ export function ShopUpgradeList({
                 planStep ? 'bg-accent-soft/45' : ''
               }`}
             >
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm font-semibold text-ink">{upg.name}</span>
-                  <Badge color={upg.tagColor}>{upg.tag}</Badge>
-                  {liveBonus && (
-                    <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded-md bg-surface-subtle text-positive-text border border-border font-medium">
-                      ×{liveBonus}
-                    </span>
-                  )}
-                  {planStep && (
-                    <span className="text-[11px] font-mono tabular-nums font-semibold px-1.5 py-0.5 rounded-md bg-accent-soft text-accent-text border border-accent-border">
-                      Buy +{planStep.count}
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-ink-muted leading-relaxed">{upg.desc}</p>
-                <div className="flex items-center gap-3 text-xs font-mono tabular-nums pt-0.5">
-                  <span className="text-ink-muted">
-                    Next:{' '}
-                    <strong className={hasOverride ? 'text-info-text' : 'text-accent-text'}>
-                      {nextCost ? BigNum.format(nextCost) : 'MAX / Catalog'}
-                    </strong>
-                    {nextTierBonus && (
-                      <span className="text-positive-text ml-1 font-medium">
-                        ({nextTierBonus === 'POW' ? 'POW' : `×${nextTierBonus}`})
+              <div className="min-w-0 flex-1 flex items-start gap-3">
+                <span
+                  className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${
+                    shop === 'unique'
+                      ? 'bg-unique-soft border-unique-border text-unique-text'
+                      : 'bg-accent-soft border-accent-border text-accent-text'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                </span>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-sm font-semibold text-ink">{upg.name}</span>
+                    <Badge color={upg.tagColor}>{upg.tag}</Badge>
+                    {liveBonus && (
+                      <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded-md bg-surface-subtle text-positive-text border border-border font-medium">
+                        ×{liveBonus}
                       </span>
                     )}
-                  </span>
-                  {upg.id !== 'uniq_main_game' && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenCostOverride(upg.id)}
-                      className="text-xs font-sans text-ink-muted hover:text-accent-text inline-flex items-center gap-1 cursor-pointer transition"
-                    >
-                      <SlidersHorizontal className="w-3 h-3" />
-                      {hasOverride ? 'Override Active' : 'Set Cost'}
-                    </button>
-                  )}
+                    {planStep && (
+                      <span className="text-[11px] font-mono tabular-nums font-semibold px-1.5 py-0.5 rounded-md bg-accent-soft text-accent-text border border-accent-border">
+                        Buy +{planStep.count}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-ink-muted leading-relaxed">{upg.desc}</p>
+                  <div className="flex items-center gap-3 text-xs font-mono tabular-nums pt-0.5">
+                    <span className="text-ink-muted">
+                      Next:{' '}
+                      <strong className={hasOverride ? 'text-info-text' : 'text-accent-text'}>
+                        {nextCost ? BigNum.format(nextCost) : 'MAX / Catalog'}
+                      </strong>
+                      {nextTierBonus && (
+                        <span className="text-positive-text ml-1 font-medium">
+                          ({nextTierBonus === 'POW' ? 'POW' : `×${nextTierBonus}`})
+                        </span>
+                      )}
+                    </span>
+                    {upg.id !== 'uniq_main_game' && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenCostOverride(upg.id)}
+                        className="text-xs font-sans text-ink-muted hover:text-accent-text inline-flex items-center gap-1 cursor-pointer transition"
+                      >
+                        <SlidersHorizontal className="w-3 h-3" />
+                        {hasOverride ? 'Override Active' : 'Set Cost'}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
 

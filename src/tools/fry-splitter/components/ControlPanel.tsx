@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, SlidersHorizontal } from 'lucide-react';
 import { BigNum } from '../../../core/bignum/bigNum';
 import { useFrySplitterStore } from '../store/frySplitterStore';
 
@@ -15,124 +17,174 @@ export function ControlPanel() {
   const setSaveForAscension = useFrySplitterStore((s) => s.setSaveForAscension);
   const setPrioritizeAutoPlot = useFrySplitterStore((s) => s.setPrioritizeAutoPlot);
 
+  const [optionsOpen, setOptionsOpen] = useState(false);
+
   const parsedFries = BigNum.parse(availableFriesStr);
+  const activeOptionsCount = (saveForAscension ? 1 : 0) + (prioritizeAutoPlot ? 1 : 0);
 
   return (
-    <div className="lg:col-span-5 rounded-2xl border border-border bg-surface p-5 shadow-xs space-y-5">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-ink">Inputs &amp; Strategy</h2>
-        <span className="text-xs font-mono tabular-nums text-ink-muted">
-          Lifetime: {saveMeta.totalFries} • P{saveMeta.farmingPrestiges}
-        </span>
-      </div>
-
-      {/* Available Fries Input */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
-          <label htmlFor="friesInput" className="text-[13px] font-medium text-ink-secondary">
-            Available Fries Budget
+    <div className="rounded-2xl border border-border bg-surface shadow-xs overflow-hidden">
+      {/* Primary Slim Control Row */}
+      <div className="px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+        {/* Available Fries Budget */}
+        <div className="flex items-center gap-2.5 min-w-[230px] flex-1 sm:flex-initial">
+          <label
+            htmlFor="friesInput"
+            className="text-xs font-medium text-ink-muted whitespace-nowrap"
+          >
+            Fries
           </label>
-          <span className="text-xs font-mono tabular-nums text-accent-text font-medium">
-            Parsed: {BigNum.format(parsedFries)}
+          <div className="relative flex-1 sm:w-44">
+            <input
+              id="friesInput"
+              type="text"
+              value={availableFriesStr}
+              onChange={(e) => setAvailableFriesStr(e.target.value)}
+              placeholder="e.g. 2.17e19"
+              className="w-full rounded-lg bg-surface-subtle border border-border-strong focus:border-accent focus:outline-none px-3 py-1.5 text-sm font-mono tabular-nums font-semibold text-accent-text placeholder:text-ink-muted"
+            />
+          </div>
+          <span
+            className="text-xs font-mono tabular-nums text-ink-muted hidden md:inline"
+            title="Parsed BigNum value"
+          >
+            ({BigNum.format(parsedFries)})
           </span>
         </div>
-        <input
-          id="friesInput"
-          type="text"
-          value={availableFriesStr}
-          onChange={(e) => setAvailableFriesStr(e.target.value)}
-          placeholder="e.g. 2.17e19, 500b, 1e130"
-          className="w-full rounded-xl bg-surface-subtle border border-border-strong focus:border-accent focus:outline-none px-3.5 py-2.5 text-base font-mono tabular-nums font-semibold text-accent-text placeholder:text-ink-muted"
-        />
-      </div>
 
-      {/* Playstyle Toggle */}
-      <div className="space-y-2">
-        <div className="text-[13px] font-medium text-ink-secondary">Playstyle / Goal</div>
-        <div className="grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => setStrategy('balanced')}
-            className={`px-3.5 py-2.5 rounded-xl text-left border transition cursor-pointer ${
-              strategy === 'balanced'
-                ? 'bg-accent-soft border-accent-border text-accent-text'
-                : 'bg-surface-subtle border-border text-ink-secondary hover:border-border-strong hover:text-ink'
-            }`}
-          >
-            <div className="text-[13px] font-semibold">⚖️ Balanced</div>
-            <div className="text-xs opacity-85 mt-0.5">Main Game milestones + Farm growth</div>
-          </button>
+        <div className="hidden lg:block h-6 w-px bg-border" aria-hidden="true" />
 
-          <button
-            type="button"
-            onClick={() => setStrategy('farm')}
-            className={`px-3.5 py-2.5 rounded-xl text-left border transition cursor-pointer ${
-              strategy === 'farm'
-                ? 'bg-positive-soft border-positive-border text-positive-text'
-                : 'bg-surface-subtle border-border text-ink-secondary hover:border-border-strong hover:text-ink'
-            }`}
+        {/* Playstyle Segmented Control */}
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium text-ink-muted">Goal</span>
+          <div
+            role="group"
+            aria-label="Playstyle goal"
+            className="inline-flex rounded-lg bg-surface-subtle p-0.5 border border-border"
           >
-            <div className="text-[13px] font-semibold">🌾 Pure Farm</div>
-            <div className="text-xs opacity-85 mt-0.5">Maximize Fries/hr &amp; Farming loop</div>
-          </button>
+            <button
+              type="button"
+              onClick={() => setStrategy('balanced')}
+              title="Main Game milestones + Farm growth"
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                strategy === 'balanced'
+                  ? 'bg-surface text-accent-text shadow-2xs border border-accent-border'
+                  : 'text-ink-muted hover:text-ink border border-transparent'
+              }`}
+            >
+              ⚖️ Balanced
+            </button>
+            <button
+              type="button"
+              onClick={() => setStrategy('farm')}
+              title="Maximize Fries/hr & Farming loop"
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                strategy === 'farm'
+                  ? 'bg-surface text-positive-text shadow-2xs border border-positive-border'
+                  : 'text-ink-muted hover:text-ink border border-transparent'
+              }`}
+            >
+              🌾 Pure Farm
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Unique Corner Budget Cap Slider */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-[13px]">
-          <span className="font-medium text-ink-secondary">Unique Corner Soft Cap</span>
-          <span className="font-mono tabular-nums font-semibold text-unique-text">
+        <div className="hidden lg:block h-6 w-px bg-border" aria-hidden="true" />
+
+        {/* Unique Corner Soft Cap */}
+        <div className="flex items-center gap-2.5 min-w-[190px]">
+          <label
+            htmlFor="uniqueCapSlider"
+            className="text-xs font-medium text-ink-muted whitespace-nowrap"
+          >
+            Unique Cap
+          </label>
+          <input
+            id="uniqueCapSlider"
+            type="range"
+            min={0}
+            max={50}
+            step={1}
+            value={uniqueCapPct}
+            onChange={(e) => setUniqueCapPct(Number(e.target.value))}
+            className="w-24 sm:w-28 accent-unique-bar cursor-pointer"
+          />
+          <span className="text-xs font-mono tabular-nums font-semibold text-unique-text w-8 text-right">
             {uniqueCapPct}%
           </span>
         </div>
-        <input
-          type="range"
-          min={0}
-          max={50}
-          step={1}
-          value={uniqueCapPct}
-          onChange={(e) => setUniqueCapPct(Number(e.target.value))}
-          className="w-full accent-unique-bar cursor-pointer"
-        />
-        <p className="text-xs text-ink-muted leading-relaxed">
-          Community 10% rule: cap Unique shop spending to {uniqueCapPct}% of available Fries unless
-          a Milestone exception applies.
-        </p>
+
+        {/* Options Expand Toggle */}
+        <div className="ml-auto flex items-center gap-3">
+          <span className="text-xs font-mono tabular-nums text-ink-muted hidden xl:inline">
+            Lifetime {saveMeta.totalFries} • P{saveMeta.farmingPrestiges}
+          </span>
+          <button
+            type="button"
+            onClick={() => setOptionsOpen((v) => !v)}
+            aria-expanded={optionsOpen}
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border inline-flex items-center gap-1.5 transition cursor-pointer ${
+              optionsOpen
+                ? 'bg-accent-soft text-accent-text border-accent-border'
+                : 'bg-surface-subtle hover:bg-surface-hover text-ink-secondary hover:text-ink border-border'
+            }`}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>Options</span>
+            {activeOptionsCount > 0 && (
+              <span className="text-[11px] font-mono tabular-nums px-1.5 py-0 rounded-full bg-surface text-ink-secondary border border-border">
+                {activeOptionsCount}
+              </span>
+            )}
+            {optionsOpen ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Priority Toggles */}
-      <div className="space-y-3 pt-3 border-t border-border">
-        <label className="flex items-start gap-2.5 text-[13px] text-ink-secondary cursor-pointer">
-          <input
-            type="checkbox"
-            checked={saveForAscension}
-            onChange={(e) => setSaveForAscension(e.target.checked)}
-            className="mt-1 accent-accent"
-          />
-          <span>
-            <strong className="font-semibold text-ink">Save for Extra Ascension Point</strong>
-            <span className="block text-xs text-ink-muted mt-0.5">
-              Hold Fries when within 75% of an unbought Ascension Point milestone.
-            </span>
-          </span>
-        </label>
+      {/* Collapsible Secondary Options Row */}
+      {optionsOpen && (
+        <div className="px-4 py-3 border-t border-border bg-surface-subtle/60 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+            <label className="flex items-start gap-2 text-xs text-ink-secondary cursor-pointer">
+              <input
+                type="checkbox"
+                checked={saveForAscension}
+                onChange={(e) => setSaveForAscension(e.target.checked)}
+                className="mt-0.5 accent-accent"
+              />
+              <span>
+                <strong className="font-semibold text-ink">Save for Extra Ascension Point</strong>
+                <span className="block text-ink-muted">
+                  Hold Fries when within 75% of an unbought Ascension Point milestone.
+                </span>
+              </span>
+            </label>
 
-        <label className="flex items-start gap-2.5 text-[13px] text-ink-secondary cursor-pointer">
-          <input
-            type="checkbox"
-            checked={prioritizeAutoPlot}
-            onChange={(e) => setPrioritizeAutoPlot(e.target.checked)}
-            className="mt-1 accent-accent"
-          />
-          <span>
-            <strong className="font-semibold text-ink">Prioritize Auto Plot</strong>
-            <span className="block text-xs text-ink-muted mt-0.5">
-              Buy affordable Auto Plot tiers first for full farm automation.
-            </span>
+            <label className="flex items-start gap-2 text-xs text-ink-secondary cursor-pointer">
+              <input
+                type="checkbox"
+                checked={prioritizeAutoPlot}
+                onChange={(e) => setPrioritizeAutoPlot(e.target.checked)}
+                className="mt-0.5 accent-accent"
+              />
+              <span>
+                <strong className="font-semibold text-ink">Prioritize Auto Plot</strong>
+                <span className="block text-ink-muted">
+                  Buy affordable Auto Plot tiers first for full farm automation.
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <span className="text-xs font-mono tabular-nums text-ink-muted xl:hidden">
+            Lifetime: {saveMeta.totalFries} • P{saveMeta.farmingPrestiges}
           </span>
-        </label>
-      </div>
+        </div>
+      )}
     </div>
   );
 }
