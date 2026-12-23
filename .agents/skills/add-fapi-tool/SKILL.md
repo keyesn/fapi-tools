@@ -33,6 +33,7 @@ src/tools/<tool-id>/
 - **BigNum Math:** Use `BigNum` from `src/core/bignum/bigNum.ts` for any FAPI currency, cost, or multiplier that can exceed `1e308`.
 - **Store Persistence:** Use Zustand `persist` with a key matching `/fapi_tools:[a-z0-9_]+:v\d+/`.
 - **UI Primitives:** Reuse components from `src/components/ui/` (`Button`, `Badge`, `Modal`, `Drawer`) and Tailwind v4 dark-first tokens (`slate-850`, `slate-925`, `slate-950`).
+- **Stack Patterns:** Follow the `stack-practices` skill for React 19 `ref` props, Zustand 5 `useShallow` / `partialize`, Lucide `<button aria-label>`, and TypeScript 5.8 `import type` conventions.
 
 ## 3. Subscribe to Global Save Sync
 

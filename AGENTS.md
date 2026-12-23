@@ -85,9 +85,16 @@ fapi-tools/
 
 ## Code Conventions
 
-- **Strict TypeScript:** `tsconfig.app.json` enables `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, and `noFallthroughCasesInSwitch`.
+- **Strict TypeScript:** `tsconfig.app.json` enables `strict`, `verbatimModuleSyntax`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, and `noFallthroughCasesInSwitch`.
   - Always narrow or guard indexed array/record accesses (`arr[i]`, `record[key]`).
-  - Use `import type` for type-only imports and `readonly` on immutable interfaces/arrays.
+  - Use `import type` / `export type` for type-only references (enforced by `verbatimModuleSyntax` and ESLint) and `readonly` on immutable interfaces/arrays.
+- **Naming Conventions:** `kebab-case` tool directories (`src/tools/<tool-id>/`), `PascalCase` React components (`*.tsx` in `components/`), `camelCase` pure TS modules/stores (`*.ts`), and `node:` prefix for Node built-in imports in `tests/` and `.agents/hooks/` (enforced by `tests/architecture/boundaries.test.ts`).
+- **Stack Gotchas (Always-On):**
+  - **React 19:** Pass `ref` as a regular prop (`ref?: Ref<T>` / `ComponentProps<'button'>`); do not use deprecated `forwardRef` (enforced by ESLint).
+  - **Zustand 5:** Use atomic selectors or wrap multi-value object/array selectors in `useShallow` (`zustand/react/shallow`) to avoid `useSyncExternalStore` infinite loops; use `partialize` with `persist`.
+  - **Tailwind CSS v4:** Define tokens in `@theme` and keep `@custom-variant dark (&:where(.dark, .dark *));` in `src/styles/index.css`.
+  - **Lucide React:** Use named imports; icons default to `aria-hidden="true"` — put `aria-label` on wrapping icon-only `<button>` elements, not on the icon.
+  - **Static Hosting:** Preserve `base: './'`, `HashRouter`, and relative `./` asset paths in `index.html` (or `import.meta.env.BASE_URL` for dynamic asset URLs).
 - **Named Exports:** Prefer named exports for components, stores, and functions. Lazy routes in `src/tools/registry.ts` adapt named page exports via `.then((m) => ({ default: m.MyPage }))`.
 - **BigNum Math:** Never use plain JS `number` arithmetic for FAPI currencies, costs, or multipliers that can exceed IEEE-754 double limits (`1e308`). Use `BigNum` from `src/core/bignum/bigNum.ts`.
 - **Formatting (Prettier):** Semicolons (`true`), single quotes (`true`), trailing commas (`all`), `printWidth: 100`.
@@ -103,7 +110,7 @@ fapi-tools/
 
 ## Agent Harness & Common Workflows
 
-On-demand playbooks live in `.agents/skills/` (`add-fapi-tool`, `update-game-data`, `new-feature-spec`, `manage-sources`), and deterministic safety/verification hooks live in `.agents/hooks.json`. Feature specs live in `docs/specs/` (see `docs/specs/README.md`) and external research sources live in `docs/sources/` (see `docs/sources/README.md`).
+On-demand playbooks live in `.agents/skills/` (`add-fapi-tool`, `update-game-data`, `new-feature-spec`, `manage-sources`, `stack-practices`), and deterministic safety/verification hooks live in `.agents/hooks.json`. Feature specs live in `docs/specs/` (see `docs/specs/README.md`) and external research sources live in `docs/sources/` (see `docs/sources/README.md`).
 
 ### Updating Game Data for a FAPI Patch
 

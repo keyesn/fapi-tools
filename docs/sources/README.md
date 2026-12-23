@@ -10,10 +10,12 @@ Topic-organized catalogue of external documentation, pinned library code, web st
 
 ## Topic Index
 
-| Topic File                               | Scope / Covers                                                                                        | Last Updated |
-| :--------------------------------------- | :---------------------------------------------------------------------------------------------------- | :----------- |
-| [fapi-mechanics.md](./fapi-mechanics.md) | FAPI `fapi-save.txt` encoding/checksum, `FarmingShop` IL formulas & schema quirks, community docs gap | 2026-12-23   |
-| [web-apis.md](./web-apis.md)             | Web Streams `DecompressionStream` backpressure deadlock                                               | 2026-12-23   |
+| Topic File                                   | Scope / Covers                                                                                                | Last Updated |
+| :------------------------------------------- | :------------------------------------------------------------------------------------------------------------ | :----------- |
+| [build-and-deploy.md](./build-and-deploy.md) | Vitest 3 `restoreMocks` + `test.concurrent` race, GitHub Pages `cancel-in-progress: false`                    | 2026-12-23   |
+| [fapi-mechanics.md](./fapi-mechanics.md)     | FAPI `fapi-save.txt` encoding/checksum, `FarmingShop` IL formulas & schema quirks, community docs gap         | 2026-12-23   |
+| [frontend-stack.md](./frontend-stack.md)     | Zustand v5 `useShallow` infinite-loop trap, Tailwind v4 `@custom-variant dark`, TS 5.8 `verbatimModuleSyntax` | 2026-12-23   |
+| [web-apis.md](./web-apis.md)                 | Web Streams `DecompressionStream` backpressure deadlock                                                       | 2026-12-23   |
 
 ### Suggested Topic Buckets
 

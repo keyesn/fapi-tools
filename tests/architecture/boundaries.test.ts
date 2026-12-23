@@ -88,5 +88,70 @@ describe('architecture & boundary invariants', () => {
 
     const appTsx = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
     expect(appTsx).toContain('HashRouter');
+
+    const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    expect(indexHtml, 'index.html must use relative ./ paths for static assets').not.toMatch(
+      /(?:href|src)=['"]\/(?:favicon|assets\/)/,
+    );
+  });
+
+  it('enforces directory and file naming conventions', () => {
+    const toolsDir = path.join(ROOT, 'src', 'tools');
+    const toolDirs = fs
+      .readdirSync(toolsDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name);
+
+    for (const dir of toolDirs) {
+      expect(dir, `Tool directory src/tools/${dir} must be kebab-case`).toMatch(
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      );
+    }
+
+    const componentDirs = [
+      path.join(ROOT, 'src', 'components'),
+      ...toolDirs.map((d) => path.join(toolsDir, d, 'components')),
+    ];
+    for (const dir of componentDirs) {
+      for (const file of walkFiles(dir, ['.tsx'])) {
+        const base = path.basename(file);
+        expect(base, `${path.relative(ROOT, file)} must be PascalCase`).toMatch(
+          /^[A-Z][A-Za-z0-9]*\.tsx$/,
+        );
+      }
+    }
+
+    const moduleDirs = [
+      path.join(ROOT, 'src', 'core'),
+      path.join(ROOT, 'src', 'data'),
+      path.join(ROOT, 'src', 'stores'),
+      ...toolDirs.map((d) => path.join(toolsDir, d, 'engine')),
+      ...toolDirs.map((d) => path.join(toolsDir, d, 'store')),
+    ];
+    for (const dir of moduleDirs) {
+      for (const file of walkFiles(dir, ['.ts'])) {
+        const base = path.basename(file);
+        expect(base, `${path.relative(ROOT, file)} must be camelCase`).toMatch(
+          /^[a-z][A-Za-z0-9]*\.ts$/,
+        );
+      }
+    }
+  });
+
+  it('uses the node: protocol for Node built-in imports in tests and hooks', () => {
+    const nodeFiles = [
+      ...walkFiles(path.join(ROOT, 'tests'), ['.ts', '.tsx']),
+      ...walkFiles(path.join(ROOT, '.agents', 'hooks'), ['.mjs', '.js']),
+    ];
+    const bareNodeBuiltinRe =
+      /from\s+['"](?:fs|path|url|child_process|zlib|crypto|os)(?:\/[^'"]*)?['"]/;
+
+    for (const file of nodeFiles) {
+      const source = fs.readFileSync(file, 'utf8');
+      expect(
+        source,
+        `${path.relative(ROOT, file)} must import Node built-ins using the node: prefix`,
+      ).not.toMatch(bareNodeBuiltinRe);
+    }
   });
 });
