@@ -1,0 +1,36 @@
+# FAPI Game Mechanics & Save Format
+
+## `fapi-save.txt` is raw GZip UTF-8 JSON with a trailing 44-char Base64 SHA-256 checksum
+
+- **source:** Local game save `fapi-save.txt` (`%APPDATA%\..\LocalLow\Oni Gaming\Farmer Against Potatoes Idle\fapi-save.txt`) @ `FAPI GameVersion 10562`
+- **tags:** `game data / community`
+- **scope:** `FAPI v10562`, PC / Steam
+- **added:** 2026-12-23
+- **last-checked:** pinned
+- **excerpt:**
+  - `HEX: 1F 8B 08 00 00 00 00 00 00 0A ...` _(Raw GZip container; decompresses to UTF-8 JSON starting with `{"NewGame":2,...,"GameVersion":10562,...}`.)_
+  - Immediately after the closing `}` of the JSON payload, FAPI appends a 44-character Base64 SHA-256 checksum, causing naive `JSON.parse()` to fail unless the balanced `{...}` substring is extracted first.
+  - Large currencies serialize as Unity `BigDouble` objects (`{ "mantissa": <number>, "exponent": <number> }`), and the in-game `copysave` action exports the save as a Base64-encoded clipboard string.
+
+## `FarmingShop` uses super-exponential cost formulas, flat save keys, and has a 15-vs-16 `ContagionHP` quirk
+
+- **source:** Local game binary `Farmer Against Potatoes Idle_Data/Managed/Assembly-CSharp.dll` (`FarmingShop` type, RVAs `1176976`–`1253600`) @ `FAPI GameVersion 10562`
+- **tags:** `game data / community`
+- **scope:** `FAPI v10562` (Steam Mono build)
+- **added:** 2026-12-23
+- **last-checked:** pinned
+- **excerpt:**
+  - Repeatable French Fry Corner upgrades scale via `(c0 + c1 * L) * (r0 + r1 * L)^L` rather than `baseCost * mult^L` (e.g., `Multiply Fries Earned`: `c0 = 5, c1 = 1, r0 = 1.075, r1 = 0.00375, max = 2500`).
+  - Save files store only top-level integer levels (`FarmingShopFries*`, `FarmingShopAutoPlotBought`, `FarmingShopKeepPlotBought`) and 6 discrete Unique arrays (`FarmingShopUnique*`); upgrade names, costs, and a `FarmingShop` multi-buy quantity selector are not stored in the save.
+  - `FarmingShopPlant*` keys correspond to Page 1 Healthy-Potato upgrades, not French Fry Corner upgrades.
+  - `FarmingShopUniqueContagionHP` has 16 elements in `fapi-save.txt`, but `Assembly-CSharp.dll` (`v10562`) only implements 15 tiers (`0..14`).
+
+## Public community tools and wikis do not publish exact `FarmingShop` cost formulas or the 133-card table
+
+- **source:** [DenysAshikhin/gameplay-planner](https://github.com/DenysAshikhin/gameplay-planner) & FAPI Fandom Wiki / Steam Guides (search verification)
+- **tags:** `game data / community`
+- **scope:** `FAPI v10562`
+- **added:** 2026-12-23
+- **last-checked:** 2026-12-09 — negative finding
+- **excerpt:**
+  - No public page in `DenysAshikhin/gameplay-planner`, the FAPI Fandom wiki, or Steam guides documented the exact per-level `FarmingShop` cost coefficients or the 133-card `FarmingShopUniqueMainGame` index-to-cost table as of 2026-12-09; `Assembly-CSharp.dll` IL inspection remains the authoritative source for `src/data/` updates.

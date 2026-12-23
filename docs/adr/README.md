@@ -15,9 +15,12 @@ This directory stores settled architectural and design decisions for `fapi-tools
 
 ## Index
 
-| ID           | Title | Status | Date |
-| :----------- | :---- | :----- | :--- |
-| _(none yet)_ | —     | —      | —    |
+| ID                                                   | Title                                                                      | Status   | Date       |
+| :--------------------------------------------------- | :------------------------------------------------------------------------- | :------- | :--------- |
+| [ADR-0001](./0001-multi-tool-spa-architecture.md)    | Multi-Tool SPA Architecture, Stack, and Static Hosting                     | Accepted | 2026-12-23 |
+| [ADR-0002](./0002-global-save-pipeline-and-sync.md)  | Global Save Pipeline, Browser-Native Decompression, and Handle Persistence | Accepted | 2026-12-23 |
+| [ADR-0003](./0003-custom-bignum-and-il-game-data.md) | Custom Arbitrary-Exponent `BigNum` and IL-Extracted Game Data              | Accepted | 2026-12-23 |
+| [ADR-0004](./0004-testing-and-harness-guardrails.md) | Testing Layout, Architectural Guardrails, and Agentic Harness              | Accepted | 2026-12-23 |
 
 ## Template (MADR)
 

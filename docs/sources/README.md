@@ -10,9 +10,10 @@ Topic-organized catalogue of external documentation, pinned library code, web st
 
 ## Topic Index
 
-| Topic File   | Scope / Covers | Last Updated |
-| :----------- | :------------- | :----------- |
-| _(none yet)_ | —              | —            |
+| Topic File                               | Scope / Covers                                                                                        | Last Updated |
+| :--------------------------------------- | :---------------------------------------------------------------------------------------------------- | :----------- |
+| [fapi-mechanics.md](./fapi-mechanics.md) | FAPI `fapi-save.txt` encoding/checksum, `FarmingShop` IL formulas & schema quirks, community docs gap | 2026-12-23   |
+| [web-apis.md](./web-apis.md)             | Web Streams `DecompressionStream` backpressure deadlock                                               | 2026-12-23   |
 
 ### Suggested Topic Buckets
 
