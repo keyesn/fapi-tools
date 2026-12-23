@@ -66,6 +66,7 @@ fapi-tools/
 ├── tests/                     # Vitest tests mirroring src/ (plus architecture/ boundary tests)
 ├── docs/
 │   ├── adr/                   # Settled architectural & design decision records (ADRs)
+│   ├── sources/               # Topic-organized external sources catalogue (docs, library code, issues)
 │   └── specs/                 # Lightweight specs for planned tools & major features
 ├── .agents/                   # Workspace agent skills (.agents/skills/) & lifecycle hooks (hooks.json)
 ├── public/                    # Static assets (favicon.svg)
@@ -80,6 +81,7 @@ fapi-tools/
 - **Static Hosting Compatibility:** `App.tsx` uses `HashRouter` and `vite.config.ts` sets `base: './'`. Preserve relative asset paths so GitHub Pages subpath hosting does not break.
 - **State Persistence:** Tool stores use Zustand's `persist` middleware with namespaced keys (`fapi_tools:<tool_name>:v1`, e.g., `fapi_tools:fry_splitter:v1`).
 - **Architectural Decisions (ADRs):** Settled architectural and design trade-offs are recorded in `docs/adr/` (short operational conventions belong in this file). Check relevant ADRs before changing architecture, state, or tooling conventions, and do not re-litigate accepted decisions.
+- **External Sources Catalogue:** Verified external references (docs, pinned library code, web standards, FAPI mechanics, issue threads) are catalogued by topic in `docs/sources/` (see `docs/sources/README.md`). Check relevant topics before running external research and log load-bearing findings via the `manage-sources` skill.
 
 ## Code Conventions
 
@@ -101,7 +103,7 @@ fapi-tools/
 
 ## Agent Harness & Common Workflows
 
-On-demand playbooks live in `.agents/skills/` (`add-fapi-tool`, `update-game-data`, `new-feature-spec`), and deterministic safety/verification hooks live in `.agents/hooks.json`. Feature specs live in `docs/specs/` (see `docs/specs/README.md`).
+On-demand playbooks live in `.agents/skills/` (`add-fapi-tool`, `update-game-data`, `new-feature-spec`, `manage-sources`), and deterministic safety/verification hooks live in `.agents/hooks.json`. Feature specs live in `docs/specs/` (see `docs/specs/README.md`) and external research sources live in `docs/sources/` (see `docs/sources/README.md`).
 
 ### Updating Game Data for a FAPI Patch
 
