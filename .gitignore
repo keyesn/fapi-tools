@@ -1,3 +1,18 @@
+# Personal FAPI save files
 fapi-save.txt
+
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
 .DS_Store
 Thumbs.db
+.vscode/*
+!.vscode/extensions.json

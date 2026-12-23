@@ -1,0 +1,257 @@
+import { useMemo, useState } from 'react';
+import { Plus, Search, Trash2 } from 'lucide-react';
+import { BigNum } from '../../../core/bignum/bigNum';
+import { Button } from '../../../components/ui/Button';
+import { UNIQUE_MAIN_GAME_CATALOG, type WatchlistPriority } from '../../../data/mainGameCards';
+import { WATCHLIST_PRIORITIES } from '../../../data/upgrades';
+import { getMainGameCardPriority } from '../engine/optimizer';
+import { useFrySplitterStore } from '../store/frySplitterStore';
+import type { AllocationPlan, MainGameFilter } from '../types';
+
+interface MainGameCatalogProps {
+  plan: AllocationPlan;
+}
+
+export function MainGameCatalog({ plan }: MainGameCatalogProps) {
+  const availableFriesStr = useFrySplitterStore((s) => s.availableFriesStr);
+  const mainGameBought = useFrySplitterStore((s) => s.mainGameBought);
+  const mainGamePriorities = useFrySplitterStore((s) => s.mainGamePriorities);
+  const mainGameFilter = useFrySplitterStore((s) => s.mainGameFilter);
+  const mainGameSearch = useFrySplitterStore((s) => s.mainGameSearch);
+  const uniqueWatchlist = useFrySplitterStore((s) => s.uniqueWatchlist);
+
+  const toggleMainGameBought = useFrySplitterStore((s) => s.toggleMainGameBought);
+  const setMainGamePriority = useFrySplitterStore((s) => s.setMainGamePriority);
+  const setMainGameFilter = useFrySplitterStore((s) => s.setMainGameFilter);
+  const setMainGameSearch = useFrySplitterStore((s) => s.setMainGameSearch);
+  const addCustomWatchlistItem = useFrySplitterStore((s) => s.addCustomWatchlistItem);
+  const removeCustomWatchlistItem = useFrySplitterStore((s) => s.removeCustomWatchlistItem);
+
+  const [showCustomForm, setShowCustomForm] = useState(false);
+  const [customName, setCustomName] = useState('');
+  const [customCost, setCustomCost] = useState('');
+  const [customPrio, setCustomPrio] = useState<WatchlistPriority>('high');
+
+  const boughtCount = mainGameBought.filter((v) => v === 1).length;
+  const totalFriesBn = BigNum.parse(availableFriesStr);
+  const nearUpperBound = BigNum.mul(totalFriesBn, BigNum.fromNumber(1000));
+
+  const recommendedIndices = useMemo(() => {
+    const set = new Set<number>();
+    for (const s of plan.steps) {
+      if (s.isMainGame && s.mgIndex !== undefined) set.add(s.mgIndex);
+    }
+    return set;
+  }, [plan.steps]);
+
+  const filteredCards = useMemo(() => {
+    const q = mainGameSearch.trim().toLowerCase();
+    return UNIQUE_MAIN_GAME_CATALOG.filter((card) => {
+      const isBought = Boolean(mainGameBought[card.index]);
+      if (mainGameFilter === 'unbought' && isBought) return false;
+      if (mainGameFilter === 'near') {
+        if (isBought) return false;
+        if (BigNum.gt(card.costBn, nearUpperBound)) return false;
+      }
+      if (q) {
+        return (
+          card.name.toLowerCase().includes(q) ||
+          card.effect.toLowerCase().includes(q) ||
+          card.type.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    }).sort((a, b) => BigNum.compare(a.costBn, b.costBn));
+  }, [mainGameBought, mainGameFilter, mainGameSearch, nearUpperBound]);
+
+  const handleAddCustom = () => {
+    if (!customName.trim() || !customCost.trim()) return;
+    addCustomWatchlistItem({
+      name: customName.trim(),
+      costStr: customCost.trim(),
+      priority: customPrio,
+    });
+    setCustomName('');
+    setCustomCost('');
+  };
+
+  return (
+    <div className="rounded-2xl border border-slate-800 bg-slate-900/80 shadow-xl overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-800 bg-slate-925/80 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-bold text-white">
+            Unique Main Game Catalog ({boughtCount}/133 Bought)
+          </h2>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Auto-synced 1:1 with `FarmingShopUniqueMainGame`. Toggle bought flags or adjust card
+            priorities.
+          </p>
+        </div>
+
+        <Button size="xs" onClick={() => setShowCustomForm((v) => !v)}>
+          <Plus className="w-3 h-3" /> Custom Box
+        </Button>
+      </div>
+
+      {/* Filter Bar */}
+      <div className="px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/40">
+        <div className="flex items-center gap-1.5">
+          {(['near', 'unbought', 'all'] as MainGameFilter[]).map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setMainGameFilter(f)}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold capitalize border transition cursor-pointer ${
+                mainGameFilter === f
+                  ? 'bg-purple-500/20 text-purple-200 border-purple-500/40'
+                  : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+              }`}
+            >
+              {f === 'near' ? 'Near Budget (≤1000×)' : f}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative flex-1 min-w-[200px] max-w-xs">
+          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={mainGameSearch}
+            onChange={(e) => setMainGameSearch(e.target.value)}
+            placeholder="Search cards or effects..."
+            className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 focus:border-purple-500 focus:outline-none text-xs text-slate-200"
+          />
+        </div>
+      </div>
+
+      {/* Optional Custom Box Quick-Add */}
+      {showCustomForm && (
+        <div className="px-5 py-3 border-b border-slate-800 bg-slate-950/70 space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input
+              type="text"
+              value={customName}
+              onChange={(e) => setCustomName(e.target.value)}
+              placeholder="Custom card name"
+              className="sm:col-span-2 rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white"
+            />
+            <input
+              type="text"
+              value={customCost}
+              onChange={(e) => setCustomCost(e.target.value)}
+              placeholder="Cost (e.g. 5e20)"
+              className="rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-amber-300"
+            />
+            <div className="flex gap-1.5">
+              <select
+                value={customPrio}
+                onChange={(e) => setCustomPrio(e.target.value as WatchlistPriority)}
+                className="flex-1 rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-200"
+              >
+                <option value="milestone">Milestone</option>
+                <option value="high">High</option>
+                <option value="standard">Standard</option>
+                <option value="skip">Skip</option>
+              </select>
+              <Button variant="primary" size="xs" onClick={handleAddCustom}>
+                Add
+              </Button>
+            </div>
+          </div>
+
+          {uniqueWatchlist.length > 0 && (
+            <div className="space-y-1 pt-1">
+              {uniqueWatchlist.map((w) => (
+                <div
+                  key={w.id}
+                  className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800"
+                >
+                  <span className="text-slate-200 font-medium">
+                    {w.name} <span className="font-mono text-amber-300">({w.costStr})</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeCustomWatchlistItem(w.id)}
+                    className="text-rose-400 hover:text-rose-300 cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Card Grid */}
+      <div className="p-4 max-h-96 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        {filteredCards.length === 0 ? (
+          <div className="col-span-full py-6 text-center text-xs text-slate-500">
+            No cards match the current filter.
+          </div>
+        ) : (
+          filteredCards.map((card) => {
+            const isBought = Boolean(mainGameBought[card.index]);
+            const prio = getMainGameCardPriority(card, mainGamePriorities);
+            const isRec = recommendedIndices.has(card.index);
+            const prioMeta = WATCHLIST_PRIORITIES[prio];
+
+            return (
+              <div
+                key={card.index}
+                className={`p-3 rounded-xl border transition space-y-2 ${
+                  isRec
+                    ? 'bg-purple-500/10 border-purple-500/50'
+                    : isBought
+                      ? 'bg-slate-950/40 border-slate-800/60 opacity-60'
+                      : 'bg-slate-950/80 border-slate-800'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <label className="flex items-start gap-2 cursor-pointer min-w-0">
+                    <input
+                      type="checkbox"
+                      checked={isBought}
+                      onChange={() => toggleMainGameBought(card.index)}
+                      className="mt-0.5 accent-purple-500"
+                    />
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-white truncate">{card.name}</div>
+                      <div className="text-[10px] text-slate-400 truncate">{card.effect}</div>
+                    </div>
+                  </label>
+                  <span className="font-mono text-[11px] font-bold text-amber-300 shrink-0">
+                    {BigNum.format(card.costBn)}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono text-slate-500">#{card.index}</span>
+                  <div className="flex items-center gap-1.5">
+                    {isRec && (
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200 border border-purple-400/40">
+                        Buy Now
+                      </span>
+                    )}
+                    <select
+                      value={prio}
+                      onChange={(e) =>
+                        setMainGamePriority(card.index, e.target.value as WatchlistPriority)
+                      }
+                      className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border cursor-pointer ${prioMeta.badgeClass}`}
+                    >
+                      <option value="milestone">Milestone</option>
+                      <option value="high">High</option>
+                      <option value="standard">Standard</option>
+                      <option value="skip">Skip</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+}
