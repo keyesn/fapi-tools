@@ -1,0 +1,25 @@
+{
+  "fapi-safety-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/pre-tool-safety.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "fapi-stop-verify": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/stop-verify.mjs",
+        "timeout": 60
+      }
+    ]
+  }
+}
