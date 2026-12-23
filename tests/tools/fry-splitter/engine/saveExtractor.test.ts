@@ -15,6 +15,9 @@ describe('Save extractor & real save parity', () => {
       FrenchFriesTotal: '9e20',
       FarmingPrestigeDone: 20,
       FarmingShopFriesEarning: 100,
+      FarmingShopPlantHealthyPotatoEarning: 213,
+      FarmingShopPlantManualHarvestFormula: 166,
+      PlantManualHarvestBonus: { mantissa: 1.4, exponent: 0 },
       FarmingShopUniqueFries: [1, 1, 1, 1, 1, 1, 1, 0],
     });
     const decoded = await decodeSaveBytesPipeline(new TextEncoder().encode(raw));
@@ -39,6 +42,9 @@ describe('Save extractor & real save parity', () => {
 
     expect(res.availableFriesStr).toBe('5.00e20');
     expect(res.patch.levels?.reg_fries_mult).toBe(100);
+    expect(res.patch.levels?.reg_plant_healthy_potato).toBe(213);
+    expect(res.patch.levels?.reg_manual_harvest_formula).toBe(166);
+    expect(res.patch.liveBonuses?.reg_manual_harvest_formula).toBe('1.40');
     expect(res.patch.levels?.uniq_global_fries).toBe(7);
     expect(res.patch.saveMeta?.farmingPrestiges).toBe(20);
     expect(res.scaledOverrides).toBe(1);

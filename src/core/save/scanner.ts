@@ -44,7 +44,11 @@ export function scanSaveObject(rootObj: RawSaveObject): SaveScanResult {
 
   for (const [k, v] of Object.entries(rootObj)) {
     if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 1_000_000) {
-      if (/^FarmingShop(Fries|AutoPlot|KeepPlot)/i.test(k)) {
+      if (
+        /^FarmingShop(Fries|AutoPlot|KeepPlot|PlantHealthyPotatoEarning|PlantManualHarvestFormula)/i.test(
+          k,
+        )
+      ) {
         fapiRegEntries.push({ key: k, label: `${k} = ${v}`, level: v });
       }
     } else if (Array.isArray(v) && /^FarmingShopUnique/i.test(k)) {
@@ -185,7 +189,24 @@ export function autoSelectSaveMappings(
       !preferredMapping.uniqSourcePath ||
       scan.upgradeSources.some((s) => s.path === preferredMapping.uniqSourcePath);
     if (hasAvail && (hasReg || hasUniq)) {
-      return structuredClone(preferredMapping);
+      const cloned = structuredClone(preferredMapping);
+      for (const upg of DEFAULT_UPGRADES) {
+        if (cloned.upgradeKeyMap[upg.id]) continue;
+        const srcPath = upg.shop === 'unique' ? cloned.uniqSourcePath : cloned.regSourcePath;
+        const src = scan.upgradeSources.find((s) => s.path === srcPath);
+        if (!src) continue;
+        let matched = upg.saveKey ? src.entries.find((e) => e.key === upg.saveKey) : undefined;
+        if (!matched && upg.saveKeys.length > 0) {
+          matched = src.entries.find((e) => {
+            const lk = e.key.toLowerCase().replace(/[^a-z0-9]/g, '');
+            return upg.saveKeys.some((sk) => lk.includes(sk));
+          });
+        }
+        if (matched) {
+          cloned.upgradeKeyMap[upg.id] = matched.key;
+        }
+      }
+      return cloned;
     }
   }
 

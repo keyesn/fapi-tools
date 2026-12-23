@@ -20,9 +20,9 @@
 - **added:** 2026-12-23
 - **last-checked:** pinned
 - **excerpt:**
-  - Repeatable French Fry Corner upgrades scale via `(c0 + c1 * L) * (r0 + r1 * L)^L` rather than `baseCost * mult^L` (e.g., `Multiply Fries Earned`: `c0 = 5, c1 = 1, r0 = 1.075, r1 = 0.00375, max = 2500`).
-  - Save files store only top-level integer levels (`FarmingShopFries*`, `FarmingShopAutoPlotBought`, `FarmingShopKeepPlotBought`) and 6 discrete Unique arrays (`FarmingShopUnique*`); upgrade names, costs, and a `FarmingShop` multi-buy quantity selector are not stored in the save.
-  - `FarmingShopPlant*` keys correspond to Page 1 Healthy-Potato upgrades, not French Fry Corner upgrades.
+  - Repeatable French Fry Corner upgrades scale via `(c0 + c1 * L) * (r0 + r1 * L)^L` rather than `baseCost * mult^L` (e.g., `Multiply Fries Earned`: `c0 = 5, c1 = 1, r0 = 1.075, r1 = 0.00375, max = 2500`). Two French Fry Corner upgrades add their constant term outside the exponential (`flatOffset + (c1 * L) * (r0 + r1 * L)^L`): `Healthy Potato` (`FarmingShopPlantHealthyPotatoEarning`: `1 + L * (1.015 + 0.00075 * L)^L`, max `4000`) and `Improve Harvest Formula` (`FarmingShopPlantManualHarvestFormula`: `2 + (2 * L) * (1.025 + 0.00125 * L)^L`, max `3500`).
+  - Save files store only top-level integer levels (`FarmingShopFries*`, `FarmingShopAutoPlotBought`, `FarmingShopKeepPlotBought`, plus `FarmingShopPlantHealthyPotatoEarning` and `FarmingShopPlantManualHarvestFormula`) and 6 discrete Unique arrays (`FarmingShopUnique*`); upgrade names, costs, and a `FarmingShop` multi-buy quantity selector are not stored in the save.
+  - Only `FarmingShopPlantGrowingSpeed`, `FarmingShopPlantRankExpEarned`, `FarmingShopPlantTotalProduction`, and `FarmingShopPlantImprovement` belong to Page 1 Healthy-Potato upgrades; `FarmingShopPlantHealthyPotatoEarning` and `FarmingShopPlantManualHarvestFormula` are French Fries Corner upgrades (`ClickHealthyPotatoFries` and `ClickManualHarvestingFries`, spent from `FrenchFriesCurrent`).
   - `FarmingShopUniqueContagionHP` has 16 elements in `fapi-save.txt`, but `Assembly-CSharp.dll` (`v10562`) only implements 15 tiers (`0..14`).
 
 ## Public community tools and wikis do not publish exact `FarmingShop` cost formulas or the 133-card table

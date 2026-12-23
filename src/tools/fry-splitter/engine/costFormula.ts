@@ -63,8 +63,8 @@ export function getUpgradeNextCost(
       return entry !== undefined ? BigNum.parse(entry) : null;
     }
     if (upg.costFormula) {
-      const { c0, c1, r0, r1 } = upg.costFormula;
-      return BigNum.fapiPolyPow(c0, c1, r0, r1, simLevel);
+      const { c0, c1, r0, r1, flatOffset = 0 } = upg.costFormula;
+      return BigNum.fapiPolyPow(c0, c1, r0, r1, simLevel, flatOffset);
     }
   }
 

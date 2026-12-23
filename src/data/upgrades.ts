@@ -10,6 +10,7 @@ export interface PolyPowFormula {
   readonly c1: number;
   readonly r0: number;
   readonly r1: number;
+  readonly flatOffset?: number;
 }
 
 export interface UpgradeDefinition {
@@ -154,6 +155,44 @@ export const DEFAULT_UPGRADES: readonly UpgradeDefinition[] = [
     defaultLevel: 40,
     maxLevel: 2000,
     weights: { farm: 1.3, balanced: 1.15 },
+  },
+  {
+    id: 'reg_manual_harvest_formula',
+    shop: 'regular',
+    saveKey: 'FarmingShopPlantManualHarvestFormula',
+    bonusKey: 'PlantManualHarvestBonus',
+    defaultBonus: '1.40',
+    saveKeys: ['farmingshopplantmanualharvestformula', 'manualharvestformula', 'harvestformula'],
+    name: 'Improve Harvest Formula',
+    desc: '~+2% exponential Harvested Plant formula per level (Exact FAPI formula • Max 3500)',
+    tag: 'Core',
+    tagColor: 'slate',
+    costFormula: { c0: 0, c1: 2, r0: 1.025, r1: 0.00125, flatOffset: 2 },
+    baseCost: '2',
+    costMult: 1.25,
+    defaultLevel: 166,
+    maxLevel: 3500,
+    weights: { farm: 1.2, balanced: 1.05 },
+  },
+  {
+    id: 'reg_plant_healthy_potato',
+    shop: 'regular',
+    saveKey: 'FarmingShopPlantHealthyPotatoEarning',
+    saveKeys: [
+      'farmingshopplanthealthypotatoearning',
+      'planthealthypotatoearning',
+      'healthypotatoearning',
+    ],
+    name: 'Healthy Potato',
+    desc: '+10% multiplicative Healthy Potatoes per level (Exact FAPI formula • Max 4000)',
+    tag: 'Core',
+    tagColor: 'slate',
+    costFormula: { c0: 0, c1: 1, r0: 1.015, r1: 0.00075, flatOffset: 1 },
+    baseCost: '1',
+    costMult: 1.2,
+    defaultLevel: 213,
+    maxLevel: 4000,
+    weights: { farm: 1.1, balanced: 0.95 },
   },
   {
     id: 'reg_healthy_potato',

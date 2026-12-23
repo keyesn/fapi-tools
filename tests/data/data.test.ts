@@ -17,6 +17,7 @@ describe('FAPI game data integrity', () => {
   });
 
   it('has unique upgrade IDs and consistent cost/bonus table lengths', () => {
+    expect(DEFAULT_UPGRADES.filter((u) => u.shop === 'regular')).toHaveLength(10);
     const ids = new Set<string>();
     for (const upg of DEFAULT_UPGRADES) {
       expect(ids.has(upg.id)).toBe(false);

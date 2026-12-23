@@ -28,7 +28,7 @@ describe('BigNum', () => {
     expect(diff.m).toBeCloseTo(1, 10);
   });
 
-  it('computes exact FAPI super-exponential poly-pow cost', () => {
+  it('computes exact FAPI super-exponential poly-pow cost (with optional flatOffset)', () => {
     const lvl0 = BigNum.fapiPolyPow(5, 1, 1.075, 0.00375, 0);
     expect(lvl0.e).toBe(0);
     expect(lvl0.m).toBeCloseTo(5, 6);
@@ -36,6 +36,20 @@ describe('BigNum', () => {
     const lvl97 = BigNum.fapiPolyPow(5, 1, 1.075, 0.00375, 97);
     expect(lvl97.e).toBeGreaterThan(15);
     expect(Number.isFinite(lvl97.m)).toBe(true);
+
+    // Healthy Potato: 1 + L * (1.015 + 0.00075 * L)^L
+    const hp0 = BigNum.fapiPolyPow(0, 1, 1.015, 0.00075, 0, 1);
+    expect(hp0).toEqual({ m: 1, e: 0 });
+    const hp213 = BigNum.fapiPolyPow(0, 1, 1.015, 0.00075, 213, 1);
+    expect(hp213.e).toBe(17);
+    expect(hp213.m).toBeCloseTo(1.69, 2);
+
+    // Improve Harvest Formula: 2 + (2 * L) * (1.025 + 0.00125 * L)^L
+    const mh0 = BigNum.fapiPolyPow(0, 2, 1.025, 0.00125, 0, 2);
+    expect(mh0).toEqual({ m: 2, e: 0 });
+    const mh166 = BigNum.fapiPolyPow(0, 2, 1.025, 0.00125, 166, 2);
+    expect(mh166.e).toBe(17);
+    expect(mh166.m).toBeCloseTo(3.91, 2);
   });
 
   it('computes ratioPercent and formats values cleanly', () => {

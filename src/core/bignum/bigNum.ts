@@ -160,16 +160,25 @@ export const BigNum = {
   },
 
   /**
-   * Exact FAPI super-exponential shop cost: (c0 + c1 * L) * (r0 + r1 * L)^L
+   * Exact FAPI super-exponential shop cost: flatOffset + (c0 + c1 * L) * (r0 + r1 * L)^L
    */
-  fapiPolyPow(c0: number, c1: number, r0: number, r1: number, level: number): BigNumValue {
+  fapiPolyPow(
+    c0: number,
+    c1: number,
+    r0: number,
+    r1: number,
+    level: number,
+    flatOffset = 0,
+  ): BigNumValue {
     const coeff = c0 + c1 * level;
     const rate = r0 + r1 * level;
-    if (coeff <= 0 || rate <= 0) return { m: 0, e: 0 };
+    const base = flatOffset > 0 ? this.fromNumber(flatOffset) : { m: 0, e: 0 };
+    if (coeff <= 0 || rate <= 0) return base;
     const log10Total = Math.log10(coeff) + level * Math.log10(rate);
     const e = Math.floor(log10Total);
     const m = Math.pow(10, log10Total - e);
-    return this.normalize(m, e);
+    const term = this.normalize(m, e);
+    return flatOffset > 0 ? this.add(base, term) : term;
   },
 
   log10(a: BigNumValue): number {
