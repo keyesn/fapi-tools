@@ -64,7 +64,9 @@ fapi-tools/
 │           ├── store/         # Tool-scoped Zustand store + legacy localStorage migration
 │           └── components/    # Tool-specific React components
 ├── tests/                     # Vitest tests mirroring src/ (plus architecture/ boundary tests)
-├── docs/specs/                # Lightweight specs for planned tools & major features
+├── docs/
+│   ├── adr/                   # Settled architectural & design decision records (ADRs)
+│   └── specs/                 # Lightweight specs for planned tools & major features
 ├── .agents/                   # Workspace agent skills (.agents/skills/) & lifecycle hooks (hooks.json)
 ├── public/                    # Static assets (favicon.svg)
 └── .github/workflows/         # CI (ci.yml) and GitHub Pages deployment (deploy-pages.yml)
@@ -77,6 +79,7 @@ fapi-tools/
 - **Pluggable Tool Slices:** Each tool lives in `src/tools/<tool-id>/` and is registered once in `src/tools/registry.ts` (`TOOLS`). `AppShell` renders navigation tabs and `App.tsx` creates lazy-loaded routes automatically from `TOOLS`.
 - **Static Hosting Compatibility:** `App.tsx` uses `HashRouter` and `vite.config.ts` sets `base: './'`. Preserve relative asset paths so GitHub Pages subpath hosting does not break.
 - **State Persistence:** Tool stores use Zustand's `persist` middleware with namespaced keys (`fapi_tools:<tool_name>:v1`, e.g., `fapi_tools:fry_splitter:v1`).
+- **Architectural Decisions (ADRs):** Settled architectural and design trade-offs are recorded in `docs/adr/` (short operational conventions belong in this file). Check relevant ADRs before changing architecture, state, or tooling conventions, and do not re-litigate accepted decisions.
 
 ## Code Conventions
 
