@@ -2,12 +2,167 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+:root {
+  color-scheme: light;
+
+  /* Warm neutral surfaces (light) */
+  --app-canvas: #f7f5f0;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #f1eee7;
+  --app-surface-hover: #e8e3d9;
+  --app-border: #e2ddd3;
+  --app-border-strong: #cbc4b6;
+
+  /* Text hierarchy (light) */
+  --app-ink: #1c1917;
+  --app-ink-secondary: #44403c;
+  --app-ink-muted: #68625a;
+
+  /* Primary warm golden-amber accent (light) */
+  --app-accent: #b45309;
+  --app-accent-hover: #92400e;
+  --app-accent-fg: #ffffff;
+  --app-accent-soft: #fef3c7;
+  --app-accent-text: #92400e;
+  --app-accent-border: #f3ce83;
+  --app-accent-bar: #d97706;
+
+  /* Secondary Unique Corner violet accent (light) */
+  --app-unique-bar: #7c3aed;
+  --app-unique-soft: #f3e8ff;
+  --app-unique-text: #6d28d9;
+  --app-unique-border: #d8b4fe;
+
+  /* Semantic accents (light) */
+  --app-positive-soft: #ecfdf5;
+  --app-positive-hover: #d1fae5;
+  --app-positive-text: #047857;
+  --app-positive-border: #a7f3d0;
+
+  --app-info-soft: #ecfeff;
+  --app-info-text: #0e7490;
+  --app-info-border: #a5f3fc;
+
+  --app-danger-soft: #fff1f2;
+  --app-danger-hover: #ffe4e6;
+  --app-danger-text: #be123c;
+  --app-danger-border: #fecdd3;
+
+  --app-milestone-soft: #fdf4ff;
+  --app-milestone-text: #a21caf;
+  --app-milestone-border: #f0abfc;
+
+  /* Overlay & scrollbars */
+  --app-scrim: rgba(28, 25, 23, 0.48);
+  --app-scroll-track: #ece8df;
+  --app-scroll-thumb: #c5beb0;
+  --app-scroll-thumb-hover: #a69e8f;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Warm charcoal surfaces (dark) */
+  --app-canvas: #161513;
+  --app-surface: #1f1d1a;
+  --app-surface-subtle: #282521;
+  --app-surface-hover: #332f2a;
+  --app-border: #322e29;
+  --app-border-strong: #47423b;
+
+  /* Text hierarchy (dark) */
+  --app-ink: #f5f3ef;
+  --app-ink-secondary: #d4cfc7;
+  --app-ink-muted: #a19a90;
+
+  /* Primary warm golden-amber accent (dark) */
+  --app-accent: #d99b38;
+  --app-accent-hover: #e5ad4e;
+  --app-accent-fg: #161513;
+  --app-accent-soft: rgba(217, 155, 56, 0.14);
+  --app-accent-text: #ebb964;
+  --app-accent-border: rgba(217, 155, 56, 0.34);
+  --app-accent-bar: #d99b38;
+
+  /* Secondary Unique Corner violet accent (dark) */
+  --app-unique-bar: #9f7aea;
+  --app-unique-soft: rgba(159, 122, 234, 0.15);
+  --app-unique-text: #c4b5fd;
+  --app-unique-border: rgba(159, 122, 234, 0.35);
+
+  /* Semantic accents (dark) */
+  --app-positive-soft: rgba(52, 211, 153, 0.12);
+  --app-positive-hover: rgba(52, 211, 153, 0.2);
+  --app-positive-text: #6ee7b7;
+  --app-positive-border: rgba(52, 211, 153, 0.32);
+
+  --app-info-soft: rgba(56, 189, 248, 0.12);
+  --app-info-text: #7dd3fc;
+  --app-info-border: rgba(56, 189, 248, 0.3);
+
+  --app-danger-soft: rgba(244, 63, 94, 0.13);
+  --app-danger-hover: rgba(244, 63, 94, 0.22);
+  --app-danger-text: #fda4af;
+  --app-danger-border: rgba(244, 63, 94, 0.32);
+
+  --app-milestone-soft: rgba(217, 70, 239, 0.14);
+  --app-milestone-text: #f0abfc;
+  --app-milestone-border: rgba(217, 70, 239, 0.34);
+
+  /* Overlay & scrollbars */
+  --app-scrim: rgba(12, 11, 10, 0.72);
+  --app-scroll-track: #1c1a17;
+  --app-scroll-thumb: #3b3630;
+  --app-scroll-thumb-hover: #524b42;
+}
+
+@theme inline {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --color-slate-850: #151e2e;
-  --color-slate-925: #0c121e;
-  --color-slate-950: #080c14;
+
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-surface-subtle: var(--app-surface-subtle);
+  --color-surface-hover: var(--app-surface-hover);
+  --color-border: var(--app-border);
+  --color-border-strong: var(--app-border-strong);
+
+  --color-ink: var(--app-ink);
+  --color-ink-secondary: var(--app-ink-secondary);
+  --color-ink-muted: var(--app-ink-muted);
+
+  --color-accent: var(--app-accent);
+  --color-accent-hover: var(--app-accent-hover);
+  --color-accent-fg: var(--app-accent-fg);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-accent-text: var(--app-accent-text);
+  --color-accent-border: var(--app-accent-border);
+  --color-accent-bar: var(--app-accent-bar);
+
+  --color-unique-bar: var(--app-unique-bar);
+  --color-unique-soft: var(--app-unique-soft);
+  --color-unique-text: var(--app-unique-text);
+  --color-unique-border: var(--app-unique-border);
+
+  --color-positive-soft: var(--app-positive-soft);
+  --color-positive-hover: var(--app-positive-hover);
+  --color-positive-text: var(--app-positive-text);
+  --color-positive-border: var(--app-positive-border);
+
+  --color-info-soft: var(--app-info-soft);
+  --color-info-text: var(--app-info-text);
+  --color-info-border: var(--app-info-border);
+
+  --color-danger-soft: var(--app-danger-soft);
+  --color-danger-hover: var(--app-danger-hover);
+  --color-danger-text: var(--app-danger-text);
+  --color-danger-border: var(--app-danger-border);
+
+  --color-milestone-soft: var(--app-milestone-soft);
+  --color-milestone-text: var(--app-milestone-text);
+  --color-milestone-border: var(--app-milestone-border);
+
+  --color-scrim: var(--app-scrim);
 }
 
 ::-webkit-scrollbar {
@@ -15,14 +170,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-slate-925);
+  background: var(--app-scroll-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #263349;
+  background: var(--app-scroll-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b4d6b;
+  background: var(--app-scroll-thumb-hover);
 }
 
 input[type='number']::-webkit-inner-spin-button,

@@ -20,7 +20,7 @@ export function App() {
                 element={
                   <Suspense
                     fallback={
-                      <div className="py-12 text-center text-sm text-slate-400">
+                      <div className="py-12 text-center text-sm text-ink-muted">
                         Loading {tool.name}...
                       </div>
                     }

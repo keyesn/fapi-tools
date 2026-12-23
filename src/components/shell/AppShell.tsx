@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { GAME_DATA_VERSION } from '../../data/version';
 import { useSaveStore } from '../../stores/saveStore';
+import { useThemeStore } from '../../stores/themeStore';
 import { TOOLS } from '../../tools/registry';
 import { ToastContainer } from '../ui/ToastContainer';
 import { SaveImportModal } from './SaveImportModal';
@@ -9,30 +11,32 @@ import { SaveStatusPill } from './SaveStatusPill';
 
 export function AppShell() {
   const hydratePinnedHandle = useSaveStore((s) => s.hydratePinnedHandle);
+  const theme = useThemeStore((s) => s.theme);
+  const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
   useEffect(() => {
     void hydratePinnedHandle();
   }, [hydratePinnedHandle]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-      <header className="border-b border-slate-800/80 bg-slate-925/90 backdrop-blur sticky top-0 z-30">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col transition-colors duration-150">
+      <header className="border-b border-border bg-surface/90 backdrop-blur sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-extrabold text-lg">
+              <div className="w-9 h-9 rounded-xl bg-accent-soft border border-accent-border flex items-center justify-center text-lg">
                 🍟
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                  <span className="text-base sm:text-lg font-bold tracking-tight text-ink">
                     FAPI Tools
                   </span>
-                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                  <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-accent-soft text-accent-text border border-accent-border">
                     {GAME_DATA_VERSION}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 hidden sm:block">
+                <p className="text-xs text-ink-muted hidden sm:block">
                   Farmers Against Potatoes Idle Suite
                 </p>
               </div>
@@ -40,17 +44,17 @@ export function AppShell() {
 
             <nav
               aria-label="Tools"
-              className="flex items-center gap-1 border-l border-slate-800 pl-4"
+              className="flex items-center gap-1 border-l border-border pl-4"
             >
               {TOOLS.map((tool) => (
                 <NavLink
                   key={tool.id}
                   to={tool.path}
                   className={({ isActive }) =>
-                    `px-3 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5 ${
+                    `px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition inline-flex items-center gap-1.5 ${
                       isActive
-                        ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                        : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/70 border border-transparent'
+                        ? 'bg-accent-soft text-accent-text border border-accent-border'
+                        : 'text-ink-muted hover:text-ink hover:bg-surface-subtle border border-transparent'
                     }`
                   }
                 >
@@ -61,7 +65,18 @@ export function AppShell() {
             </nav>
           </div>
 
-          <SaveStatusPill />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="p-2 rounded-xl bg-surface-subtle hover:bg-surface-hover text-ink-secondary hover:text-ink border border-border transition cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <SaveStatusPill />
+          </div>
         </div>
       </header>
 

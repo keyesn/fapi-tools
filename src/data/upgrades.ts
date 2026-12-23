@@ -43,22 +43,22 @@ export interface WatchlistPriorityMeta {
 export const WATCHLIST_PRIORITIES: Readonly<Record<WatchlistPriority, WatchlistPriorityMeta>> = {
   milestone: {
     label: 'Milestone',
-    badgeClass: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40',
+    badgeClass: 'bg-milestone-soft text-milestone-text border-milestone-border',
     weights: { farm: 2.2, balanced: 5.5 },
   },
   high: {
     label: 'High',
-    badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+    badgeClass: 'bg-unique-soft text-unique-text border-unique-border',
     weights: { farm: 1.1, balanced: 2.8 },
   },
   standard: {
     label: 'Standard',
-    badgeClass: 'bg-slate-800 text-slate-300 border-slate-700',
+    badgeClass: 'bg-surface-subtle text-ink-secondary border-border',
     weights: { farm: 0.45, balanced: 1.4 },
   },
   skip: {
     label: 'Skip',
-    badgeClass: 'bg-slate-900 text-slate-500 border-slate-800',
+    badgeClass: 'bg-canvas text-ink-muted border-border',
     weights: { farm: 0, balanced: 0 },
   },
 };

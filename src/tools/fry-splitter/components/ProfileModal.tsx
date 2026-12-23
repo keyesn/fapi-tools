@@ -75,7 +75,7 @@ export function ProfileModal({ mode, onClose }: ProfileModalProps) {
         onChange={(e) => setText(e.target.value)}
         readOnly={mode === 'export'}
         rows={12}
-        className="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-amber-500"
+        className="w-full rounded-xl bg-surface-subtle border border-border-strong p-3 text-xs font-mono text-ink focus:outline-none focus:border-accent"
       />
     </Modal>
   );

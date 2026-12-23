@@ -25,58 +25,62 @@ export function SplitSummaryCard({ plan }: SplitSummaryCardProps) {
   };
 
   return (
-    <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/80 shadow-xl flex flex-col overflow-hidden">
+    <div className="lg:col-span-7 rounded-2xl border border-border bg-surface shadow-xs flex flex-col overflow-hidden">
       <div className="p-5 space-y-4 flex-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-white">Recommended Split &amp; Buy Queue</h2>
-          <span className="text-[11px] font-mono text-slate-400">
+          <h2 className="text-base font-semibold text-ink">Recommended Split &amp; Buy Queue</h2>
+          <span className="text-xs font-mono tabular-nums text-ink-muted">
             {plan.steps.length} action{plan.steps.length === 1 ? '' : 's'}
           </span>
         </div>
 
         {/* Visual Split Ratio Bar */}
-        <div className="h-3 w-full rounded-full bg-slate-950 border border-slate-800 overflow-hidden flex">
+        <div className="h-3 w-full rounded-full bg-surface-subtle border border-border overflow-hidden flex">
           <div
             style={{ width: `${regPct}%` }}
-            className="bg-amber-400 transition-all duration-300"
+            className="bg-accent-bar transition-all duration-300"
             title={`French Fry Corner: ${regPct.toFixed(1)}%`}
           />
           <div
             style={{ width: `${uniqPct}%` }}
-            className="bg-purple-500 transition-all duration-300"
+            className="bg-unique-bar transition-all duration-300"
             title={`Unique Corner: ${uniqPct.toFixed(1)}%`}
           />
           <div
             style={{ width: `${remPct}%` }}
-            className="bg-slate-700/60 transition-all duration-300"
+            className="bg-border-strong/70 transition-all duration-300"
             title={`Saved: ${remPct.toFixed(1)}%`}
           />
         </div>
 
         {/* 3 KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-3 rounded-xl bg-slate-950 border border-amber-500/25">
-            <div className="text-[11px] font-semibold text-amber-400">French Fry Corner</div>
-            <div className="text-base font-mono font-extrabold text-white mt-0.5">
+          <div className="p-3.5 rounded-xl bg-surface-subtle border border-accent-border">
+            <div className="text-xs font-semibold text-accent-text">French Fry Corner</div>
+            <div className="text-lg font-mono tabular-nums font-bold text-ink mt-1">
               {BigNum.format(plan.spentRegular)}
             </div>
-            <div className="text-[11px] text-slate-400 font-mono">{regPct.toFixed(1)}%</div>
+            <div className="text-xs text-ink-muted font-mono tabular-nums">
+              {regPct.toFixed(1)}%
+            </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-950 border border-purple-500/25">
-            <div className="text-[11px] font-semibold text-purple-300">Unique Corner</div>
-            <div className="text-base font-mono font-extrabold text-white mt-0.5">
+          <div className="p-3.5 rounded-xl bg-surface-subtle border border-unique-border">
+            <div className="text-xs font-semibold text-unique-text">Unique Corner</div>
+            <div className="text-lg font-mono tabular-nums font-bold text-ink mt-1">
               {BigNum.format(plan.spentUnique)}
             </div>
-            <div className="text-[11px] text-slate-400 font-mono">{uniqPct.toFixed(1)}%</div>
+            <div className="text-xs text-ink-muted font-mono tabular-nums">
+              {uniqPct.toFixed(1)}%
+            </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-            <div className="text-[11px] font-semibold text-slate-400">Saved / Unspent</div>
-            <div className="text-base font-mono font-extrabold text-slate-200 mt-0.5">
+          <div className="p-3.5 rounded-xl bg-surface-subtle border border-border">
+            <div className="text-xs font-semibold text-ink-secondary">Saved / Unspent</div>
+            <div className="text-lg font-mono tabular-nums font-bold text-ink mt-1">
               {BigNum.format(plan.remaining)}
             </div>
-            <div className="text-[10px] text-slate-400 truncate" title={plan.savedReason}>
+            <div className="text-xs text-ink-muted truncate" title={plan.savedReason}>
               {plan.savedReason}
             </div>
           </div>
@@ -84,9 +88,9 @@ export function SplitSummaryCard({ plan }: SplitSummaryCardProps) {
 
         {/* Ordered Shopping Queue */}
         <div className="space-y-2">
-          <div className="text-xs font-semibold text-slate-300">Ordered Shopping Queue</div>
+          <div className="text-[13px] font-semibold text-ink-secondary">Ordered Shopping Queue</div>
           {plan.steps.length === 0 ? (
-            <div className="p-6 rounded-xl bg-slate-950/70 border border-slate-800 text-center text-xs text-slate-400">
+            <div className="p-6 rounded-xl bg-surface-subtle border border-border text-center text-[13px] text-ink-muted">
               {plan.savedReason || 'No affordable upgrades for the current Fry budget.'}
             </div>
           ) : (
@@ -94,24 +98,26 @@ export function SplitSummaryCard({ plan }: SplitSummaryCardProps) {
               {plan.steps.map((step, idx) => (
                 <div
                   key={`${step.id}_${idx}`}
-                  className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-wrap items-center justify-between gap-2"
+                  className="p-3 rounded-xl bg-surface-subtle/75 border border-border flex flex-wrap items-center justify-between gap-2"
                 >
                   <div className="space-y-0.5 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11px] font-mono text-slate-500">#{idx + 1}</span>
+                      <span className="text-xs font-mono tabular-nums text-ink-muted">
+                        #{idx + 1}
+                      </span>
                       <Badge color={step.shop === 'unique' ? 'purple' : 'amber'}>
                         {step.shop === 'unique' ? 'Unique' : 'Regular'}
                       </Badge>
-                      <span className="text-xs font-bold text-white">{step.name}</span>
+                      <span className="text-[13px] font-semibold text-ink">{step.name}</span>
                       {!step.isMainGame && !step.isWatchlist && (
-                        <span className="text-[11px] font-mono text-emerald-300">
+                        <span className="text-xs font-mono tabular-nums font-medium text-positive-text">
                           Lv {step.fromLevel} → {step.toLevel} (+{step.count})
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] text-slate-400">{step.reason}</div>
+                    <div className="text-xs text-ink-muted">{step.reason}</div>
                   </div>
-                  <div className="font-mono text-xs font-bold text-amber-300 shrink-0">
+                  <div className="font-mono tabular-nums text-[13px] font-semibold text-accent-text shrink-0">
                     {BigNum.format(step.cost)}
                   </div>
                 </div>
@@ -121,12 +127,12 @@ export function SplitSummaryCard({ plan }: SplitSummaryCardProps) {
         </div>
       </div>
 
-      <div className="px-5 py-3.5 border-t border-slate-800 bg-slate-925/80 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] text-slate-400">
+      <div className="px-5 py-3.5 border-t border-border bg-surface-subtle flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs text-ink-muted">
           Updates your local levels &amp; remaining Fries to match the simulated plan.
         </span>
         <Button variant="primary" disabled={plan.steps.length === 0} onClick={handleApply}>
-          <CheckCircle2 className="w-3.5 h-3.5" />
+          <CheckCircle2 className="w-4 h-4" />
           Apply Recommended Buys
         </Button>
       </div>

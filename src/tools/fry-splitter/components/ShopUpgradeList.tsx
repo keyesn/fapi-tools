@@ -32,13 +32,13 @@ export function ShopUpgradeList({
   const formulaCtx = { strategy, levels, customFormulas, costOverrides };
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/80 shadow-xl overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-800 bg-slate-925/80">
-        <h2 className="text-sm font-bold text-white">{title}</h2>
-        <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>
+    <div className="rounded-2xl border border-border bg-surface shadow-xs overflow-hidden">
+      <div className="px-5 py-4 border-b border-border bg-surface-subtle">
+        <h2 className="text-base font-semibold text-ink">{title}</h2>
+        <p className="text-xs text-ink-muted mt-0.5">{subtitle}</p>
       </div>
 
-      <div className="divide-y divide-slate-800/80">
+      <div className="divide-y divide-border">
         {upgrades.map((upg) => {
           const curLevel = levels[upg.id] ?? 0;
           const nextCost = getUpgradeNextCost(upg, curLevel, formulaCtx);
@@ -51,33 +51,33 @@ export function ShopUpgradeList({
             <div
               key={upg.id}
               className={`px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 transition ${
-                planStep ? 'bg-amber-500/5' : ''
+                planStep ? 'bg-accent-soft/45' : ''
               }`}
             >
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-bold text-white">{upg.name}</span>
+                  <span className="text-sm font-semibold text-ink">{upg.name}</span>
                   <Badge color={upg.tagColor}>{upg.tag}</Badge>
                   {liveBonus && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 border border-slate-700">
+                    <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded-md bg-surface-subtle text-positive-text border border-border font-medium">
                       ×{liveBonus}
                     </span>
                   )}
                   {planStep && (
-                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    <span className="text-[11px] font-mono tabular-nums font-semibold px-1.5 py-0.5 rounded-md bg-accent-soft text-accent-text border border-accent-border">
                       Buy +{planStep.count}
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-400">{upg.desc}</p>
-                <div className="flex items-center gap-3 text-[11px] font-mono">
-                  <span className="text-slate-400">
+                <p className="text-xs text-ink-muted leading-relaxed">{upg.desc}</p>
+                <div className="flex items-center gap-3 text-xs font-mono tabular-nums pt-0.5">
+                  <span className="text-ink-muted">
                     Next:{' '}
-                    <strong className={hasOverride ? 'text-cyan-300' : 'text-amber-300'}>
+                    <strong className={hasOverride ? 'text-info-text' : 'text-accent-text'}>
                       {nextCost ? BigNum.format(nextCost) : 'MAX / Catalog'}
                     </strong>
                     {nextTierBonus && (
-                      <span className="text-emerald-300 ml-1">
+                      <span className="text-positive-text ml-1 font-medium">
                         ({nextTierBonus === 'POW' ? 'POW' : `×${nextTierBonus}`})
                       </span>
                     )}
@@ -86,7 +86,7 @@ export function ShopUpgradeList({
                     <button
                       type="button"
                       onClick={() => onOpenCostOverride(upg.id)}
-                      className="text-[10px] text-slate-400 hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-sans text-ink-muted hover:text-accent-text inline-flex items-center gap-1 cursor-pointer transition"
                     >
                       <SlidersHorizontal className="w-3 h-3" />
                       {hasOverride ? 'Override Active' : 'Set Cost'}
@@ -102,7 +102,7 @@ export function ShopUpgradeList({
                   aria-label={`Decrease ${upg.name} level`}
                   disabled={upg.id === 'uniq_main_game' || curLevel <= 0}
                   onClick={() => setUpgradeLevel(upg.id, curLevel - 1)}
-                  className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-surface-subtle hover:bg-surface-hover text-ink-secondary hover:text-ink border border-border-strong flex items-center justify-center disabled:opacity-35 cursor-pointer transition"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
@@ -112,7 +112,7 @@ export function ShopUpgradeList({
                   value={curLevel}
                   disabled={upg.id === 'uniq_main_game'}
                   onChange={(e) => setUpgradeLevel(upg.id, Number(e.target.value) || 0)}
-                  className="w-16 text-center rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none py-1 text-xs font-mono font-bold text-white disabled:opacity-60"
+                  className="w-16 text-center rounded-lg bg-surface-subtle border border-border-strong focus:border-accent focus:outline-none py-1.5 text-[13px] font-mono tabular-nums font-semibold text-ink disabled:opacity-60"
                 />
                 <button
                   type="button"
@@ -122,7 +122,7 @@ export function ShopUpgradeList({
                     (upg.maxLevel !== null && curLevel >= upg.maxLevel)
                   }
                   onClick={() => setUpgradeLevel(upg.id, curLevel + 1)}
-                  className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-surface-subtle hover:bg-surface-hover text-ink-secondary hover:text-ink border border-border-strong flex items-center justify-center disabled:opacity-35 cursor-pointer transition"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>

@@ -32,33 +32,33 @@ export function CalibrationDrawer({ open, onToggle }: CalibrationDrawerProps) {
             showToast('Cleared custom formulas & cost overrides', '🔄');
           }}
         >
-          <RotateCcw className="w-3 h-3" /> Reset All
+          <RotateCcw className="w-3.5 h-3.5" /> Reset All
         </Button>
       }
     >
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-800 text-[11px] text-slate-400">
-              <th className="py-2 pr-3">Upgrade</th>
-              <th className="py-2 px-2">Base Cost Override</th>
-              <th className="py-2 px-2">Mult Override</th>
-              <th className="py-2 pl-2">Weight ({strategy})</th>
+            <tr className="border-b border-border text-xs text-ink-muted">
+              <th className="py-2 pr-3 font-medium">Upgrade</th>
+              <th className="py-2 px-2 font-medium">Base Cost Override</th>
+              <th className="py-2 px-2 font-medium">Mult Override</th>
+              <th className="py-2 pl-2 font-medium">Weight ({strategy})</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/70">
+          <tbody className="divide-y divide-border">
             {DEFAULT_UPGRADES.filter((u) => u.id !== 'uniq_main_game').map((upg) => {
               const custom = customFormulas[upg.id] ?? {};
               return (
                 <tr key={upg.id}>
-                  <td className="py-2 pr-3 font-medium text-slate-200">{upg.name}</td>
+                  <td className="py-2 pr-3 font-medium text-ink-secondary">{upg.name}</td>
                   <td className="py-2 px-2">
                     <input
                       type="text"
                       value={custom.baseCost ?? ''}
                       placeholder={upg.baseCost || 'exact'}
                       onChange={(e) => setCustomFormula(upg.id, { baseCost: e.target.value })}
-                      className="w-28 rounded bg-slate-950 border border-slate-700 px-2 py-1 font-mono text-[11px] text-amber-300"
+                      className="w-28 rounded-lg bg-surface-subtle border border-border-strong px-2 py-1 font-mono text-xs text-accent-text placeholder:text-ink-muted focus:border-accent focus:outline-none"
                     />
                   </td>
                   <td className="py-2 px-2">
@@ -72,7 +72,7 @@ export function CalibrationDrawer({ open, onToggle }: CalibrationDrawerProps) {
                           costMult: e.target.value ? Number(e.target.value) : undefined,
                         })
                       }
-                      className="w-24 rounded bg-slate-950 border border-slate-700 px-2 py-1 font-mono text-[11px] text-slate-200"
+                      className="w-24 rounded-lg bg-surface-subtle border border-border-strong px-2 py-1 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
                     />
                   </td>
                   <td className="py-2 pl-2">
@@ -86,7 +86,7 @@ export function CalibrationDrawer({ open, onToggle }: CalibrationDrawerProps) {
                           weightOverride: e.target.value ? Number(e.target.value) : undefined,
                         })
                       }
-                      className="w-24 rounded bg-slate-950 border border-slate-700 px-2 py-1 font-mono text-[11px] text-emerald-300"
+                      className="w-24 rounded-lg bg-surface-subtle border border-border-strong px-2 py-1 font-mono text-xs text-positive-text placeholder:text-ink-muted focus:border-accent focus:outline-none"
                     />
                   </td>
                 </tr>

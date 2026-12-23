@@ -10,8 +10,8 @@ export function ToastContainer() {
       }`}
     >
       {toast && (
-        <div className="bg-slate-800 border border-amber-500/40 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
-          <span className="text-amber-400 text-base">{toast.icon}</span>
+        <div className="bg-surface border border-border-strong text-ink px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+          <span className="text-accent-text text-base">{toast.icon}</span>
           <span>{toast.message}</span>
         </div>
       )}

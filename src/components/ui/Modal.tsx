@@ -33,24 +33,24 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-scrim backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
-        className={`bg-slate-900 border border-slate-700 rounded-2xl w-full ${maxWidthClass} shadow-2xl overflow-hidden my-auto`}
+        className={`bg-surface border border-border-strong rounded-2xl w-full ${maxWidthClass} shadow-xl overflow-hidden my-auto`}
       >
-        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-4">
+        <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm sm:text-base font-bold text-white">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>}
+            <h3 className="text-base font-semibold text-ink">{title}</h3>
+            {subtitle && <p className="text-[13px] text-ink-muted mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-subtle transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -59,7 +59,7 @@ export function Modal({
         <div className="p-5 max-h-[75vh] overflow-y-auto">{children}</div>
 
         {footer && (
-          <div className="px-5 py-3.5 border-t border-slate-800 bg-slate-925/80 flex items-center justify-end gap-2">
+          <div className="px-5 py-3.5 border-t border-border bg-surface-subtle flex items-center justify-end gap-2">
             {footer}
           </div>
         )}

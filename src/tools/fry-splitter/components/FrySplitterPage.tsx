@@ -63,10 +63,10 @@ export function FrySplitterPage() {
       {/* Tool Sub-Header Actions */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
             Fry Splitter Optimizer
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-[13px] text-ink-muted mt-0.5">
             French Fry Corner vs. Unique French Fry Corner Allocation Optimizer • 250-Card Exact
             Formulas
           </p>

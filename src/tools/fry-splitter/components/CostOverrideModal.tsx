@@ -59,14 +59,14 @@ export function CostOverrideModal({ upgradeId, onClose }: CostOverrideModalProps
       }
     >
       <div className="space-y-2">
-        <label className="text-xs font-semibold text-slate-300">Exact Next Cost</label>
+        <label className="text-[13px] font-medium text-ink-secondary">Exact Next Cost</label>
         <input
           type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="e.g. 4.25e17"
           autoFocus
-          className="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none px-3 py-2 text-sm font-mono text-amber-300"
+          className="w-full rounded-xl bg-surface-subtle border border-border-strong focus:border-accent focus:outline-none px-3.5 py-2.5 text-sm font-mono text-accent-text placeholder:text-ink-muted"
         />
       </div>
     </Modal>

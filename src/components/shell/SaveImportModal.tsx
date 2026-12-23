@@ -107,10 +107,10 @@ export function SaveImportModal() {
     >
       <div className="space-y-4">
         {/* Windows Save Path Box */}
-        <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="p-3.5 rounded-xl bg-surface-subtle border border-border flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="space-y-0.5">
-            <div className="text-slate-400 font-semibold">Default Windows Save Folder</div>
-            <code className="font-mono text-[11px] text-amber-300 break-all">
+            <div className="text-ink-muted font-semibold">Default Windows Save Folder</div>
+            <code className="font-mono text-xs text-accent-text break-all">
               {WINDOWS_SAVE_PATH}
             </code>
           </div>
@@ -121,7 +121,7 @@ export function SaveImportModal() {
               showToast('Windows save path copied!', '📋');
             }}
           >
-            <Copy className="w-3 h-3" /> Copy Path
+            <Copy className="w-3.5 h-3.5" /> Copy Path
           </Button>
         </div>
 
@@ -142,15 +142,15 @@ export function SaveImportModal() {
               }}
               className={`border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition ${
                 isDragging
-                  ? 'border-amber-500 bg-amber-500/10'
-                  : 'border-slate-700 hover:border-amber-500/60 bg-slate-950/60'
+                  ? 'border-accent bg-accent-soft'
+                  : 'border-border-strong hover:border-accent bg-surface-subtle/70'
               }`}
             >
-              <FileUp className="w-6 h-6 mx-auto text-amber-400 mb-2" />
-              <div className="text-xs font-bold text-slate-200">
+              <FileUp className="w-6 h-6 mx-auto text-accent-text mb-2" />
+              <div className="text-[13px] font-semibold text-ink">
                 Drop `fapi-save.txt` or click to browse
               </div>
-              <div className="text-[11px] text-slate-400 mt-1">
+              <div className="text-xs text-ink-muted mt-1">
                 {selectedLabel || 'Reads raw ArrayBuffer (JSON, Base64, GZip, Zlib)'}
               </div>
               <input
@@ -176,11 +176,11 @@ export function SaveImportModal() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-300">
+              <label className="text-[13px] font-medium text-ink-secondary">
                 Or paste `copysave` string
               </label>
               <Button size="xs" onClick={handlePasteClipboard}>
-                <Clipboard className="w-3 h-3" /> Paste Clipboard
+                <Clipboard className="w-3.5 h-3.5" /> Paste Clipboard
               </Button>
             </div>
             <textarea
@@ -188,7 +188,7 @@ export function SaveImportModal() {
               onChange={(e) => setPasteText(e.target.value)}
               rows={4}
               placeholder="Paste exported FAPI save text here..."
-              className="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none p-2.5 text-xs font-mono text-slate-200"
+              className="w-full rounded-xl bg-surface-subtle border border-border-strong focus:border-accent focus:outline-none p-2.5 text-xs font-mono text-ink placeholder:text-ink-muted"
             />
             <Button
               variant="secondary"
@@ -209,23 +209,23 @@ export function SaveImportModal() {
 
         {/* Status / Diagnostics */}
         {lastError && (
-          <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs space-y-1.5">
-            <div className="font-bold text-rose-300">
+          <div className="p-3.5 rounded-xl bg-danger-soft border border-danger-border text-danger-text text-xs space-y-1.5">
+            <div className="font-semibold">
               ⚠ Could not decode {lastError.sourceLabel} ({lastError.byteLength.toLocaleString()}{' '}
               bytes)
             </div>
-            <div className="text-[11px]">{lastError.message}</div>
-            <details className="pt-1 text-[11px]">
-              <summary className="cursor-pointer font-semibold text-amber-300 hover:underline">
+            <div>{lastError.message}</div>
+            <details className="pt-1">
+              <summary className="cursor-pointer font-semibold text-accent-text hover:underline">
                 Diagnostic Byte Header (First 64 bytes Hex / ASCII)
               </summary>
-              <div className="mt-1.5 p-2 rounded bg-slate-950 border border-rose-500/30 font-mono text-[10px] text-slate-300 space-y-1 overflow-x-auto">
+              <div className="mt-1.5 p-2.5 rounded-lg bg-surface border border-danger-border font-mono text-xs text-ink-secondary space-y-1 overflow-x-auto">
                 <div>
-                  <span className="text-slate-500">HEX:</span>{' '}
+                  <span className="text-ink-muted">HEX:</span>{' '}
                   {formatBytesDiagnostic(lastError.rawBytes).hex || '(empty)'}
                 </div>
                 <div>
-                  <span className="text-slate-500">ASC:</span>{' '}
+                  <span className="text-ink-muted">ASC:</span>{' '}
                   {formatBytesDiagnostic(lastError.rawBytes).ascii || '(empty)'}
                 </div>
               </div>
@@ -235,19 +235,19 @@ export function SaveImportModal() {
 
         {draftSession && (
           <div className="space-y-3">
-            <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs space-y-1">
+            <div className="p-3.5 rounded-xl bg-positive-soft border border-positive-border text-positive-text text-xs space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold text-emerald-300">
+                <span className="font-semibold">
                   ✓ Decoded {draftSession.sourceLabel} ({draftSession.byteLength.toLocaleString()}{' '}
                   bytes)
                 </span>
-                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                <span className="font-mono text-xs px-2 py-0.5 rounded bg-surface/70 border border-positive-border">
                   {draftSession.formatSummary}
                 </span>
               </div>
-              <div className="text-[11px] text-emerald-100/80">
+              <div className="text-ink-secondary">
                 Available Fries:{' '}
-                <strong className="font-mono text-amber-300">
+                <strong className="font-mono text-accent-text">
                   {availCandidate ? BigNum.format(availCandidate.bn) : 'Not mapped'}
                 </strong>{' '}
                 • Found <strong>{draftSession.scan.fryCandidates.length}</strong> Fry fields and{' '}
@@ -255,27 +255,29 @@ export function SaveImportModal() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 overflow-hidden">
+            <div className="rounded-xl border border-border bg-surface-subtle/60 overflow-hidden">
               <button
                 type="button"
                 onClick={() => setShowInspector((v) => !v)}
-                className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-slate-300 hover:bg-slate-900 flex items-center justify-between"
+                className="w-full px-3.5 py-2.5 text-left text-[13px] font-medium text-ink-secondary hover:bg-surface-hover flex items-center justify-between cursor-pointer"
               >
                 <span>Raw Save Field Inspector &amp; Index Remapper</span>
-                <span className="text-amber-400">{showInspector ? 'Hide ▲' : 'Show ▼'}</span>
+                <span className="text-accent-text text-xs font-semibold">
+                  {showInspector ? 'Hide ▲' : 'Show ▼'}
+                </span>
               </button>
 
               {showInspector && (
-                <div className="p-3.5 border-t border-slate-800 space-y-3 text-xs">
+                <div className="p-3.5 border-t border-border space-y-3 text-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label className="space-y-1">
-                      <span className="text-[11px] text-slate-400">Available Fries Field</span>
+                      <span className="text-xs text-ink-muted">Available Fries Field</span>
                       <select
                         value={draftSession.mapping.availFryPath}
                         onChange={(e) =>
                           updateDraftMapping((m) => ({ ...m, availFryPath: e.target.value }))
                         }
-                        className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-200"
+                        className="w-full rounded-lg bg-surface border border-border-strong px-2.5 py-1.5 text-xs font-mono text-ink"
                       >
                         {draftSession.scan.fryCandidates.map((c) => (
                           <option key={c.path} value={c.path}>
@@ -286,13 +288,13 @@ export function SaveImportModal() {
                     </label>
 
                     <label className="space-y-1">
-                      <span className="text-[11px] text-slate-400">Regular Shop Source</span>
+                      <span className="text-xs text-ink-muted">Regular Shop Source</span>
                       <select
                         value={draftSession.mapping.regSourcePath}
                         onChange={(e) =>
                           updateDraftMapping((m) => ({ ...m, regSourcePath: e.target.value }))
                         }
-                        className="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-200"
+                        className="w-full rounded-lg bg-surface border border-border-strong px-2.5 py-1.5 text-xs font-mono text-ink"
                       >
                         {draftSession.scan.upgradeSources.map((s) => (
                           <option key={s.path} value={s.path}>
@@ -303,7 +305,7 @@ export function SaveImportModal() {
                     </label>
                   </div>
 
-                  <div className="max-h-48 overflow-y-auto divide-y divide-slate-800/80 border border-slate-800 rounded-lg">
+                  <div className="max-h-48 overflow-y-auto divide-y divide-border border border-border rounded-lg">
                     {DEFAULT_UPGRADES.map((upg) => {
                       const srcPath =
                         upg.shop === 'unique'
@@ -314,9 +316,9 @@ export function SaveImportModal() {
                       return (
                         <div
                           key={upg.id}
-                          className="px-2.5 py-1.5 flex items-center justify-between gap-2 bg-slate-900/40"
+                          className="px-2.5 py-1.5 flex items-center justify-between gap-2 bg-surface/60"
                         >
-                          <span className="text-[11px] text-slate-300 truncate">{upg.name}</span>
+                          <span className="text-xs text-ink-secondary truncate">{upg.name}</span>
                           <select
                             value={chosen}
                             onChange={(e) =>
@@ -325,7 +327,7 @@ export function SaveImportModal() {
                                 upgradeKeyMap: { ...m.upgradeKeyMap, [upg.id]: e.target.value },
                               }))
                             }
-                            className="rounded bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] font-mono text-slate-200 max-w-[240px]"
+                            className="rounded bg-surface-subtle border border-border-strong px-2 py-1 text-xs font-mono text-ink max-w-[240px]"
                           >
                             <option value="">(Unmapped)</option>
                             {src?.entries.map((entry) => (
