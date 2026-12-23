@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAPI Fry Splitter — Farmers Against Potatoes Idle Optimizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              925: '#0c121e',
+              950: '#080c14',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0c121e; }
+    ::-webkit-scrollbar-thumb { background: #263349; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4d6b; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 max-w-sm">
+    <div class="bg-slate-800 border border-amber-500/40 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+      <span id="toastIcon" class="text-amber-400 text-base">🍟</span>
+      <span id="toastMsg">Updated</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-800/80 bg-slate-925/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-extrabold text-xl">
+          🍟
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">FAPI Fry Splitter</h1>
+            <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+              v2.0 • Full 250-Card Game Catalog &amp; Exact Formulas
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">French Fry Corner vs. Unique French Fry Corner Allocation Optimizer</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Primary Import Save Button + 1-Click Pinned Refresh -->
+        <button
+          id="btnQuickRefreshSave"
+          type="button"
+          title="Re-read pinned fapi-save.txt directly from disk"
+          class="hidden px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Refresh Save
+        </button>
+
+        <button
+          id="btnOpenSaveModal"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-md shadow-amber-500/20 transition flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Import Save (save.txt)
+        </button>
+
+        <button id="btnToggleCalibration" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-850 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          Calibrate Formulas
+        </button>
+
+        <button id="btnExportProfile" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-850 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition">
+          Export JSON
+        </button>
+        <button id="btnImportProfile" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-850 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition">
+          Import JSON
+        </button>
+        <button id="btnZeroLevels" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-850 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition">
+          Zero All Levels
+        </button>
+        <button id="btnResetDefaults" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 transition">
+          Reset Defaults
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Collapsible Formula Calibration Drawer -->
+    <section id="calibrationDrawer" class="hidden bg-slate-900/90 border border-amber-500/30 rounded-2xl p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <h2 class="text-sm font-bold text-amber-400 uppercase tracking-wider">Formula Calibration &amp; Cost Overrides</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Costs scale via <code class="text-amber-300 font-mono">Base Cost × (Scaling ^ Level)</code>. Manual <strong class="text-slate-200">Next Cost</strong> overrides now scale forward by <code class="text-amber-300 font-mono">Scaling ^ ΔLevel</code> across multi-level buys. <strong class="text-slate-200">ROI Weight</strong> is relative value (weight <code class="font-mono">2.0</code> will be bought up to 2× the cost of weight <code class="font-mono">1.0</code>).
+          </p>
+        </div>
+        <button id="btnCloseCalibration" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium">
+          Close Panel
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="text-slate-400 border-b border-slate-800">
+              <th class="py-2 pr-3 font-semibold">Shop</th>
+              <th class="py-2 px-3 font-semibold">Upgrade</th>
+              <th class="py-2 px-3 font-semibold">Base Cost</th>
+              <th class="py-2 px-3 font-semibold">Cost Mult / Lvl</th>
+              <th class="py-2 px-3 font-semibold">ROI Weight</th>
+              <th class="py-2 pl-3 font-semibold text-right">Manual Next Cost Override</th>
+            </tr>
+          </thead>
+          <tbody id="calibrationTableBody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Top Control Panel & Split Summary -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left: Inputs & Strategy Settings (5 cols) -->
+      <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">1. Available Fries &amp; Strategy</h2>
+              <div id="saveMetaStrip" class="text-[11px] font-mono text-slate-400 mt-0.5">Lifetime: 2.75e19 • 16 Farm Prestiges</div>
+            </div>
+            <span id="parsedFriesBadge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">
+              2.17e19 Fries
+            </span>
+          </div>
+
+          <!-- Available Fries Input -->
+          <div>
+            <label for="friesInput" class="block text-xs font-medium text-slate-400 mb-1.5">
+              Current Available Fries <span class="text-slate-500">(supports e.g. 2.17e19, 250B, 1.5Qa, 1.2e450)</span>
+            </label>
+            <div class="flex gap-2">
+              <div class="relative flex-1">
+                <input
+                  id="friesInput"
+                  type="text"
+                  value="2.17e19"
+                  placeholder="e.g. 2.17e19"
+                  class="w-full font-mono text-base font-bold bg-slate-950 border border-slate-700 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-3.5 py-2.5 text-amber-300 outline-none transition"
+                />
+              </div>
+              <button id="btnMultiply10" type="button" title="Multiply Fries by 10 (Simulate Next Prestige)" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-xs font-mono font-semibold text-slate-300 transition">
+                ×10
+              </button>
+              <button id="btnPreset2e19" type="button" title="Set to current save Fries (2.17e19)" class="px-3 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-xs font-mono font-semibold text-amber-400 transition">
+                2.17e19
+              </button>
+            </div>
+          </div>
+
+          <!-- Playstyle / Goal Toggle -->
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Playstyle / Optimization Goal</label>
+            <div class="grid grid-cols-2 gap-2.5" id="strategySelector">
+              <button type="button" data-strategy="farm" class="strategy-btn px-3 py-2.5 rounded-xl border text-left transition">
+                <div class="text-xs font-bold">Push Farming Speed</div>
+                <div class="text-[10px] opacity-80 mt-0.5">Prioritizes Fry Mult &amp; Speed</div>
+              </button>
+              <button type="button" data-strategy="balanced" class="strategy-btn px-3 py-2.5 rounded-xl border text-left transition">
+                <div class="text-xs font-bold">Balanced / Main Game Push</div>
+                <div class="text-[10px] opacity-80 mt-0.5">Weights Unique &amp; Ascension Pts</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unique Corner Budget Threshold Slider -->
+          <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="uniqueCapSlider" class="text-xs font-semibold text-purple-300">
+                Unique Corner Soft Cap (% of Fries)
+              </label>
+              <span id="uniqueCapValue" class="font-mono text-xs font-bold text-purple-400 bg-purple-500/15 px-2 py-0.5 rounded-md border border-purple-500/30">
+                10%
+              </span>
+            </div>
+            <input
+              id="uniqueCapSlider"
+              type="range"
+              min="1"
+              max="50"
+              step="1"
+              value="10"
+              class="w-full accent-purple-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg"
+            />
+            <div class="space-y-1.5 text-[11px] text-slate-400 pt-0.5">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="saveForAscensionChk" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-amber-500 focus:ring-amber-500/30" />
+                <span>Breakpoint exception: save if within 25% of <strong class="text-purple-300">Extra Ascension Pt</strong></span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="prioritizeAutoPlotChk" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-amber-500 focus:ring-amber-500/30" />
+                <span>Always prioritize <strong class="text-amber-300">Auto Plot</strong> first whenever affordable</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button id="btnRecalculate" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Recalculate Optimal Split
+        </button>
+      </section>
+
+      <!-- Right: Split Results & Actionable Buy List (7 cols) -->
+      <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between space-y-4">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">2. Recommended Fry Allocation</h2>
+            <span id="strategyAdviceTag" class="text-xs text-slate-400 bg-slate-850 px-2.5 py-1 rounded-lg border border-slate-700/70">
+              Allocating up to 10% to Unique Corner, remainder to Fry ROI
+            </span>
+          </div>
+
+          <!-- Split Ratio Visual Progress Bar -->
+          <div class="space-y-2">
+            <div class="h-4 w-full bg-slate-950 rounded-full overflow-hidden flex border border-slate-800 p-0.5">
+              <div id="barRegular" style="width: 85%" class="h-full bg-gradient-to-r from-amber-500 to-amber-400 rounded-l-full transition-all duration-300"></div>
+              <div id="barUnique" style="width: 10%" class="h-full bg-gradient-to-r from-purple-500 to-fuchsia-500 transition-all duration-300"></div>
+              <div id="barSaved" style="width: 5%" class="h-full bg-slate-700 rounded-r-full transition-all duration-300"></div>
+            </div>
+
+            <!-- 3 KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-slate-950/80 border border-amber-500/30 rounded-xl p-3">
+                <div class="flex items-center justify-between text-xs text-amber-400 font-semibold">
+                  <span>French Fry Corner</span>
+                  <span id="pctRegular" class="font-mono">0%</span>
+                </div>
+                <div id="amtRegular" class="font-mono text-lg font-extrabold text-white mt-1">0</div>
+                <div id="cntRegular" class="text-[11px] text-slate-400 mt-0.5">0 upgrades queued</div>
+              </div>
+
+              <div class="bg-slate-950/80 border border-purple-500/30 rounded-xl p-3">
+                <div class="flex items-center justify-between text-xs text-purple-400 font-semibold">
+                  <span>Unique Fry Corner</span>
+                  <span id="pctUnique" class="font-mono">0%</span>
+                </div>
+                <div id="amtUnique" class="font-mono text-lg font-extrabold text-white mt-1">0</div>
+                <div id="cntUnique" class="text-[11px] text-slate-400 mt-0.5">0 upgrades queued</div>
+              </div>
+
+              <div class="bg-slate-950/80 border border-slate-700/80 rounded-xl p-3">
+                <div class="flex items-center justify-between text-xs text-slate-400 font-semibold">
+                  <span>Saved Remainder</span>
+                  <span id="pctSaved" class="font-mono">0%</span>
+                </div>
+                <div id="amtSaved" class="font-mono text-lg font-extrabold text-slate-200 mt-1">0</div>
+                <div id="savedReason" class="text-[11px] text-slate-400 mt-0.5 truncate">Remainder after buys</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ordered Shopping Queue -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-slate-850/70 border-b border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-300">Ordered Purchase Queue</span>
+              <span id="totalStepsBadge" class="text-[11px] font-mono text-slate-400">0 total levels</span>
+            </div>
+            <div id="shoppingListContainer" class="max-h-60 overflow-y-auto divide-y divide-slate-800/60">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Apply Action Footer -->
+        <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-[11px] text-slate-400">
+            Clicking <strong class="text-slate-200">Apply Recommended Purchases</strong> increments current levels and deducts spent Fries.
+          </p>
+          <button id="btnApplyPurchases" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Apply Recommended Purchases
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Two-Column Shop Upgrade Editors -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Shop 1: French Fry Corner -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-amber-400 shadow shadow-amber-400/50"></span>
+            <div>
+              <h2 class="text-base font-extrabold text-white">French Fry Corner</h2>
+              <p class="text-xs text-slate-400">Core farm engine &amp; automation upgrades (click Next Cost badge to override)</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">
+            Repeatable + Utility
+          </span>
+        </div>
+
+        <div id="regularShopList" class="space-y-2.5">
+          <!-- Upgrade rows injected here -->
+        </div>
+      </section>
+
+      <!-- Shop 2: Unique French Fry Corner -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-purple-400 shadow shadow-purple-400/50"></span>
+            <div>
+              <h2 class="text-base font-extrabold text-white">Unique French Fry Corner</h2>
+              <p class="text-xs text-slate-400">High-impact global &amp; Ascension breakpoints (click Next Cost badge to override)</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/20">
+            10% Rule + Milestones
+          </span>
+        </div>
+
+        <div id="uniqueShopList" class="space-y-2.5">
+          <!-- Upgrade rows injected here -->
+        </div>
+
+        <!-- Full 133-Card Unique Main Game Catalog (Auto-Synced from fapi-save.txt) -->
+        <div class="pt-4 border-t border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
+                <span>🎯</span>
+                <span>Unique Main Game Catalog (All 133 Cards)</span>
+              </h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                Exact costs auto-synced 1:1 from <code class="text-purple-300 font-mono">FarmingShopUniqueMainGame</code> — zero manual entry. Set any card to <strong class="text-fuchsia-300">Milestone</strong> or <strong class="text-slate-300">Skip</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="ascensionStatusBadge" class="text-[10px] font-mono px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                Asc Pts: 2/2
+              </span>
+              <span id="watchlistMainGameProgress" class="text-[10px] font-mono px-2 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800">
+                25 / 133 bought
+              </span>
+            </div>
+          </div>
+
+          <!-- Filter Bar & Search -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-2">
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" data-mg-filter="near" class="mg-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-purple-500/20 text-purple-200 border border-purple-500/40">
+                Near Budget
+              </button>
+              <button type="button" data-mg-filter="unbought" class="mg-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200">
+                All Unbought
+              </button>
+              <button type="button" data-mg-filter="all" class="mg-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200">
+                All 133
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 flex-1 sm:flex-initial min-w-[160px]">
+              <input
+                id="mgSearchInput"
+                type="text"
+                placeholder="Search (Rarity, Reinc, Pet...)"
+                class="w-full sm:w-44 text-[11px] bg-slate-900 border border-slate-700 focus:border-purple-500 rounded-lg px-2.5 py-1 text-slate-100 outline-none"
+              />
+              <button
+                id="btnToggleCustomWatch"
+                type="button"
+                title="Add a custom box not yet in the built-in catalog"
+                class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300 shrink-0 transition"
+              >
+                + Custom
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Collapsible Custom Box Quick-Add (for future game patches) -->
+          <div id="customWatchFormWrap" class="hidden bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input
+              id="watchNameInput"
+              type="text"
+              placeholder="Custom box name"
+              class="sm:col-span-5 text-xs bg-slate-900 border border-slate-700 focus:border-purple-500 rounded-lg px-2.5 py-2 text-slate-100 outline-none"
+            />
+            <input
+              id="watchCostInput"
+              type="text"
+              placeholder="Cost (e.g. 5e18)"
+              class="sm:col-span-3 font-mono text-xs font-bold bg-slate-900 border border-slate-700 focus:border-purple-500 rounded-lg px-2.5 py-2 text-purple-300 outline-none"
+            />
+            <select
+              id="watchPrioritySelect"
+              title="Priority tier (Milestone can exceed Unique soft cap in Balanced mode)"
+              class="sm:col-span-2 text-xs bg-slate-900 border border-slate-700 focus:border-purple-500 rounded-lg px-2 py-2 text-slate-200 outline-none"
+            >
+              <option value="high" selected>High</option>
+              <option value="milestone">Milestone</option>
+              <option value="standard">Standard</option>
+            </select>
+            <button
+              id="btnAddWatchlistItem"
+              type="button"
+              class="sm:col-span-2 py-2 px-3 rounded-lg bg-purple-500 hover:bg-purple-400 text-slate-950 font-extrabold text-xs transition"
+            >
+              + Add
+            </button>
+          </div>
+
+          <div id="uniqueWatchlistContainer" class="space-y-1.5 max-h-[430px] overflow-y-auto pr-1">
+            <!-- Built-in 133 Main Game cards + optional custom boxes injected dynamically -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Inline Cost Override Modal (replaces prompt/alert cleanly) -->
+  <div id="costOverrideModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="costOverrideTitle" class="text-base font-bold text-white">Override Next Cost</h3>
+        <button id="btnCloseCostModal" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <p id="costOverrideDesc" class="text-xs text-slate-400">
+        Enter the exact Next Cost shown in-game (e.g. <code class="text-amber-300 font-mono">4.25e17</code>) or leave blank to revert to formula calculation.
+      </p>
+      <input
+        id="costOverrideInput"
+        type="text"
+        placeholder="e.g. 4.25e17"
+        class="w-full font-mono text-sm font-bold bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-amber-300 outline-none"
+      />
+      <div class="flex justify-end gap-2">
+        <button id="btnClearCostOverride" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition">
+          Use Formula Default
+        </button>
+        <button id="btnSaveCostOverride" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 transition">
+          Save Cost
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile JSON Export / Import Modal -->
+  <div id="jsonModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="jsonModalTitle" class="text-base font-bold text-white">Export / Import Calculator Profile</h3>
+        <button id="btnCloseJsonModal" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <p id="jsonModalDesc" class="text-xs text-slate-400">Copy this JSON backup or paste an exported configuration below.</p>
+      <textarea id="jsonModalText" rows="7" class="w-full font-mono text-xs bg-slate-950 border border-slate-700 rounded-xl p-3 text-slate-200 focus:border-amber-500 outline-none"></textarea>
+      <div class="flex justify-end gap-2">
+        <button id="btnCopyJson" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+          Copy to Clipboard
+        </button>
+        <button id="btnConfirmImport" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition">
+          Load Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upgraded FAPI Game Save Importer Modal (ArrayBuffer + GZip/Deflate + Base64 + Hex Diagnostics) -->
+  <div id="saveImportModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-2xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-3.5">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📂</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">FAPI Save Importer (Binary / GZip / Base64 / JSON)</h3>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Reads <code class="text-amber-300 font-mono">save.txt</code> or <code class="text-amber-300 font-mono">fapi-save.txt</code> as raw bytes via <code class="font-mono text-slate-300">ArrayBuffer</code>, automatically decompressing GZip/Zlib/Deflate, UTF-16/UTF-8 BOMs, or Base64 strings.
+          </p>
+        </div>
+        <button id="btnCloseSaveModal" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg hover:bg-slate-800 transition">✕</button>
+      </div>
+
+      <!-- Windows Save Path Copy Box -->
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+        <div class="space-y-0.5 min-w-0 flex-1">
+          <div class="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">Windows Steam Save Folder</div>
+          <code id="winSavePathCode" class="block font-mono text-[11px] text-slate-300 truncate select-all">%APPDATA%\..\LocalLow\Oni Gaming\Farmer Against Potatoes Idle</code>
+        </div>
+        <button id="btnCopySavePath" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-200 shrink-0 transition">
+          Copy Path
+        </button>
+      </div>
+
+      <!-- Two Input Methods: ArrayBuffer File Dropzone & Text Paste (with copysave clipboard shortcut) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- File Upload / Drag & Drop + Pin for 1-Click Refresh -->
+        <div class="flex flex-col gap-2">
+          <div id="saveDropZone" class="border-2 border-dashed border-slate-700 hover:border-amber-500/70 bg-slate-950/60 rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition min-h-[120px] flex-1">
+            <input id="saveFileInput" type="file" accept="*/*" class="hidden" />
+            <div class="w-9 h-9 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mb-1.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            </div>
+            <div class="text-xs font-bold text-white">Drop <span class="text-amber-300 font-mono">fapi-save.txt</span> here or click to browse</div>
+            <div id="saveFileNameLabel" class="text-[11px] text-slate-400 mt-1">Reads raw ArrayBuffer (GZip, Zlib, UTF-16, Base64, JSON)</div>
+          </div>
+          <button
+            id="btnPinSaveFile"
+            type="button"
+            class="hidden w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition flex items-center justify-center gap-1.5"
+          >
+            <span>📌</span>
+            <span id="btnPinSaveLabel">Pin fapi-save.txt for 1-Click Refresh (Chrome/Edge)</span>
+          </button>
+        </div>
+
+        <!-- Paste Textarea + copysave 1-click clipboard button -->
+        <div class="flex flex-col space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <label for="savePasteInput" class="text-xs font-semibold text-slate-300">Or Paste <code class="text-amber-300 font-mono">copysave</code> String</label>
+            <div class="flex items-center gap-1.5">
+              <button id="btnPasteClipboard" type="button" class="text-[11px] font-bold text-emerald-300 hover:text-emerald-200 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 transition">
+                📋 Paste Clipboard
+              </button>
+              <button id="btnParseSaveText" type="button" class="text-[11px] font-bold text-amber-400 hover:text-amber-300 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 transition">
+                Decode &amp; Parse
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="savePasteInput"
+            rows="4"
+            placeholder="Tip: Type 'copysave' in FAPI to copy your save to clipboard, then click 'Paste Clipboard' above..."
+            class="w-full flex-1 font-mono text-[11px] bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-xl p-2.5 text-slate-200 outline-none resize-none"
+          ></textarea>
+          <div class="text-[10px] text-slate-400">
+            Re-importing preserves manual cost overrides on unchanged upgrades and scales them forward if levels increased.
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagnostic Status & Hex/ASCII Inspector Banner -->
+      <div id="saveParseStatus" class="hidden rounded-xl p-3.5 border text-xs space-y-2"></div>
+
+      <!-- Parsed Preview & Interactive Field Mapper -->
+      <div id="savePreviewSection" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400 font-semibold">Detected Available Fries</div>
+            <div id="parsedAvailableFriesDisplay" class="font-mono text-base font-extrabold text-amber-300 mt-0.5">0</div>
+            <div id="parsedFriesKeyHint" class="text-[10px] font-mono text-slate-500 mt-0.5 truncate">Key: —</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400 font-semibold">Total Fries Earned (Lifetime)</div>
+            <div id="parsedTotalFriesDisplay" class="font-mono text-base font-extrabold text-slate-200 mt-0.5">—</div>
+            <div id="parsedTotalFriesKeyHint" class="text-[10px] font-mono text-slate-500 mt-0.5 truncate">Key: —</div>
+          </div>
+          <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400 font-semibold">Mapped Upgrades</div>
+            <div id="parsedMappedCountDisplay" class="font-mono text-base font-extrabold text-emerald-400 mt-0.5">0 / 15</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Verify or remap keys below</div>
+          </div>
+        </div>
+
+        <!-- Collapsible Raw Save Field Inspector & Index Remapper -->
+        <div class="border border-slate-800 rounded-xl bg-slate-950/70 overflow-hidden">
+          <button id="btnToggleRawInspector" type="button" class="w-full px-3.5 py-2.5 bg-slate-850/80 hover:bg-slate-850 flex items-center justify-between text-left transition">
+            <span class="text-xs font-bold text-slate-200 flex items-center gap-2">
+              <span class="text-amber-400">⚙</span>
+              Inspect / Remap Raw Save Fields &amp; Array Indices
+            </span>
+            <span id="rawInspectorChevron" class="text-xs font-mono text-slate-400">Show ▼</span>
+          </button>
+
+          <div id="rawInspectorBody" class="hidden p-3.5 space-y-3 border-t border-slate-800 text-xs">
+            <p class="text-[11px] text-slate-400">
+              Select the exact source fields or array indices from your decoded save file below. Changes immediately update the preview.
+            </p>
+
+            <!-- Source Array / Field Selectors -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800">
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-amber-400 mb-1">Available Fries Field</label>
+                <select id="mapFriesFieldSelect" class="w-full font-mono text-[11px] bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-200 outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-amber-400 mb-1">French Fry Corner Source</label>
+                <select id="mapRegularSourceSelect" class="w-full font-mono text-[11px] bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-200 outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-purple-400 mb-1">Unique Corner Source</label>
+                <select id="mapUniqueSourceSelect" class="w-full font-mono text-[11px] bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-200 outline-none"></select>
+              </div>
+            </div>
+
+            <!-- Per-Upgrade Index Mapping Table -->
+            <div class="max-h-56 overflow-y-auto border border-slate-800 rounded-lg">
+              <table class="w-full text-left text-[11px] border-collapse">
+                <thead class="bg-slate-900 text-slate-400 sticky top-0">
+                  <tr>
+                    <th class="py-1.5 px-2.5 font-semibold">Shop</th>
+                    <th class="py-1.5 px-2.5 font-semibold">Calculator Upgrade</th>
+                    <th class="py-1.5 px-2.5 font-semibold">Save Index / Key</th>
+                    <th class="py-1.5 px-2.5 font-semibold text-right">Detected Level</th>
+                  </tr>
+                </thead>
+                <tbody id="saveMappingTableBody" class="divide-y divide-slate-800/70"></tbody>
+              </table>
+            </div>
+
+            <!-- Detected Candidate Keys Dump -->
+            <details class="text-[11px] text-slate-400">
+              <summary class="cursor-pointer hover:text-slate-200 font-semibold">View All Detected Fry &amp; Upgrade Keys in Save</summary>
+              <pre id="rawCandidateDump" class="mt-2 p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10px] text-slate-300 overflow-x-auto max-h-40"></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
+        <button id="btnCancelSaveImport" type="button" class="px-4 py-2 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 transition">
+          Cancel
+        </button>
+        <button id="btnApplySaveImport" type="button" disabled class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Apply Imported Levels &amp; Fries
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. ARBITRARY-EXPONENT BIG NUMBER ENGINE ({ m: mantissa, e: exponent })
+     * Handles FAPI numbers safely past 1e308 up to 1e100000+ without overflow.
+     * ============================================================================
+     */
+    const BigNum = {
+      ZERO: { m: 0, e: 0 },
+
+      normalize(m, e) {
+        if (!isFinite(m) || !isFinite(e) || m === 0) return { m: 0, e: 0 };
+        const sign = m < 0 ? -1 : 1;
+        m = Math.abs(m);
+        const shift = Math.floor(Math.log10(m));
+        m = m / Math.pow(10, shift);
+        e = Math.round(e + shift);
+        if (m >= 10) {
+          m /= 10;
+          e += 1;
+        } else if (m < 1 && m > 0) {
+          m *= 10;
+          e -= 1;
+        }
+        return { m: sign * m, e };
+      },
+
+      fromNumber(num) {
+        if (!isFinite(num) || num === 0) return { m: 0, e: 0 };
+        return this.normalize(num, 0);
+      },
+
+      parse(input) {
+        if (typeof input === 'object' && input !== null) {
+          if ('m' in input && 'e' in input) return this.normalize(Number(input.m), Number(input.e));
+          if ('mantissa' in input && 'exponent' in input) return this.normalize(Number(input.mantissa), Number(input.exponent));
+        }
+        if (typeof input === 'number') return this.fromNumber(input);
+        if (!input || typeof input !== 'string') return { m: 0, e: 0 };
+
+        const str = input.trim().replace(/,/g, '').toLowerCase();
+        if (!str) return { m: 0, e: 0 };
+
+        const suffixes = {
+          k: 3, m: 6, b: 9, t: 12,
+          qa: 15, q: 15, qi: 18, sx: 21, sp: 24, oc: 27, no: 30, dc: 33,
+          ud: 36, dd: 39, td: 42, qad: 45, qid: 48
+        };
+
+        const sciMatch = str.match(/^([+-]?\d*\.?\d+)\s*e\s*([+-]?\d+)$/);
+        if (sciMatch) {
+          const m = parseFloat(sciMatch[1]);
+          const e = parseInt(sciMatch[2], 10);
+          return this.normalize(m, e);
+        }
+
+        const sufMatch = str.match(/^([+-]?\d*\.?\d+)\s*([a-z]+)$/);
+        if (sufMatch && suffixes[sufMatch[2]] !== undefined) {
+          const m = parseFloat(sufMatch[1]);
+          const e = suffixes[sufMatch[2]];
+          return this.normalize(m, e);
+        }
+
+        const plain = parseFloat(str);
+        return isNaN(plain) ? { m: 0, e: 0 } : this.fromNumber(plain);
+      },
+
+      compare(a, b) {
+        if (a.m === 0 && b.m === 0) return 0;
+        if (a.m === 0) return b.m > 0 ? -1 : 1;
+        if (b.m === 0) return a.m > 0 ? 1 : -1;
+        if (a.m > 0 && b.m < 0) return 1;
+        if (a.m < 0 && b.m > 0) return -1;
+        const sign = a.m > 0 ? 1 : -1;
+        if (a.e !== b.e) return (a.e > b.e ? 1 : -1) * sign;
+        if (Math.abs(a.m - b.m) < 1e-12) return 0;
+        return (a.m > b.m ? 1 : -1) * sign;
+      },
+
+      gte(a, b) { return this.compare(a, b) >= 0; },
+      gt(a, b) { return this.compare(a, b) > 0; },
+      lte(a, b) { return this.compare(a, b) <= 0; },
+
+      add(a, b) {
+        if (a.m === 0) return { ...b };
+        if (b.m === 0) return { ...a };
+        const diff = a.e - b.e;
+        if (diff > 15) return { ...a };
+        if (diff < -15) return { ...b };
+        if (diff >= 0) {
+          return this.normalize(a.m + b.m * Math.pow(10, -diff), a.e);
+        } else {
+          return this.normalize(b.m + a.m * Math.pow(10, diff), b.e);
+        }
+      },
+
+      sub(a, b) {
+        return this.add(a, { m: -b.m, e: b.e });
+      },
+
+      mul(a, b) {
+        if (a.m === 0 || b.m === 0) return { m: 0, e: 0 };
+        return this.normalize(a.m * b.m, a.e + b.e);
+      },
+
+      div(a, b) {
+        if (a.m === 0 || b.m === 0) return { m: 0, e: 0 };
+        return this.normalize(a.m / b.m, a.e - b.e);
+      },
+
+      powScale(baseObj, multNum, level) {
+        if (baseObj.m === 0 || level <= 0) return { ...baseObj };
+        const log10Total = Math.log10(baseObj.m) + baseObj.e + level * Math.log10(multNum);
+        const e = Math.floor(log10Total);
+        const m = Math.pow(10, log10Total - e);
+        return this.normalize(m, e);
+      },
+
+      // Exact FAPI super-exponential shop cost: (c0 + c1 * L) * (r0 + r1 * L)^L
+      fapiPolyPow(c0, c1, r0, r1, level) {
+        const coeff = c0 + c1 * level;
+        const rate = r0 + r1 * level;
+        if (coeff <= 0 || rate <= 0) return { m: 0, e: 0 };
+        const log10Total = Math.log10(coeff) + level * Math.log10(rate);
+        const e = Math.floor(log10Total);
+        const m = Math.pow(10, log10Total - e);
+        return this.normalize(m, e);
+      },
+
+      log10(a) {
+        if (a.m <= 0) return -Infinity;
+        return Math.log10(a.m) + a.e;
+      },
+
+      ratioPercent(part, total) {
+        if (total.m <= 0 || part.m <= 0) return 0;
+        const diff = part.e - total.e;
+        if (diff < -6) return 0;
+        if (diff > 2) return 100;
+        const pct = (part.m / total.m) * Math.pow(10, diff) * 100;
+        return Math.max(0, Math.min(100, pct));
+      },
+
+      format(a) {
+        if (!a || a.m === 0) return '0';
+        const val = a.m * Math.pow(10, a.e);
+        if (a.e >= 0 && a.e < 6) {
+          return Math.round(val).toLocaleString('en-US');
+        }
+        return `${a.m.toFixed(2)}e${a.e}`;
+      },
+
+      formatMultiplier(a) {
+        if (!a || a.m === 0) return '0';
+        const val = a.m * Math.pow(10, a.e);
+        if (a.e >= 0 && a.e < 4) {
+          return Number.isInteger(val) ? val.toLocaleString('en-US') : val.toFixed(val < 10 ? 2 : 1);
+        }
+        return `${a.m.toFixed(2)}e${a.e}`;
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. EXACT IN-GAME SHOP TABLES & 250-CARD UNIQUE CATALOG (FAPI v10562)
+     * Extracted directly from FarmingShop in Assembly-CSharp.dll (read-only).
+     * Zero manual card entry required — 1:1 synced with fapi-save.txt arrays.
+     * ============================================================================
+     */
+    const FAPI_EXACT_DATA = {"autoPlotCosts":["0","15","75","250","1e5","1e9","1e16","1e35","1e65","1e130","1e200","1e265"],"keepPlotCosts":["2","25","100","5e4","1e8","1e14","1e22","1e55","1e115","1e175","1e225"],"uniqueFarm":{"uniq_global_fries":{"costs":["20000","500000","2.5e7","1e10","2.5e12","2.5e15","5e18","2.5e21","5e24","1e28","5e31","2.5e34","1e38","5e52","2.5e63","5e77","1e120","1e190","1e280"],"bonuses":[2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,"POW","POW","POW"]},"uniq_global_gh":{"costs":["5000","50000","2.5e6","1e8","5e9","1e11","2.5e12","5e14","1e17","1e20","1e22","5e24","2.5e27","1e30","2.5e32","1e35","5e38","5e49","1e59","2.5e72","1e88","1e130","1e200","1e300","1e460"],"bonuses":[2,2,3,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5,6,6,6,"POW","POW","POW","POW"]},"uniq_global_contagion":{"costs":["2.5e10","1e13","2.5e16","2.5e19","1e23","1e26","2.5e30","1e34","2.5e38","1e54","1e66","2.5e81","1e150","1e220","1e340"],"bonuses":[2,2,2,2,2,3,3,3,3,3,4,4,"POW","POW","POW"]},"uniq_global_protein":{"costs":["2.5e11","5e13","5e16","5e20","2.5e23","5e25","1e27","2.5e29","5e31","1e34","2.5e36","1e39","2.5e55","1e60","2.5e65","1e71","5e78","1e87","1e160","1e240","1e380","1e500"],"bonuses":[1.5,1.5,1.5,1.5,2,2,2,2,3,3,3,3,4,4,4,4,5,5,"POW","POW","POW","POW"]},"uniq_global_healthy":{"costs":["100","1500","25000","175000","5e6","5e8","2.5e9","5e10","5e11","5e12","1e14","1e16","5e17","1e18","5e19","1e21","2.5e22","5e23","1e25","5e27","2.5e29","5e31","1e33","2.5e35","1e37","5e39","2.5e51","1e56","2.5e62","1e69","1e76","1e85","1e110","1e180","1e260","1e420"],"bonuses":[2,2,2,3,3,3,3,5,5,5,5,5,6,6,6,6,8,8,8,8,10,10,10,10,15,15,15,15,20,20,20,20,"POW","POW","POW","POW"]}},"mainGameDefaultBought":[1,1,1,1,0,1,0,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,0,1,1,0,0,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"mainGameCatalog":[[0,"PetDropChance","2.5e8"],[1,"PetDropChance","1e12"],[2,"PetDropChance","2.5e14"],[3,"PetDropChance","5e16"],[4,"PetDropChance","1e19"],[5,"MinimumRarity","1e10"],[6,"MinimumRarity","1e18"],[7,"MinimumRating","1e9"],[8,"MinimumRating","5e10"],[9,"MinimumRating","2.5e12"],[10,"MinimumRating","1e15"],[11,"MinimumRating","5e18"],[12,"EnhancingBonus","1e11"],[13,"EnhancingBonus","5e13"],[14,"EnhancingBonus","2.5e16"],[15,"EnhancingBonus","5e19"],[16,"AscensionPoint","100000"],[17,"AscensionPoint","5e9"],[18,"ExpeditionSlot","1e16"],[19,"MaterialConversion","1e7"],[20,"MaterialConversion","1e10"],[21,"MaterialConversion","2.5e12"],[22,"MaterialConversion","5e15"],[23,"MaterialConversion","2.5e20"],[24,"ExpeditionTokenBonus","5e14"],[25,"ExpeditionTokenBonus","1e17"],[26,"ExpeditionTokenBonus","2.5e20"],[27,"ExpeditionTokenBonus","5e22"],[28,"ExpeditionTokenBonus","1e25"],[29,"PetLoadout","1e12"],[30,"PetLoadout","5e18"],[31,"ExpeditionLoadout","2.5e16"],[32,"ExpeditionLoadout","1e21"],[33,"ReincarnationPtsBonus","1e8"],[34,"ReincarnationPtsBonus","2.5e13"],[35,"ReincarnationPtsBonus","5e18"],[36,"ReincarnationPtsBonus","1e23"],[37,"ReincarnationPtsBonus","2.5e28"],[38,"CardPowerTransferReduction","5e30"],[39,"CardPowerTransferReduction","5e35"],[40,"CardPowerTransferReduction","5e45"],[41,"CardPowerTransferReduction","5e55"],[42,"CardPowerTransferReduction","5e65"],[43,"CardPowerTransferReduction","5e75"],[44,"CardPowerTransferReduction","5e85"],[45,"MineralChance","2.5e26"],[46,"MineralChance","5e28"],[47,"MineralChance","1e31"],[48,"MineralChance","5e34"],[49,"MineralChance","2.5e39"],[50,"MineralChance","1e65"],[51,"MineralChance","1e72"],[52,"MineralChance","1e79"],[53,"MineralChance","1e86"],[54,"MineralChance","1e93"],[55,"OutpostLimit","5e26"],[56,"OutpostLimit","5e32"],[57,"OutpostLimit","1e40"],[58,"BuildingTimeReduction","1e27"],[59,"BuildingTimeReduction","1e29"],[60,"BuildingTimeReduction","5e33"],[61,"BuildingTimeReduction","5e37"],[62,"BuildingTimeReduction","5e46"],[63,"BuildingTimeReduction","1e68"],[64,"BuildingTimeReduction","1e75"],[65,"BuildingTimeReduction","1e82"],[66,"BuildingTimeReduction","1e89"],[67,"BuildingTimeReduction","1e96"],[68,"ExpeditionSlot","1e36"],[69,"MinimumRarity","1e100"],[70,"MinimumRarity","1e140"],[71,"BuildingTimeReduction","1e105"],[72,"BuildingTimeReduction","1e115"],[73,"BuildingTimeReduction","1e128"],[74,"BuildingTimeReduction","1e145"],[75,"BuildingTimeReduction","1e175"],[76,"OutpostDropChance","1e135"],[77,"OutpostDropChance","1e145"],[78,"OutpostDropChance","1e155"],[79,"OutpostDropChance","1e165"],[80,"OutpostDropChance","1e175"],[81,"TownBuilder","1e210"],[82,"ImprovedMining","1e140"],[83,"ImprovedMining","1e150"],[84,"ImprovedMining","1e160"],[85,"ImprovedMining","1e170"],[86,"ImprovedMining","1e185"],[87,"ImprovedMining","1e195"],[88,"ImprovedMining","1e230"],[89,"ImprovedMining","1e250"],[90,"ImprovedMining","1e270"],[91,"ImprovedMining","1e290"],[92,"MinimumRarity","1e320"],[93,"SweetPotato","1e400"],[94,"SweetPotato","1e500"],[95,"SweetPotato","1e600"],[96,"SweetPotato","1e700"],[97,"SweetPotato","1e800"],[98,"SweetPotato","1e900"],[99,"SweetPotato","1e1000"],[100,"SweetPotato","1e1250"],[101,"SweetPotato","1e1500"],[102,"SweetPotato","1e2000"],[103,"SweetPotatoReduction","1e450"],[104,"SweetPotatoReduction","1e550"],[105,"SweetPotatoReduction","1e650"],[106,"SweetPotatoReduction","1e750"],[107,"SweetPotatoReduction","1e850"],[108,"SweetPotatoReduction","1e950"],[109,"SweetPotatoReduction","1e1125"],[110,"SweetPotatoReduction","1e1375"],[111,"SweetPotatoReduction","1e1750"],[112,"SweetPotatoReduction","1e2500"],[113,"SkullPowder","1e775"],[114,"SkullPowder","1e875"],[115,"SkullPowder","1e975"],[116,"SkullPowder","1e1050"],[117,"SkullPowder","1e1300"],[118,"SkullPowder","1e1550"],[119,"SkullPowder","1e1800"],[120,"SkullPowder","1e2125"],[121,"SkullPowder","1e2375"],[122,"SkullPowder","1e2750"],[123,"SkullPowderReduction","1e825"],[124,"SkullPowderReduction","1e925"],[125,"SkullPowderReduction","1e1200"],[126,"SkullPowderReduction","1e1450"],[127,"SkullPowderReduction","1e1700"],[128,"SkullPowderReduction","1e1950"],[129,"SkullPowderReduction","1e2250"],[130,"SkullPowderReduction","1e2625"],[131,"SkullPowderReduction","1e2875"],[132,"SkullPowderReduction","1e3125"]]};
+
+    const MAIN_GAME_TYPES = {
+      AscensionPoint:            { label: 'Extra Ascension Point',   effect: '+1 permanent Ascension Pt', defaultPriority: 'milestone' },
+      ExpeditionSlot:            { label: 'Expedition Slot',         effect: '+1 Expedition slot',        defaultPriority: 'milestone' },
+      OutpostLimit:              { label: 'Outpost Limit',           effect: '+1 Outpost limit',          defaultPriority: 'milestone' },
+      TownBuilder:               { label: 'Town Builder',            effect: '+1 Town Builder',           defaultPriority: 'milestone' },
+      MinimumRarity:             { label: 'Minimum Item Rarity',     effect: '+1 min item rarity',        defaultPriority: 'high' },
+      MinimumRating:             { label: 'Minimum Item Rating',     effect: '+1 min item rating',        defaultPriority: 'high' },
+      ReincarnationPtsBonus:     { label: 'Reincarnation Pts Bonus', effect: '+10% Reincarnation Pts',    defaultPriority: 'high' },
+      PetDropChance:             { label: 'Pet Drop Chance',         effect: '+20% additive pet drop',    defaultPriority: 'high' },
+      CardPowerTransferReduction:{ label: 'Card Power Transfer',     effect: '-10% transfer loss',        defaultPriority: 'high' },
+      SweetPotato:               { label: 'Sweet Potato Bonus',      effect: 'Sweet Potato boost',        defaultPriority: 'high' },
+      SkullPowder:               { label: 'Skull Powder Bonus',      effect: 'Skull Powder boost',        defaultPriority: 'high' },
+      EnhancingBonus:            { label: 'Enhancing Bonus',         effect: 'Equipment enhance boost',   defaultPriority: 'standard' },
+      MaterialConversion:        { label: 'Material Conversion',     effect: 'Better material ratio',     defaultPriority: 'standard' },
+      ExpeditionTokenBonus:      { label: 'Expedition Token Bonus',  effect: '+5% Expedition tokens',     defaultPriority: 'standard' },
+      PetLoadout:                { label: 'Pet Loadout Slot',        effect: '+1 Pet Loadout preset',     defaultPriority: 'standard' },
+      ExpeditionLoadout:         { label: 'Expedition Loadout Slot', effect: '+1 Expedition preset',      defaultPriority: 'standard' },
+      MineralChance:             { label: 'Outpost Mineral Chance',  effect: '+5% mineral chance',        defaultPriority: 'standard' },
+      BuildingTimeReduction:     { label: 'Town Build Time',         effect: '-10% build time',           defaultPriority: 'standard' },
+      OutpostDropChance:         { label: 'Outpost Drop Chance',     effect: '+0.05% drop chance',        defaultPriority: 'standard' },
+      ImprovedMining:            { label: 'Improved Mining',         effect: '-2% mining slowdown',       defaultPriority: 'standard' },
+      SweetPotatoReduction:      { label: 'Sweet Potato Reduction',  effect: 'Sweet Potato cost down',    defaultPriority: 'standard' },
+      SkullPowderReduction:      { label: 'Skull Powder Reduction',  effect: 'Skull Powder cost down',    defaultPriority: 'standard' }
+    };
+
+    const UNIQUE_MAIN_GAME_CATALOG = (() => {
+      const totals = {};
+      FAPI_EXACT_DATA.mainGameCatalog.forEach(([, type]) => { totals[type] = (totals[type] || 0) + 1; });
+      const seen = {};
+      return FAPI_EXACT_DATA.mainGameCatalog.map(([index, type, costStr]) => {
+        seen[type] = (seen[type] || 0) + 1;
+        const meta = MAIN_GAME_TYPES[type] || { label: type, effect: '', defaultPriority: 'standard' };
+        const tierNum = seen[type];
+        const tierTotal = totals[type];
+        return {
+          index,
+          type,
+          costStr,
+          costBn: BigNum.parse(costStr),
+          tierNum,
+          tierTotal,
+          name: tierTotal > 1 ? `${meta.label} #${tierNum}` : meta.label,
+          effect: meta.effect,
+          defaultPriority: meta.defaultPriority
+        };
+      });
+    })();
+
+    const DEFAULT_UPGRADES = [
+      // --- FRENCH FRY CORNER (Exact FAPI formulas: (c0 + c1*L) * (r0 + r1*L)^L) ---
+      {
+        id: 'reg_fries_mult',
+        shop: 'regular',
+        saveKey: 'FarmingShopFriesEarning',
+        bonusKey: 'FrenchFriesBonus',
+        defaultBonus: '9.83e4',
+        saveKeys: ['farmingshopfriesearning', 'friesearning', 'friesmult'],
+        name: 'Multiply Fries Earned',
+        desc: '+5% multiplicative Fries per level (Exact FAPI formula • Max 2500)',
+        tag: 'S-Tier Priority',
+        tagColor: 'amber',
+        costFormula: { c0: 5, c1: 1, r0: 1.075, r1: 0.00375 },
+        baseCost: '10',
+        costMult: 1.4736,
+        defaultLevel: 97,
+        maxLevel: 2500,
+        weights: { farm: 2.50, balanced: 2.10 }
+      },
+      {
+        id: 'reg_assembly_cost',
+        shop: 'regular',
+        saveKey: 'FarmingShopFriesAssemblyCost',
+        bonusKey: 'AssemblyCostReductionBonus',
+        defaultBonus: '44.4',
+        saveKeys: ['farmingshopfriesassemblycost', 'assemblycost', 'assembly'],
+        name: 'Assembly Cost Reduction',
+        desc: '÷1.25 Assembly costs per level (Exact FAPI formula • Max 250)',
+        tag: 'Mid-Late Key',
+        tagColor: 'cyan',
+        costFormula: { c0: 2.5e9, c1: 5e8, r0: 2.25, r1: 0.05 },
+        baseCost: '1e10',
+        costMult: 3.1174,
+        defaultLevel: 17,
+        maxLevel: 250,
+        weights: { farm: 1.90, balanced: 1.75 }
+      },
+      {
+        id: 'reg_protein_bonus',
+        shop: 'regular',
+        saveKey: 'FarmingShopFriesProtein',
+        bonusKey: 'ProteinBonus',
+        defaultBonus: '28.2',
+        saveKeys: ['farmingshopfriesprotein', 'friesprotein', 'protein'],
+        name: 'Protein Bonus',
+        desc: '+10% multiplicative Protein per level (Exact FAPI formula • Max 1500)',
+        tag: 'Strong',
+        tagColor: 'emerald',
+        costFormula: { c0: 1e9, c1: 2e8, r0: 1.75, r1: 0.03 },
+        baseCost: '1e8',
+        costMult: 2.8891,
+        defaultLevel: 22,
+        maxLevel: 1500,
+        weights: { farm: 1.50, balanced: 1.35 }
+      },
+      {
+        id: 'reg_contagion_hp',
+        shop: 'regular',
+        saveKey: 'FarmingShopFriesContagionHP',
+        bonusKey: 'ContagionHPReductionBonus',
+        defaultBonus: '6462',
+        saveKeys: ['farmingshopfriescontagionhp', 'contagionhp', 'contagion'],
+        name: 'Contagion HP Reduction',
+        desc: '÷1.25 Contagion HP per level (Exact FAPI formula • Max 300)',
+        tag: 'Strong',
+        tagColor: 'emerald',
+        costFormula: { c0: 500, c1: 100, r0: 2.0, r1: 0.04 },
+        baseCost: '5e6',
+        costMult: 2.5119,
+        defaultLevel: 30,
+        maxLevel: 300,
+        weights: { farm: 1.40, balanced: 1.25 }
+      },
+      {
+        id: 'reg_grasshopper_dmg',
+        shop: 'regular',
+        saveKey: 'FarmingShopFriesGrasshopperDamage',
+        bonusKey: 'GrasshopperDamageBonus',
+        defaultBonus: '2.06e6',
+        saveKeys: ['farmingshopfriesgrasshopperdamage', 'grasshopperdamage', 'grasshopper'],
+        name: 'Grasshopper Damage',
+        desc: '+10% multiplicative Grasshopper dmg per level (Exact FAPI formula • Max 2000)',
+        tag: 'Core',
+        tagColor: 'slate',
+        costFormula: { c0: 150, c1: 25, r0: 1.5, r1: 0.02 },
+        baseCost: '2.5e3',
+        costMult: 2.2558,
+        defaultLevel: 40,
+        maxLevel: 2000,
+        weights: { farm: 1.30, balanced: 1.15 }
+      },
+      {
+        id: 'reg_healthy_potato',
+        shop: 'regular',
+        saveKey: 'FarmingShopFriesHealthyBonus',
+        bonusKey: 'HealthyPotatoBonus',
+        defaultBonus: '1.07e53',
+        saveKeys: ['farmingshopfrieshealthybonus', 'frieshealthybonus', 'healthybonus'],
+        name: 'Fries Bonus to Healthy Potatoes',
+        desc: 'Boosts Healthy Potato multiplier from Fries (Log-scaled; low priority • Max 3500)',
+        tag: 'Low ROI Trap',
+        tagColor: 'rose',
+        costFormula: { c0: 10, c1: 2, r0: 1.025, r1: 0.00125 },
+        baseCost: '25',
+        costMult: 1.2497,
+        defaultLevel: 164,
+        maxLevel: 3500,
+        weights: { farm: 0.08, balanced: 0.06 }
+      },
+      {
+        id: 'reg_auto_plot',
+        shop: 'regular',
+        saveKey: 'FarmingShopAutoPlotBought',
+        saveKeys: ['farmingshopautoplotbought', 'autoplotbought', 'autoplot'],
+        name: 'Auto Plot',
+        desc: 'Automatically plants & harvests active farm plots (Exact 12-tier cost table)',
+        tag: 'Utility Cap 12',
+        tagColor: 'amber',
+        costTable: FAPI_EXACT_DATA.autoPlotCosts,
+        baseCost: '1',
+        costMult: 100000,
+        defaultLevel: 7,
+        maxLevel: 12,
+        weights: { farm: 6.00, balanced: 5.00 }
+      },
+      {
+        id: 'reg_keep_plot',
+        shop: 'regular',
+        saveKey: 'FarmingShopKeepPlotBought',
+        saveKeys: ['farmingshopkeepplotbought', 'keepplotbought', 'keepplot'],
+        name: 'Keep Plot on Prestige',
+        desc: 'Retains unlocked plots across Fryscensions (Exact 11-tier cost table)',
+        tag: 'Utility Cap 11',
+        tagColor: 'amber',
+        costTable: FAPI_EXACT_DATA.keepPlotCosts,
+        baseCost: '1e4',
+        costMult: 1000,
+        defaultLevel: 6,
+        maxLevel: 11,
+        weights: { farm: 1.60, balanced: 1.40 }
+      },
+
+      // --- UNIQUE FRENCH FRY CORNER (Exact Tier Cost Tables from Assembly-CSharp.dll) ---
+      {
+        id: 'uniq_global_fries',
+        shop: 'unique',
+        saveKey: 'FarmingShopUniqueFries',
+        bonusKey: 'FriesBonusUniqueShop',
+        defaultBonus: '64',
+        costTable: FAPI_EXACT_DATA.uniqueFarm.uniq_global_fries.costs,
+        tierBonuses: FAPI_EXACT_DATA.uniqueFarm.uniq_global_fries.bonuses,
+        saveKeys: ['farmingshopuniquefries', 'uniquefries'],
+        name: 'Unique Fries Multiplier',
+        desc: 'Exact 19-tier Fries multiplier table (×2 / ×3 / ×4 / POW)',
+        tag: 'Unique S-Tier',
+        tagColor: 'amber',
+        baseCost: '5e6',
+        costMult: 100,
+        defaultLevel: 6,
+        maxLevel: 19,
+        weights: { farm: 20.0, balanced: 16.0 }
+      },
+      {
+        id: 'uniq_global_gh',
+        shop: 'unique',
+        saveKey: 'FarmingShopUniqueGrasshopperDmg',
+        bonusKey: 'GHDmgBonusUniqueShop',
+        defaultBonus: '11664',
+        costTable: FAPI_EXACT_DATA.uniqueFarm.uniq_global_gh.costs,
+        tierBonuses: FAPI_EXACT_DATA.uniqueFarm.uniq_global_gh.bonuses,
+        saveKeys: ['farmingshopuniquegrasshopperdmg', 'uniquegrasshopper'],
+        name: 'Unique Grasshopper Damage',
+        desc: 'Exact 25-tier Grasshopper damage table (×2–×6 / POW)',
+        tag: 'Farm Unique',
+        tagColor: 'emerald',
+        baseCost: '1e2',
+        costMult: 100,
+        defaultLevel: 9,
+        maxLevel: 25,
+        weights: { farm: 1.80, balanced: 1.50 }
+      },
+      {
+        id: 'uniq_global_contagion',
+        shop: 'unique',
+        saveKey: 'FarmingShopUniqueContagionHP',
+        bonusKey: 'ContagionBonusUniqueShop',
+        defaultBonus: '8',
+        costTable: FAPI_EXACT_DATA.uniqueFarm.uniq_global_contagion.costs,
+        tierBonuses: FAPI_EXACT_DATA.uniqueFarm.uniq_global_contagion.bonuses,
+        saveKeys: ['farmingshopuniquecontagionhp', 'uniquecontagion'],
+        name: 'Unique Contagion HP',
+        desc: 'Exact 15-tier Contagion HP reduction table (×2 / ×3 / ×4 / POW)',
+        tag: 'Farm Unique',
+        tagColor: 'emerald',
+        baseCost: '2.5e10',
+        costMult: 1000,
+        defaultLevel: 3,
+        maxLevel: 15,
+        weights: { farm: 1.85, balanced: 1.55 }
+      },
+      {
+        id: 'uniq_global_protein',
+        shop: 'unique',
+        saveKey: 'FarmingShopUniqueProtein',
+        bonusKey: 'ProteinBonusUniqueShop',
+        defaultBonus: '3.375',
+        costTable: FAPI_EXACT_DATA.uniqueFarm.uniq_global_protein.costs,
+        tierBonuses: FAPI_EXACT_DATA.uniqueFarm.uniq_global_protein.bonuses,
+        saveKeys: ['farmingshopuniqueprotein', 'uniqueprotein'],
+        name: 'Unique Protein Bonus',
+        desc: 'Exact 22-tier Protein multiplier table (×1.5–×5 / POW)',
+        tag: 'Farm Unique',
+        tagColor: 'cyan',
+        baseCost: '5e11',
+        costMult: 1000,
+        defaultLevel: 3,
+        maxLevel: 22,
+        weights: { farm: 1.80, balanced: 1.60 }
+      },
+      {
+        id: 'uniq_global_healthy',
+        shop: 'unique',
+        saveKey: 'FarmingShopUniqueHealthy',
+        bonusKey: 'HealthyPotatoBonusUniqueShop',
+        defaultBonus: '1.22e7',
+        costTable: FAPI_EXACT_DATA.uniqueFarm.uniq_global_healthy.costs,
+        tierBonuses: FAPI_EXACT_DATA.uniqueFarm.uniq_global_healthy.bonuses,
+        saveKeys: ['farmingshopuniquehealthy', 'uniquehealthy'],
+        name: 'Unique Healthy Potato Bonus',
+        desc: 'Exact 36-tier Healthy Potato multiplier table (×2–×20 / POW)',
+        tag: 'Farm Unique',
+        tagColor: 'emerald',
+        baseCost: '1e5',
+        costMult: 10,
+        defaultLevel: 13,
+        maxLevel: 36,
+        weights: { farm: 1.15, balanced: 0.95 }
+      },
+      {
+        id: 'uniq_main_game',
+        shop: 'unique',
+        saveKey: 'FarmingShopUniqueMainGame',
+        manualCostOnly: true,
+        saveKeys: ['farmingshopuniquemaingame', 'uniquemaingame'],
+        name: 'Unique Main Game (133 Cards)',
+        desc: 'Auto-synced 1:1 with FarmingShopUniqueMainGame in catalog below',
+        tag: 'Main Game',
+        tagColor: 'purple',
+        baseCost: '',
+        costMult: 10,
+        defaultLevel: 25,
+        maxLevel: 133,
+        weights: { farm: 0.45, balanced: 2.00 }
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'fapi_fry_splitter_v2_0';
+    const PREV_STORAGE_KEY = 'fapi_fry_splitter_v1_8';
+
+    const WATCHLIST_PRIORITIES = {
+      milestone: {
+        label: 'Milestone',
+        badgeClass: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40',
+        weights: { farm: 2.20, balanced: 5.50 }
+      },
+      high: {
+        label: 'High',
+        badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        weights: { farm: 1.10, balanced: 2.80 }
+      },
+      standard: {
+        label: 'Standard',
+        badgeClass: 'bg-slate-800 text-slate-300 border-slate-700',
+        weights: { farm: 0.45, balanced: 1.40 }
+      },
+      skip: {
+        label: 'Skip',
+        badgeClass: 'bg-slate-900 text-slate-500 border-slate-800',
+        weights: { farm: 0, balanced: 0 }
+      }
+    };
+
+    let state = {
+      availableFriesStr: '2.17e19',
+      strategy: 'balanced', // 'farm' | 'balanced'
+      uniqueCapPct: 10,
+      saveForAscension: true,
+      prioritizeAutoPlot: true,
+      levels: {},
+      liveBonuses: {},    // { [id]: "9.83e4" } pulled live from fapi-save.txt
+      saveMeta: { totalFries: '2.75e19', farmingPrestiges: 16 },
+      mainGameBought: [],       // 133-element 0/1 array synced from FarmingShopUniqueMainGame
+      mainGamePriorities: {},   // { [index]: 'milestone' | 'high' | 'standard' | 'skip' }
+      mainGameFilter: 'near',   // 'near' | 'unbought' | 'all'
+      mainGameSearch: '',
+      uniqueWatchlist: [], // Optional custom boxes [{ id, name, costStr, priority }]
+      customFormulas: {}, // { [id]: { baseCost, costMult, weightOverride } }
+      costOverrides: {},  // { [id]: "4.25e17" }
+      savedFieldMapping: null
+    };
+
+    let lastPlan = null;
+    let activeCostOverrideId = null;
+    let pinnedSaveFileHandle = null;
+
+    function getMainGameCardPriority(card) {
+      return state.mainGamePriorities[card.index] || card.defaultPriority || 'standard';
+    }
+
+    function initDefaultState() {
+      state.availableFriesStr = '2.17e19';
+      state.strategy = 'balanced';
+      state.uniqueCapPct = 10;
+      state.saveForAscension = true;
+      state.prioritizeAutoPlot = true;
+      state.levels = {};
+      state.liveBonuses = {};
+      state.saveMeta = { totalFries: '2.75e19', farmingPrestiges: 16 };
+      state.mainGameBought = [...FAPI_EXACT_DATA.mainGameDefaultBought];
+      state.mainGamePriorities = {};
+      state.mainGameFilter = 'near';
+      state.mainGameSearch = '';
+      state.uniqueWatchlist = [];
+      state.customFormulas = {};
+      state.costOverrides = {};
+      DEFAULT_UPGRADES.forEach(u => {
+        state.levels[u.id] = u.defaultLevel;
+        if (u.defaultBonus) state.liveBonuses[u.id] = u.defaultBonus;
+      });
+    }
+
+    function loadState() {
+      initDefaultState();
+      try {
+        const rawV2 = localStorage.getItem(STORAGE_KEY);
+        const rawPrev = !rawV2 ? localStorage.getItem(PREV_STORAGE_KEY) : null;
+        const raw = rawV2 || rawPrev;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.availableFriesStr = parsed.availableFriesStr || '2.17e19';
+            state.strategy = parsed.strategy === 'farm' ? 'farm' : 'balanced';
+            state.uniqueCapPct = typeof parsed.uniqueCapPct === 'number' ? parsed.uniqueCapPct : 10;
+            state.saveForAscension = typeof parsed.saveForAscension === 'boolean' ? parsed.saveForAscension : true;
+            state.prioritizeAutoPlot = typeof parsed.prioritizeAutoPlot === 'boolean' ? parsed.prioritizeAutoPlot : true;
+            state.levels = { ...state.levels, ...(parsed.levels || {}) };
+            state.liveBonuses = { ...state.liveBonuses, ...(parsed.liveBonuses || {}) };
+            state.saveMeta = { ...state.saveMeta, ...(parsed.saveMeta || {}) };
+            if (Array.isArray(parsed.mainGameBought) && parsed.mainGameBought.length === 133) {
+              state.mainGameBought = parsed.mainGameBought.map(v => v ? 1 : 0);
+            }
+            state.mainGamePriorities = parsed.mainGamePriorities || {};
+            state.mainGameFilter = parsed.mainGameFilter || 'near';
+            state.uniqueWatchlist = Array.isArray(parsed.uniqueWatchlist) ? parsed.uniqueWatchlist : [];
+            if (rawV2) {
+              state.customFormulas = parsed.customFormulas || {};
+              state.costOverrides = parsed.costOverrides || {};
+            }
+            state.savedFieldMapping = parsed.savedFieldMapping || null;
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load saved state from localStorage:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save state to localStorage:', err);
+      }
+    }
+
+    function showToast(msg, icon = '🍟') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3200);
+    }
+
+    /**
+     * ============================================================================
+     * 4. COST & MARGINAL ROI OPTIMIZATION ENGINE
+     * ============================================================================
+     */
+    function getEffectiveFormula(upg) {
+      const custom = state.customFormulas[upg.id] || {};
+      const hasCustomCost = Boolean(custom.baseCost || (custom.costMult && custom.costMult > 1));
+      const baseCost = BigNum.parse(custom.baseCost || upg.baseCost);
+      const costMult = custom.costMult && custom.costMult > 1 ? Number(custom.costMult) : upg.costMult;
+      const weight = custom.weightOverride && custom.weightOverride > 0
+        ? Number(custom.weightOverride)
+        : (upg.weights[state.strategy] || upg.weights.balanced || 1.0);
+      return { baseCost, costMult, weight, hasCustomCost };
+    }
+
+    function getUpgradeTierBonus(upg, level) {
+      if (!upg.tierBonuses || level < 0 || level >= upg.tierBonuses.length) return null;
+      return upg.tierBonuses[level];
+    }
+
+    function getUpgradeNextCost(upg, simLevel, baseLevel = null) {
+      if (upg.maxLevel !== null && simLevel >= upg.maxLevel) return null;
+      const { baseCost, costMult, hasCustomCost } = getEffectiveFormula(upg);
+      const startLvl = baseLevel !== null ? baseLevel : (state.levels[upg.id] || 0);
+      if (state.costOverrides[upg.id] && simLevel >= startLvl) {
+        const overridden = BigNum.parse(state.costOverrides[upg.id]);
+        if (BigNum.gt(overridden, BigNum.ZERO)) {
+          const delta = simLevel - startLvl;
+          return delta === 0 ? overridden : BigNum.powScale(overridden, costMult, delta);
+        }
+      }
+      if (!hasCustomCost) {
+        if (upg.costTable) {
+          if (simLevel < 0 || simLevel >= upg.costTable.length) return null;
+          return BigNum.parse(upg.costTable[simLevel]);
+        }
+        if (upg.costFormula) {
+          const { c0, c1, r0, r1 } = upg.costFormula;
+          return BigNum.fapiPolyPow(c0, c1, r0, r1, simLevel);
+        }
+      }
+      if (upg.manualCostOnly && !BigNum.gt(baseCost, BigNum.ZERO)) return null;
+      if (!BigNum.gt(baseCost, BigNum.ZERO)) return null;
+      return BigNum.powScale(baseCost, costMult, simLevel);
+    }
+
+    function computeAllocationPlan() {
+      const totalFries = BigNum.parse(state.availableFriesStr);
+      let remaining = { ...totalFries };
+
+      const baseLevels = { ...state.levels };
+      const simLevels = { ...state.levels };
+      const simMainGameBought = Array.isArray(state.mainGameBought) && state.mainGameBought.length === 133
+        ? [...state.mainGameBought]
+        : [...FAPI_EXACT_DATA.mainGameDefaultBought];
+
+      let spentRegular = { ...BigNum.ZERO };
+      let spentUnique = { ...BigNum.ZERO };
+      let savedReason = 'Remainder after affordable upgrades';
+
+      const steps = []; // { id, shop, name, fromLevel, toLevel, count, cost, reason, isMainGame?, mgIndex?, isWatchlist?, watchId? }
+
+      const recordBuy = (upg, cost, reason = '') => {
+        const curLvl = simLevels[upg.id] || 0;
+        simLevels[upg.id] = curLvl + 1;
+        remaining = BigNum.sub(remaining, cost);
+        if (upg.shop === 'regular') {
+          spentRegular = BigNum.add(spentRegular, cost);
+        } else {
+          spentUnique = BigNum.add(spentUnique, cost);
+        }
+
+        const existing = steps.find(s => s.id === upg.id);
+        if (existing) {
+          existing.toLevel = curLvl + 1;
+          existing.cost = BigNum.add(existing.cost, cost);
+          existing.count += 1;
+        } else {
+          steps.push({
+            id: upg.id,
+            shop: upg.shop,
+            name: upg.name,
+            fromLevel: curLvl,
+            toLevel: curLvl + 1,
+            count: 1,
+            cost: { ...cost },
+            reason
+          });
+        }
+      };
+
+      const recordMainGameBuy = (card, reason = '') => {
+        simMainGameBought[card.index] = 1;
+        remaining = BigNum.sub(remaining, card.costBn);
+        spentUnique = BigNum.add(spentUnique, card.costBn);
+        steps.push({
+          id: `mg_${card.index}`,
+          shop: 'unique',
+          isMainGame: true,
+          mgIndex: card.index,
+          name: card.name,
+          fromLevel: 0,
+          toLevel: 1,
+          count: 1,
+          cost: { ...card.costBn },
+          reason
+        });
+      };
+
+      // Step 1: Automatic Breakpoint Exception Check for unbought Extra Ascension Points (indices 16 & 17)
+      if (state.saveForAscension) {
+        const unboughtAsc = UNIQUE_MAIN_GAME_CATALOG
+          .filter(c => c.type === 'AscensionPoint' && !simMainGameBought[c.index] && getMainGameCardPriority(c) !== 'skip')
+          .sort((a, b) => BigNum.compare(a.costBn, b.costBn));
+
+        for (const ascCard of unboughtAsc) {
+          if (BigNum.lte(ascCard.costBn, remaining)) {
+            recordMainGameBuy(ascCard, 'Milestone breakpoint (+1 permanent Ascension Pt)');
+          } else {
+            const threshold75 = BigNum.mul(ascCard.costBn, BigNum.fromNumber(0.75));
+            if (BigNum.gte(remaining, threshold75)) {
+              savedReason = `Saving for ${ascCard.name} (${BigNum.format(ascCard.costBn)})`;
+              return {
+                totalFries,
+                spentRegular,
+                spentUnique,
+                remaining,
+                savedReason,
+                steps
+              };
+            }
+            break;
+          }
+        }
+      }
+
+      // Step 1b: Auto Plot Priority (buy whenever affordable if enabled)
+      const autoPlotUpg = DEFAULT_UPGRADES.find(u => u.id === 'reg_auto_plot');
+      if (autoPlotUpg && state.prioritizeAutoPlot) {
+        for (let guard = 0; guard < 12; guard++) {
+          const apCost = getUpgradeNextCost(autoPlotUpg, simLevels[autoPlotUpg.id] || 0, baseLevels[autoPlotUpg.id] || 0);
+          if (!apCost || BigNum.gt(apCost, remaining)) break;
+          recordBuy(autoPlotUpg, apCost, 'Top utility priority (full plot automation)');
+        }
+      }
+
+      // Step 2: Unique French Fry Corner Soft Cap (Default 10% Rule) + All 133 Main Game Cards + Custom Watchlist
+      const uniqueBudgetCap = BigNum.mul(totalFries, BigNum.fromNumber(state.uniqueCapPct / 100));
+      const uniqueUpgrades = DEFAULT_UPGRADES.filter(u => u.shop === 'unique' && u.id !== 'uniq_main_game');
+      const simBoughtWatchlist = {};
+
+      for (let guard = 0; guard < 300; guard++) {
+        let bestKind = null; // 'farm' | 'maingame' | 'watchlist'
+        let bestItem = null;
+        let bestCost = null;
+        let bestWeight = 1;
+        let bestScore = -Infinity;
+        let bestPriority = null;
+        let bestExceededCap = false;
+
+        // 2a) Discrete Unique Farm tiers (exact tier cost tables)
+        for (const upg of uniqueUpgrades) {
+          const simLvl = simLevels[upg.id] || 0;
+          const cost = getUpgradeNextCost(upg, simLvl, baseLevels[upg.id] || 0);
+          if (!cost || BigNum.gt(cost, remaining)) continue;
+
+          const projectedUnique = BigNum.add(spentUnique, cost);
+          const exceedsCap = BigNum.gt(projectedUnique, uniqueBudgetCap);
+          if (exceedsCap) continue;
+
+          const { weight } = getEffectiveFormula(upg);
+          const score = Math.log10(Math.max(weight, 1e-6)) - BigNum.log10(cost);
+          if (score > bestScore) {
+            bestScore = score;
+            bestKind = 'farm';
+            bestItem = upg;
+            bestCost = cost;
+            bestWeight = weight;
+            bestPriority = null;
+            bestExceededCap = false;
+          }
+        }
+
+        // 2b) All 133 Built-In Unique Main Game Cards (auto-synced from save)
+        for (const card of UNIQUE_MAIN_GAME_CATALOG) {
+          if (simMainGameBought[card.index]) continue;
+          const prio = getMainGameCardPriority(card);
+          if (prio === 'skip') continue;
+          if (!BigNum.gt(card.costBn, BigNum.ZERO) || BigNum.gt(card.costBn, remaining)) continue;
+
+          const projectedUnique = BigNum.add(spentUnique, card.costBn);
+          const exceedsCap = BigNum.gt(projectedUnique, uniqueBudgetCap);
+          const isMilestoneException = prio === 'milestone' && state.strategy === 'balanced';
+          if (exceedsCap && !isMilestoneException) continue;
+
+          const pMeta = WATCHLIST_PRIORITIES[prio] || WATCHLIST_PRIORITIES.standard;
+          const weight = pMeta.weights[state.strategy] || pMeta.weights.balanced || 1.0;
+          if (weight <= 0) continue;
+          const score = Math.log10(Math.max(weight, 1e-6)) - BigNum.log10(card.costBn);
+          if (score > bestScore) {
+            bestScore = score;
+            bestKind = 'maingame';
+            bestItem = card;
+            bestCost = card.costBn;
+            bestWeight = weight;
+            bestPriority = prio;
+            bestExceededCap = exceedsCap;
+          }
+        }
+
+        // 2c) Optional Custom Watchlist boxes (for future patches)
+        for (const item of (state.uniqueWatchlist || [])) {
+          if (simBoughtWatchlist[item.id]) continue;
+          const cost = BigNum.parse(item.costStr);
+          if (!BigNum.gt(cost, BigNum.ZERO) || BigNum.gt(cost, remaining)) continue;
+
+          const projectedUnique = BigNum.add(spentUnique, cost);
+          const exceedsCap = BigNum.gt(projectedUnique, uniqueBudgetCap);
+          const isMilestoneException = item.priority === 'milestone' && state.strategy === 'balanced';
+          if (exceedsCap && !isMilestoneException) continue;
+
+          const pMeta = WATCHLIST_PRIORITIES[item.priority] || WATCHLIST_PRIORITIES.high;
+          const weight = pMeta.weights[state.strategy] || pMeta.weights.balanced || 1.5;
+          if (weight <= 0) continue;
+          const score = Math.log10(Math.max(weight, 1e-6)) - BigNum.log10(cost);
+          if (score > bestScore) {
+            bestScore = score;
+            bestKind = 'watchlist';
+            bestItem = item;
+            bestCost = cost;
+            bestWeight = weight;
+            bestPriority = item.priority;
+            bestExceededCap = exceedsCap;
+          }
+        }
+
+        if (!bestItem) break;
+
+        if (bestKind === 'maingame') {
+          const pLabel = (WATCHLIST_PRIORITIES[bestPriority] || WATCHLIST_PRIORITIES.standard).label;
+          const effectSuffix = bestItem.effect ? ` • ${bestItem.effect}` : '';
+          const mgReason = bestExceededCap
+            ? `Main Game Milestone${effectSuffix} (exceeds ${state.uniqueCapPct}% cap in Balanced)`
+            : `Main Game (${pLabel})${effectSuffix} • Under ${state.uniqueCapPct}% cap`;
+          recordMainGameBuy(bestItem, mgReason);
+        } else if (bestKind === 'watchlist') {
+          simBoughtWatchlist[bestItem.id] = true;
+          remaining = BigNum.sub(remaining, bestCost);
+          spentUnique = BigNum.add(spentUnique, bestCost);
+          const pLabel = (WATCHLIST_PRIORITIES[bestPriority] || WATCHLIST_PRIORITIES.high).label;
+          const watchReason = bestExceededCap
+            ? `Custom Milestone (exceeds ${state.uniqueCapPct}% cap in Balanced mode)`
+            : `Custom (${pLabel}) • Under ${state.uniqueCapPct}% Unique cap`;
+          steps.push({
+            id: bestItem.id,
+            shop: 'unique',
+            isWatchlist: true,
+            watchId: bestItem.id,
+            name: bestItem.name,
+            fromLevel: 0,
+            toLevel: 1,
+            count: 1,
+            cost: { ...bestCost },
+            reason: watchReason
+          });
+        } else {
+          const nextTierBonus = getUpgradeTierBonus(bestItem, simLevels[bestItem.id] || 0);
+          const multNote = nextTierBonus === 'POW'
+            ? ' • POW tier'
+            : (nextTierBonus ? ` • ×${nextTierBonus} tier` : ` • ${bestWeight.toFixed(2)}× value`);
+          recordBuy(bestItem, bestCost, `Under ${state.uniqueCapPct}% Unique cap${multNote}`);
+        }
+      }
+
+      // Step 3: Greedy Marginal ROI Loop for French Fry Corner
+      const regularUpgrades = DEFAULT_UPGRADES.filter(u => u.shop === 'regular');
+
+      for (let guard = 0; guard < 600; guard++) {
+        let bestReg = null;
+        let bestRegCost = null;
+        let bestRegWeight = 1;
+        let bestRegScore = -Infinity;
+
+        for (const upg of regularUpgrades) {
+          const cost = getUpgradeNextCost(upg, simLevels[upg.id] || 0, baseLevels[upg.id] || 0);
+          if (!cost || BigNum.gt(cost, remaining)) continue;
+
+          const { weight } = getEffectiveFormula(upg);
+          // True log-ROI ratio: weight 2.0 buys up to 2x the Fry cost of weight 1.0
+          const score = Math.log10(Math.max(weight, 1e-6)) - BigNum.log10(cost);
+          if (score > bestRegScore) {
+            bestRegScore = score;
+            bestReg = upg;
+            bestRegCost = cost;
+            bestRegWeight = weight;
+          }
+        }
+
+        if (!bestReg) break;
+        const regReason = bestRegWeight >= 2.0
+          ? `Top Fry ROI (${bestRegWeight.toFixed(2)}× value weight)`
+          : (bestRegWeight <= 0.25
+            ? `Cheap leftover ROI (${bestRegWeight.toFixed(2)}× low-priority weight)`
+            : `Strong value vs cost (${bestRegWeight.toFixed(2)}× value weight)`);
+        recordBuy(bestReg, bestRegCost, regReason);
+      }
+
+      return {
+        totalFries,
+        spentRegular,
+        spentUnique,
+        remaining,
+        savedReason,
+        steps
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 5. BINARY / GZIP / ZLIB / UTF-16 / BASE64 SAVE FILE DECODER & PARSER
+     * Reads raw ArrayBuffer bytes so compressed or binary save.txt files never fail
+     * with UTF-8/atob corruption, and provides full diagnostic hex/ASCII inspection.
+     * ============================================================================
+     */
+    let saveImportSession = null;
+
+    function formatBytesDiagnostic(bytes, maxBytes = 64) {
+      const slice = bytes.slice(0, maxBytes);
+      const hex = Array.from(slice).map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+      const ascii = Array.from(slice).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : '.').join('');
+      return { hex, ascii };
+    }
+
+    async function decompressStreamBytes(uint8Arr, format) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error(`Browser does not support native ${format} DecompressionStream.`);
+      }
+      const ds = new DecompressionStream(format);
+      const writer = ds.writable.getWriter();
+      writer.write(uint8Arr);
+      writer.close();
+      const resp = new Response(ds.readable);
+      const buf = await resp.arrayBuffer();
+      return new Uint8Array(buf);
+    }
+
+    function base64ToUint8Array(b64Str) {
+      let cleaned = b64Str.trim().replace(/\s+/g, '');
+      // Normalize URL-safe Base64
+      cleaned = cleaned.replace(/-/g, '+').replace(/_/g, '/');
+      while (cleaned.length % 4 !== 0) cleaned += '=';
+      const binStr = atob(cleaned);
+      const out = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        out[i] = binStr.charCodeAt(i);
+      }
+      return out;
+    }
+
+    function decodeTextFromBytes(uint8Arr) {
+      if (uint8Arr.length >= 2 && uint8Arr[0] === 0xFF && uint8Arr[1] === 0xFE) {
+        return new TextDecoder('utf-16le').decode(uint8Arr.subarray(2));
+      }
+      if (uint8Arr.length >= 2 && uint8Arr[0] === 0xFE && uint8Arr[1] === 0xFF) {
+        return new TextDecoder('utf-16be').decode(uint8Arr.subarray(2));
+      }
+      if (uint8Arr.length >= 3 && uint8Arr[0] === 0xEF && uint8Arr[1] === 0xBB && uint8Arr[2] === 0xBF) {
+        return new TextDecoder('utf-8').decode(uint8Arr.subarray(3));
+      }
+      // Heuristic check for UTF-16LE without BOM (null bytes on odd indices)
+      if (uint8Arr.length >= 8 && uint8Arr[1] === 0x00 && uint8Arr[3] === 0x00) {
+        return new TextDecoder('utf-16le').decode(uint8Arr);
+      }
+      return new TextDecoder('utf-8', { fatal: false }).decode(uint8Arr);
+    }
+
+    function extractBalancedJsonSubstring(str) {
+      const firstBrace = str.indexOf('{');
+      const lastBrace = str.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        return str.slice(firstBrace, lastBrace + 1);
+      }
+      return null;
+    }
+
+    async function decodeSaveBytesPipeline(rawBytes) {
+      const stages = [];
+      let currentBytes = rawBytes;
+
+      // Stage 1: Check raw GZip magic header (0x1F 0x8B)
+      if (currentBytes.length >= 2 && currentBytes[0] === 0x1F && currentBytes[1] === 0x8B) {
+        currentBytes = await decompressStreamBytes(currentBytes, 'gzip');
+        stages.push('Raw GZip (0x1F 0x8B)');
+      }
+      // Stage 2: Check raw Zlib/Deflate magic header (0x78 0x01 / 0x78 0x9C / 0x78 0xDA)
+      else if (currentBytes.length >= 2 && currentBytes[0] === 0x78 && (currentBytes[1] === 0x01 || currentBytes[1] === 0x9C || currentBytes[1] === 0xDA)) {
+        try {
+          currentBytes = await decompressStreamBytes(currentBytes, 'deflate');
+          stages.push('Raw Zlib/Deflate (0x78)');
+        } catch (_) {
+          currentBytes = await decompressStreamBytes(currentBytes, 'deflate-raw');
+          stages.push('Raw Deflate-Raw');
+        }
+      }
+
+      let text = decodeTextFromBytes(currentBytes).trim();
+      if (!text) {
+        throw new Error('File decoded to empty content.');
+      }
+
+      // Direct JSON check (including FAPI's trailing 44-char SHA-256 checksum after closing '}')
+      if (text.startsWith('{') || text.startsWith('[')) {
+        try {
+          const obj = JSON.parse(text);
+          stages.push('UTF-8/16 JSON');
+          return { rootObj: obj, formatSummary: stages.join(' → ') };
+        } catch (_) {
+          const balanced = extractBalancedJsonSubstring(text);
+          if (balanced) {
+            const obj = JSON.parse(balanced);
+            const trailingLen = text.length - (text.lastIndexOf('}') + 1);
+            stages.push(trailingLen > 0 ? `FAPI JSON (stripped ${trailingLen}-char checksum)` : 'Trimmed JSON Payload');
+            return { rootObj: obj, formatSummary: stages.join(' → ') };
+          }
+        }
+      }
+
+      // Stage 3: Strip optional Unity/FAPI prefix wrappers (e.g., "FAPI_SAVE:", "save=", etc.) before Base64
+      let b64Candidate = text;
+      const prefixColon = text.indexOf(':');
+      if (prefixColon > 0 && prefixColon < 32 && !text.startsWith('eyJ') && !text.startsWith('H4sI')) {
+        b64Candidate = text.slice(prefixColon + 1).trim();
+        stages.push(`Stripped prefix "${text.slice(0, prefixColon + 1)}"`);
+      }
+
+      // Stage 4: Attempt Base64 decode -> check for inner GZip/Zlib or JSON
+      if (/^[A-Za-z0-9+/=_\-\r\n]+$/.test(b64Candidate) && b64Candidate.length >= 16) {
+        try {
+          let decodedBytes = base64ToUint8Array(b64Candidate);
+          stages.push('Base64 Decoded');
+
+          if (decodedBytes.length >= 2 && decodedBytes[0] === 0x1F && decodedBytes[1] === 0x8B) {
+            decodedBytes = await decompressStreamBytes(decodedBytes, 'gzip');
+            stages.push('GZip Decompressed');
+          } else if (decodedBytes.length >= 2 && decodedBytes[0] === 0x78 && (decodedBytes[1] === 0x01 || decodedBytes[1] === 0x9C || decodedBytes[1] === 0xDA)) {
+            try {
+              decodedBytes = await decompressStreamBytes(decodedBytes, 'deflate');
+              stages.push('Zlib Decompressed');
+            } catch (_) {
+              decodedBytes = await decompressStreamBytes(decodedBytes, 'deflate-raw');
+              stages.push('Deflate-Raw Decompressed');
+            }
+          }
+
+          const innerText = decodeTextFromBytes(decodedBytes).trim();
+          if (innerText.startsWith('{') || innerText.startsWith('[')) {
+            const obj = JSON.parse(innerText);
+            stages.push('JSON Parsed');
+            return { rootObj: obj, formatSummary: stages.join(' → ') };
+          }
+          const balancedInner = extractBalancedJsonSubstring(innerText);
+          if (balancedInner) {
+            const obj = JSON.parse(balancedInner);
+            stages.push('Extracted JSON');
+            return { rootObj: obj, formatSummary: stages.join(' → ') };
+          }
+        } catch (innerErr) {
+          // Fall through to general JSON substring extraction or diagnostic error
+          console.warn('Base64/GZip inner decode attempt:', innerErr);
+        }
+      }
+
+      // Stage 5: Last-resort balanced JSON extraction from mixed binary/header text (e.g., Unity BinaryFormatter wrapper with embedded JSON)
+      const embeddedJson = extractBalancedJsonSubstring(text);
+      if (embeddedJson) {
+        try {
+          const obj = JSON.parse(embeddedJson);
+          stages.push('Extracted Embedded JSON');
+          return { rootObj: obj, formatSummary: stages.join(' → ') };
+        } catch (_) {}
+      }
+
+      // Check for Unity NRBF BinaryFormatter header (00 01 00 00 00 FF FF FF FF)
+      if (rawBytes.length >= 9 && rawBytes[0] === 0x00 && rawBytes[1] === 0x01 && rawBytes[5] === 0xFF && rawBytes[6] === 0xFF) {
+        throw new Error('Detected Unity BinaryFormatter (.NET NRBF) binary save format. Use the in-game "Export Save" button to copy the text string, or paste the exported string into the text box on the right.');
+      }
+
+      throw new Error('Unrecognized save container format (not plain JSON, Base64 JSON, GZip, or Zlib).');
+    }
+
+    function tryParseBigNumValue(val) {
+      if (val === null || val === undefined) return null;
+      if (typeof val === 'number' && isFinite(val) && val >= 0) {
+        return BigNum.fromNumber(val);
+      }
+      if (typeof val === 'string') {
+        const s = val.trim();
+        if (/^[+-]?\d*\.?\d+(?:e[+-]?\d+)?$/i.test(s)) {
+          return BigNum.parse(s);
+        }
+      }
+      if (typeof val === 'object' && !Array.isArray(val)) {
+        if ('m' in val && 'e' in val) return BigNum.normalize(Number(val.m), Number(val.e));
+        if ('mantissa' in val && 'exponent' in val) return BigNum.normalize(Number(val.mantissa), Number(val.exponent));
+        if ('Mantissa' in val && 'Exponent' in val) return BigNum.normalize(Number(val.Mantissa), Number(val.Exponent));
+      }
+      return null;
+    }
+
+    function scanSaveObject(rootObj) {
+      const fryCandidates = [];
+      const upgradeSources = [];
+      const visited = new Set();
+
+      // Native FAPI top-level detector (GameVersion 10562+):
+      // 1) French Fry Corner upgrades live as top-level integer keys (FarmingShopFries*, FarmingShopAutoPlotBought, FarmingShopKeepPlotBought)
+      // 2) Unique French Fry Corner upgrades live as discrete arrays (FarmingShopUnique*) where non-zero count = unlocked tiers
+      if (rootObj && typeof rootObj === 'object' && !Array.isArray(rootObj)) {
+        const fapiRegEntries = [];
+        const fapiUniqEntries = [];
+
+        for (const [k, v] of Object.entries(rootObj)) {
+          if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 1000000) {
+            if (/^FarmingShop(Fries|AutoPlot|KeepPlot)/i.test(k)) {
+              fapiRegEntries.push({ key: k, label: `${k} = ${v}`, level: v });
+            }
+          } else if (Array.isArray(v) && /^FarmingShopUnique/i.test(k)) {
+            const boughtCount = v.filter(x => typeof x === 'number' && x > 0).length;
+            fapiUniqEntries.push({
+              key: k,
+              label: `${k} = ${boughtCount}/${v.length}`,
+              level: boughtCount
+            });
+          }
+        }
+
+        if (fapiRegEntries.length > 0) {
+          upgradeSources.push({
+            path: 'FAPI.FrenchFryCorner (Top-Level Keys)',
+            kind: 'fapi_regular',
+            entries: fapiRegEntries
+          });
+        }
+        if (fapiUniqEntries.length > 0) {
+          upgradeSources.push({
+            path: 'FAPI.UniqueFryCorner (Tier Counts)',
+            kind: 'fapi_unique',
+            entries: fapiUniqEntries
+          });
+        }
+      }
+
+      function walk(node, path, depth) {
+        if (!node || typeof node !== 'object' || depth > 7 || visited.has(node)) return;
+        visited.add(node);
+
+        if (Array.isArray(node)) {
+          // Check if array looks like upgrade levels (numbers or objects with level/lvl/rank)
+          if (node.length >= 3 && node.length <= 150) {
+            const entries = [];
+            let validNums = 0;
+            node.forEach((item, idx) => {
+              let lvl = null;
+              if (typeof item === 'number' && isFinite(item) && item >= 0 && item < 1000000) {
+                lvl = Math.floor(item);
+              } else if (item && typeof item === 'object') {
+                const rawLvl = item.level ?? item.Level ?? item.lvl ?? item.Lvl ?? item.rank ?? item.count;
+                if (typeof rawLvl === 'number' && isFinite(rawLvl)) lvl = Math.floor(rawLvl);
+              }
+              if (lvl !== null) {
+                validNums++;
+                entries.push({ key: String(idx), label: `[${idx}] = ${lvl}`, level: lvl });
+              }
+            });
+            if (validNums >= 3) {
+              upgradeSources.push({ path: path || 'root[]', kind: 'array', entries });
+            }
+          }
+          node.forEach((item, idx) => {
+            if (item && typeof item === 'object') walk(item, `${path}[${idx}]`, depth + 1);
+          });
+          return;
+        }
+
+        // Plain object: inspect keys
+        const objEntries = [];
+        for (const [k, v] of Object.entries(node)) {
+          const childPath = path ? `${path}.${k}` : k;
+          const lowKey = k.toLowerCase();
+
+          // Check if value is a BigNum / number candidate for Fries
+          const bn = tryParseBigNumValue(v);
+          if (bn !== null) {
+            if (lowKey.includes('fry') || lowKey.includes('fries') || lowKey.includes('farm')) {
+              fryCandidates.push({ path: childPath, key: k, bn });
+            }
+            if (typeof v === 'number' && v >= 0 && v < 1000000 && Number.isInteger(v)) {
+              objEntries.push({ key: k, label: `${k} = ${v}`, level: v });
+            }
+          }
+
+          // Recurse into nested objects/arrays (including JSON-encoded stringified sub-objects in Unity PlayerPrefs)
+          if (v && typeof v === 'object') {
+            walk(v, childPath, depth + 1);
+          } else if (typeof v === 'string' && v.length > 2 && (v.trim().startsWith('{') || v.trim().startsWith('['))) {
+            try {
+              const subParsed = JSON.parse(v);
+              walk(subParsed, childPath, depth + 1);
+            } catch (_) {}
+          }
+        }
+
+        if (objEntries.length >= 3 && (path.toLowerCase().includes('fry') || path.toLowerCase().includes('fries') || path.toLowerCase().includes('farm'))) {
+          upgradeSources.push({ path: path || 'root', kind: 'object', entries: objEntries });
+        }
+      }
+
+      walk(rootObj, '', 0);
+
+      // Sort Fry candidates so FrenchFriesCurrent and FrenchFriesTotal appear first
+      fryCandidates.sort((a, b) => {
+        const score = (c) => {
+          const p = c.path.toLowerCase();
+          if (p === 'frenchfriescurrent') return 100;
+          if (p === 'frenchfriestotal') return 95;
+          let s = 0;
+          if (p.includes('frenchfries')) s += 20;
+          if (p.includes('fries') || p.includes('fry')) s += 10;
+          if (p.includes('current') || p.includes('cur')) s += 8;
+          if (p.includes('total')) s += 5;
+          if (p.includes('shop') || p.includes('bonus') || p.includes('unlock') || p.includes('lb')) s -= 15;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+
+      return { fryCandidates, upgradeSources };
+    }
+
+    function autoSelectSaveMappings(scan, preferredMapping = null) {
+      if (preferredMapping && typeof preferredMapping === 'object') {
+        const hasAvail = !preferredMapping.availFryPath || scan.fryCandidates.some(c => c.path === preferredMapping.availFryPath);
+        const hasReg = !preferredMapping.regSourcePath || scan.upgradeSources.some(s => s.path === preferredMapping.regSourcePath);
+        const hasUniq = !preferredMapping.uniqSourcePath || scan.upgradeSources.some(s => s.path === preferredMapping.uniqSourcePath);
+        if (hasAvail && (hasReg || hasUniq)) {
+          return JSON.parse(JSON.stringify(preferredMapping));
+        }
+      }
+
+      let availFryPath = '';
+      let totalFryPath = '';
+
+      // Prefer exact native FAPI keys first
+      if (scan.fryCandidates.some(c => c.path === 'FrenchFriesCurrent')) {
+        availFryPath = 'FrenchFriesCurrent';
+      }
+      if (scan.fryCandidates.some(c => c.path === 'FrenchFriesTotal')) {
+        totalFryPath = 'FrenchFriesTotal';
+      }
+
+      for (const c of scan.fryCandidates) {
+        const lp = c.path.toLowerCase();
+        if (!totalFryPath && lp.includes('total') && (lp.includes('fry') || lp.includes('fries'))) {
+          totalFryPath = c.path;
+        } else if (!availFryPath && (lp.includes('fry') || lp.includes('fries')) && !lp.includes('level') && !lp.includes('upg') && !lp.includes('shop') && !lp.includes('bonus')) {
+          availFryPath = c.path;
+        }
+      }
+      if (!availFryPath && scan.fryCandidates.length > 0) availFryPath = scan.fryCandidates[0].path;
+      if (!totalFryPath && scan.fryCandidates.length > 1) totalFryPath = scan.fryCandidates[1].path;
+
+      let regSourcePath = '';
+      let uniqSourcePath = '';
+
+      // Prefer exact native FAPI synthetic sources first
+      const fapiRegSrc = scan.upgradeSources.find(s => s.kind === 'fapi_regular');
+      const fapiUniqSrc = scan.upgradeSources.find(s => s.kind === 'fapi_unique');
+      if (fapiRegSrc) regSourcePath = fapiRegSrc.path;
+      if (fapiUniqSrc) uniqSourcePath = fapiUniqSrc.path;
+
+      for (const s of scan.upgradeSources) {
+        const lp = s.path.toLowerCase();
+        if (!uniqSourcePath && lp.includes('unique') && (lp.includes('fry') || lp.includes('fries'))) {
+          uniqSourcePath = s.path;
+        } else if (!regSourcePath && (lp.includes('fry') || lp.includes('fries') || lp.includes('farm'))) {
+          regSourcePath = s.path;
+        }
+      }
+      if (!regSourcePath && scan.upgradeSources.length > 0) regSourcePath = scan.upgradeSources[0].path;
+      if (!uniqSourcePath && scan.upgradeSources.length > 1) uniqSourcePath = scan.upgradeSources[1].path;
+
+      const upgradeKeyMap = {};
+      DEFAULT_UPGRADES.forEach(upg => {
+        const srcPath = upg.shop === 'unique' ? uniqSourcePath : regSourcePath;
+        const src = scan.upgradeSources.find(s => s.path === srcPath);
+        if (!src) return;
+
+        // 1) Exact native saveKey match (zero ambiguity, zero off-by-one)
+        let matched = upg.saveKey ? src.entries.find(e => e.key === upg.saveKey) : null;
+        // 2) Fallback substring key match
+        if (!matched && upg.saveKeys) {
+          matched = src.entries.find(e => {
+            const lk = e.key.toLowerCase().replace(/[^a-z0-9]/g, '');
+            return upg.saveKeys.some(sk => lk.includes(sk));
+          });
+        }
+        if (matched) {
+          upgradeKeyMap[upg.id] = matched.key;
+        }
+      });
+
+      return { availFryPath, totalFryPath, regSourcePath, uniqSourcePath, upgradeKeyMap };
+    }
+
+    async function processSaveBytesOrText(input, sourceLabel) {
+      const statusBox = document.getElementById('saveParseStatus');
+      const previewSec = document.getElementById('savePreviewSection');
+      const applyBtn = document.getElementById('btnApplySaveImport');
+
+      statusBox.classList.remove('hidden', 'bg-rose-950/70', 'border-rose-500/40', 'text-rose-200', 'bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200');
+      statusBox.classList.add('bg-slate-950', 'border-slate-700', 'text-slate-300');
+      statusBox.innerHTML = `<div class="font-semibold">Decoding <span class="font-mono text-amber-300">${sourceLabel}</span>...</div>`;
+
+      let rawBytes;
+      if (input instanceof Uint8Array) {
+        rawBytes = input;
+      } else {
+        rawBytes = new TextEncoder().encode(String(input || ''));
+      }
+
+      try {
+        const { rootObj, formatSummary } = await decodeSaveBytesPipeline(rawBytes);
+        const scan = scanSaveObject(rootObj);
+        const mapping = autoSelectSaveMappings(scan, state.savedFieldMapping);
+
+        saveImportSession = { rootObj, scan, mapping, formatSummary };
+
+        statusBox.classList.remove('bg-slate-950', 'border-slate-700', 'text-slate-300');
+        statusBox.classList.add('bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200');
+        statusBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-emerald-300">✓ Decoded ${sourceLabel} (${rawBytes.length.toLocaleString()} bytes)</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">${formatSummary}</span>
+          </div>
+          <div class="text-[11px] text-emerald-100/80">
+            Found <strong>${scan.fryCandidates.length}</strong> Fry currency fields and <strong>${scan.upgradeSources.length}</strong> upgrade collections. Verify the mapped values below before applying.
+          </div>
+        `;
+
+        previewSec.classList.remove('hidden');
+        applyBtn.disabled = false;
+        renderSaveImportPreview();
+      } catch (err) {
+        saveImportSession = null;
+        previewSec.classList.add('hidden');
+        applyBtn.disabled = true;
+
+        const { hex, ascii } = formatBytesDiagnostic(rawBytes, 64);
+        statusBox.classList.remove('bg-slate-950', 'border-slate-700', 'text-slate-300');
+        statusBox.classList.add('bg-rose-950/70', 'border-rose-500/40', 'text-rose-200');
+        statusBox.innerHTML = `
+          <div class="font-bold text-rose-300">⚠ Could not decode ${sourceLabel} (${rawBytes.length.toLocaleString()} bytes)</div>
+          <div class="text-[11px] text-rose-100/90">${err.message}</div>
+          <details class="pt-1 text-[11px]">
+            <summary class="cursor-pointer font-semibold text-amber-300 hover:underline">Diagnostic Byte Header (First 64 bytes Hex / ASCII)</summary>
+            <div class="mt-1.5 p-2 rounded bg-slate-950 border border-rose-500/30 font-mono text-[10px] text-slate-300 space-y-1 overflow-x-auto">
+              <div><span class="text-slate-500">HEX:</span> ${hex || '(empty)'}</div>
+              <div><span class="text-slate-500">ASC:</span> ${ascii || '(empty)'}</div>
+            </div>
+          </details>
+        `;
+      }
+    }
+
+    function renderSaveImportPreview() {
+      if (!saveImportSession) return;
+      const { scan, mapping } = saveImportSession;
+
+      // Populate top dropdown selectors
+      const friesSel = document.getElementById('mapFriesFieldSelect');
+      const regSel = document.getElementById('mapRegularSourceSelect');
+      const uniqSel = document.getElementById('mapUniqueSourceSelect');
+
+      friesSel.innerHTML = `<option value="">-- None --</option>` + scan.fryCandidates.map(c =>
+        `<option value="${c.path}" ${c.path === mapping.availFryPath ? 'selected' : ''}>${c.path} (${BigNum.format(c.bn)})</option>`
+      ).join('');
+
+      const srcOptions = (selectedPath) => `<option value="">-- None --</option>` + scan.upgradeSources.map(s =>
+        `<option value="${s.path}" ${s.path === selectedPath ? 'selected' : ''}>${s.path} (${s.entries.length} items)</option>`
+      ).join('');
+
+      regSel.innerHTML = srcOptions(mapping.regSourcePath);
+      uniqSel.innerHTML = srcOptions(mapping.uniqSourcePath);
+
+      // Update KPI summary cards
+      const availObj = scan.fryCandidates.find(c => c.path === mapping.availFryPath);
+      document.getElementById('parsedAvailableFriesDisplay').textContent = availObj ? BigNum.format(availObj.bn) : 'Not mapped';
+      document.getElementById('parsedFriesKeyHint').textContent = `Key: ${mapping.availFryPath || '—'}`;
+
+      const totalObj = scan.fryCandidates.find(c => c.path === mapping.totalFryPath);
+      document.getElementById('parsedTotalFriesDisplay').textContent = totalObj ? BigNum.format(totalObj.bn) : '—';
+      document.getElementById('parsedTotalFriesKeyHint').textContent = `Key: ${mapping.totalFryPath || '—'}`;
+
+      // Render per-upgrade mapping rows
+      const tbody = document.getElementById('saveMappingTableBody');
+      tbody.innerHTML = '';
+      let mappedCount = 0;
+
+      DEFAULT_UPGRADES.forEach(upg => {
+        const srcPath = upg.shop === 'unique' ? mapping.uniqSourcePath : mapping.regSourcePath;
+        const src = scan.upgradeSources.find(s => s.path === srcPath);
+        const chosenKey = mapping.upgradeKeyMap[upg.id] || '';
+        const chosenEntry = src ? src.entries.find(e => e.key === chosenKey) : null;
+        if (chosenEntry) mappedCount++;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/60';
+        const shopBadge = upg.shop === 'unique'
+          ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300">Unique</span>'
+          : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">Corner</span>';
+
+        const entryOpts = src
+          ? `<option value="">-- Skip --</option>` + src.entries.map(e =>
+              `<option value="${e.key}" ${e.key === chosenKey ? 'selected' : ''}>${e.label}</option>`
+            ).join('')
+          : `<option value="">No source selected</option>`;
+
+        tr.innerHTML = `
+          <td class="py-1.5 px-2.5">${shopBadge}</td>
+          <td class="py-1.5 px-2.5 font-medium text-slate-200">${upg.name}</td>
+          <td class="py-1.5 px-2.5">
+            <select data-map-upg="${upg.id}" class="upg-key-select font-mono text-[11px] bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-slate-200 max-w-[170px]">
+              ${entryOpts}
+            </select>
+          </td>
+          <td class="py-1.5 px-2.5 text-right font-mono font-bold ${chosenEntry ? 'text-emerald-400' : 'text-slate-500'}">
+            ${chosenEntry ? chosenEntry.level : '—'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('parsedMappedCountDisplay').textContent = `${mappedCount} / ${DEFAULT_UPGRADES.length}`;
+
+      // Raw candidate keys dump
+      const dumpLines = [
+        '=== FRY CURRENCY CANDIDATES ===',
+        ...scan.fryCandidates.map(c => `${c.path} = ${BigNum.format(c.bn)}`),
+        '',
+        '=== UPGRADE COLLECTIONS ===',
+        ...scan.upgradeSources.map(s => `${s.path}: [${s.entries.slice(0, 15).map(e => e.label).join(', ')}${s.entries.length > 15 ? ', ...' : ''}]`)
+      ];
+      document.getElementById('rawCandidateDump').textContent = dumpLines.join('\n');
+
+      // Bind mapping change events
+      friesSel.onchange = (e) => {
+        saveImportSession.mapping.availFryPath = e.target.value;
+        renderSaveImportPreview();
+      };
+      regSel.onchange = (e) => {
+        saveImportSession.mapping.regSourcePath = e.target.value;
+        renderSaveImportPreview();
+      };
+      uniqSel.onchange = (e) => {
+        saveImportSession.mapping.uniqSourcePath = e.target.value;
+        renderSaveImportPreview();
+      };
+      tbody.querySelectorAll('.upg-key-select').forEach(sel => {
+        sel.onchange = (e) => {
+          const uid = e.target.getAttribute('data-map-upg');
+          saveImportSession.mapping.upgradeKeyMap[uid] = e.target.value;
+          renderSaveImportPreview();
+        };
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 6. UI RENDERING
+     * ============================================================================
+     */
+    function getTagClasses(color) {
+      const map = {
+        amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        purple: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        slate: 'bg-slate-800 text-slate-300 border-slate-700'
+      };
+      return map[color] || map.slate;
+    }
+
+    function renderStrategyButtons() {
+      document.querySelectorAll('.strategy-btn').forEach(btn => {
+        const strat = btn.getAttribute('data-strategy');
+        const active = strat === state.strategy;
+        btn.className = `strategy-btn px-3 py-2.5 rounded-xl border text-left transition ${
+          active
+            ? 'bg-amber-500/15 border-amber-500 text-amber-200 shadow-inner'
+            : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+        }`;
+      });
+    }
+
+    function renderShopLists(plan) {
+      const regContainer = document.getElementById('regularShopList');
+      const uniqContainer = document.getElementById('uniqueShopList');
+      regContainer.innerHTML = '';
+      uniqContainer.innerHTML = '';
+
+      const queuedMap = {};
+      if (plan && plan.steps) {
+        plan.steps.forEach(s => { queuedMap[s.id] = s; });
+      }
+
+      DEFAULT_UPGRADES.forEach(upg => {
+        // uniq_main_game is synced from save and displayed via the Unique Main Game Watchlist below
+        if (upg.id === 'uniq_main_game') return;
+
+        const lvl = state.levels[upg.id] || 0;
+        const isMaxed = upg.maxLevel !== null && lvl >= upg.maxLevel;
+        const nextCost = getUpgradeNextCost(upg, lvl, lvl);
+        const hasManualOverride = Boolean(state.costOverrides[upg.id]);
+        const queued = queuedMap[upg.id];
+
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-3 border transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+          queued
+            ? 'bg-slate-850/90 border-emerald-500/40 shadow-sm'
+            : 'bg-slate-950/70 border-slate-800/90 hover:border-slate-700'
+        }`;
+
+        const badgeColor = upg.shop === 'unique' ? 'text-purple-300 border-purple-500/30 bg-purple-500/10' : 'text-amber-300 border-amber-500/30 bg-amber-500/10';
+        const liveBonusRaw = state.liveBonuses[upg.id];
+        let liveBonusBadge = '';
+        if (liveBonusRaw) {
+          const bonusBn = BigNum.parse(liveBonusRaw);
+          if (BigNum.gt(bonusBn, BigNum.ZERO)) {
+            const curBonusStr = `×${BigNum.formatMultiplier(bonusBn)}`;
+            const nextTierBonus = getUpgradeTierBonus(upg, lvl);
+            if (nextTierBonus === 'POW' && !isMaxed) {
+              liveBonusBadge = `<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-900 text-cyan-300 border border-cyan-500/30" title="Live multiplier from save • Next tier is exponential POW">Live ${curBonusStr} → POW</span>`;
+            } else if (typeof nextTierBonus === 'number' && !isMaxed) {
+              const nextBonusBn = BigNum.mul(bonusBn, BigNum.fromNumber(nextTierBonus));
+              liveBonusBadge = `<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-900 text-cyan-300 border border-cyan-500/30" title="Live multiplier from save → after next ×${nextTierBonus} tier">Live ${curBonusStr} → ×${BigNum.formatMultiplier(nextBonusBn)}</span>`;
+            } else {
+              liveBonusBadge = `<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-900 text-cyan-300 border border-cyan-500/30" title="Live multiplier pulled from fapi-save.txt">Live ${curBonusStr}</span>`;
+            }
+          }
+        }
+
+        card.innerHTML = `
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-bold text-white truncate">${upg.name}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getTagClasses(upg.tagColor)}">${upg.tag}</span>
+              ${liveBonusBadge}
+              ${queued ? `<span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">+${queued.count} queued</span>` : ''}
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">${upg.desc}</p>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+            <!-- Clickable Next Cost Badge for Instant Override -->
+            <button
+              type="button"
+              data-override-id="${upg.id}"
+              title="Click to override Next Cost manually"
+              class="btn-override-cost text-right px-2.5 py-1.5 rounded-lg border transition ${
+                hasManualOverride
+                  ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                  : 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300'
+              }"
+            >
+              <div class="text-[9px] uppercase tracking-wider text-slate-400 flex items-center justify-end gap-1">
+                <span>Next Cost</span>
+                ${hasManualOverride ? '<span class="text-amber-400 font-bold">✎</span>' : ''}
+              </div>
+              <div class="font-mono text-xs font-bold ${isMaxed ? 'text-emerald-400' : (nextCost ? badgeColor.split(' ')[0] : 'text-slate-500')}">
+                ${isMaxed ? 'MAXED' : (nextCost ? BigNum.format(nextCost) : 'Set Cost')}
+              </div>
+            </button>
+
+            <!-- Level Stepper -->
+            <div class="flex items-center bg-slate-900 border border-slate-700/90 rounded-xl p-0.5">
+              <button type="button" data-step-id="${upg.id}" data-delta="-1" class="btn-lvl-step w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-300 font-bold text-sm transition">−</button>
+              <input
+                type="number"
+                min="0"
+                ${upg.maxLevel !== null ? `max="${upg.maxLevel}"` : ''}
+                value="${lvl}"
+                data-lvl-input="${upg.id}"
+                class="lvl-number-input w-12 text-center font-mono text-xs font-bold bg-transparent text-white outline-none"
+              />
+              <button type="button" data-step-id="${upg.id}" data-delta="1" class="btn-lvl-step w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-300 font-bold text-sm transition">+</button>
+            </div>
+          </div>
+        `;
+
+        if (upg.shop === 'regular') {
+          regContainer.appendChild(card);
+        } else {
+          uniqContainer.appendChild(card);
+        }
+      });
+
+      // Bind level steppers
+      document.querySelectorAll('.btn-lvl-step').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-step-id');
+          const delta = parseInt(btn.getAttribute('data-delta'), 10);
+          const upg = DEFAULT_UPGRADES.find(u => u.id === id);
+          let next = Math.max(0, (state.levels[id] || 0) + delta);
+          if (upg && upg.maxLevel !== null) next = Math.min(upg.maxLevel, next);
+          state.levels[id] = next;
+          delete state.costOverrides[id];
+          recalculateAndRender();
+        });
+      });
+
+      document.querySelectorAll('.lvl-number-input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const id = inp.getAttribute('data-lvl-input');
+          const upg = DEFAULT_UPGRADES.find(u => u.id === id);
+          let next = Math.max(0, parseInt(e.target.value, 10) || 0);
+          if (upg && upg.maxLevel !== null) next = Math.min(upg.maxLevel, next);
+          state.levels[id] = next;
+          delete state.costOverrides[id];
+          recalculateAndRender();
+        });
+      });
+
+      // Bind inline Next Cost override modal triggers
+      document.querySelectorAll('.btn-override-cost').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-override-id');
+          openCostOverrideModal(id);
+        });
+      });
+
+      renderUniqueWatchlist(plan);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderUniqueWatchlist(plan) {
+      const container = document.getElementById('uniqueWatchlistContainer');
+      const progressBadge = document.getElementById('watchlistMainGameProgress');
+      const ascBadge = document.getElementById('ascensionStatusBadge');
+      if (!container) return;
+
+      const boughtArr = Array.isArray(state.mainGameBought) && state.mainGameBought.length === 133
+        ? state.mainGameBought
+        : FAPI_EXACT_DATA.mainGameDefaultBought;
+      const boughtCount = boughtArr.filter(Boolean).length;
+      state.levels['uniq_main_game'] = boughtCount;
+
+      const customCount = (state.uniqueWatchlist || []).length;
+      if (progressBadge) {
+        progressBadge.textContent = `${boughtCount} / 133 bought${customCount > 0 ? ` • +${customCount} custom` : ''}`;
+      }
+
+      if (ascBadge) {
+        const ascCards = UNIQUE_MAIN_GAME_CATALOG.filter(c => c.type === 'AscensionPoint');
+        const ascBought = ascCards.filter(c => boughtArr[c.index]).length;
+        const nextAsc = ascCards.find(c => !boughtArr[c.index]);
+        if (nextAsc) {
+          ascBadge.textContent = `Next Asc Pt: ${BigNum.format(nextAsc.costBn)}`;
+          ascBadge.className = 'text-[10px] font-mono px-2 py-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/40';
+        } else {
+          ascBadge.textContent = `Asc Pts: ${ascBought}/${ascCards.length} ✓`;
+          ascBadge.className = 'text-[10px] font-mono px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30';
+        }
+      }
+
+      // Highlight active filter button
+      document.querySelectorAll('.mg-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mg-filter') === state.mainGameFilter;
+        btn.className = `mg-filter-btn px-2.5 py-1 rounded-lg text-[11px] transition ${
+          active
+            ? 'font-bold bg-purple-500/20 text-purple-200 border border-purple-500/40'
+            : 'font-semibold bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
+        }`;
+      });
+
+      const queuedMainGame = {};
+      const queuedWatch = {};
+      if (plan && plan.steps) {
+        plan.steps.forEach(s => {
+          if (s.isMainGame) queuedMainGame[s.mgIndex] = s;
+          if (s.isWatchlist) queuedWatch[s.watchId] = s;
+        });
+      }
+
+      const totalFries = BigNum.parse(state.availableFriesStr);
+      const nearCeiling = BigNum.gt(totalFries, BigNum.ZERO)
+        ? BigNum.mul(totalFries, BigNum.fromNumber(100))
+        : BigNum.parse('1e25');
+      const query = (state.mainGameSearch || '').trim().toLowerCase();
+
+      // Filter & sort built-in 133 Main Game cards cheapest-first
+      let visibleCards = UNIQUE_MAIN_GAME_CATALOG.filter(card => {
+        const isBought = Boolean(boughtArr[card.index]);
+        if (query) {
+          const hay = `${card.name} ${card.effect} ${card.type}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        if (state.mainGameFilter === 'near') {
+          if (isBought) return false;
+          return BigNum.lte(card.costBn, nearCeiling) || Boolean(queuedMainGame[card.index]);
+        }
+        if (state.mainGameFilter === 'unbought') {
+          return !isBought;
+        }
+        return true;
+      }).sort((a, b) => {
+        const aBought = Boolean(boughtArr[a.index]) ? 1 : 0;
+        const bBought = Boolean(boughtArr[b.index]) ? 1 : 0;
+        if (aBought !== bBought) return aBought - bBought;
+        return BigNum.compare(a.costBn, b.costBn);
+      });
+
+      container.innerHTML = '';
+
+      // Render optional custom boxes at the top if any exist
+      (state.uniqueWatchlist || []).forEach(item => {
+        const queued = queuedWatch[item.id];
+        const pMeta = WATCHLIST_PRIORITIES[item.priority] || WATCHLIST_PRIORITIES.high;
+        const costBn = BigNum.parse(item.costStr);
+        const row = document.createElement('div');
+        row.className = `rounded-xl p-2 border transition flex flex-wrap items-center justify-between gap-2 ${
+          queued
+            ? 'bg-slate-850/90 border-emerald-500/40 shadow-sm'
+            : 'bg-slate-950/70 border-purple-500/30 hover:border-purple-400/50'
+        }`;
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+            <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Custom</span>
+            <span class="text-xs font-bold text-white truncate">${escapeHtml(item.name)}</span>
+            ${queued ? '<span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Recommended</span>' : ''}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <input type="text" data-watch-cost="${item.id}" value="${escapeHtml(item.costStr)}" title="Edit cost (${BigNum.format(costBn)})" class="watch-cost-edit w-20 text-right font-mono text-[11px] font-bold bg-slate-900 border border-slate-700 focus:border-purple-500 rounded-lg px-2 py-1 text-purple-300 outline-none" />
+            <select data-watch-prio="${item.id}" class="watch-prio-edit text-[11px] bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-slate-200 outline-none">
+              <option value="high" ${item.priority === 'high' ? 'selected' : ''}>High</option>
+              <option value="milestone" ${item.priority === 'milestone' ? 'selected' : ''}>Milestone</option>
+              <option value="standard" ${item.priority === 'standard' ? 'selected' : ''}>Standard</option>
+            </select>
+            <button type="button" data-watch-del="${item.id}" title="Remove custom box" class="btn-watch-del px-2 py-1 rounded-lg bg-slate-900 hover:bg-rose-950/60 border border-slate-700 text-slate-400 hover:text-rose-300 text-[11px] font-bold transition">✕</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      if (visibleCards.length === 0 && customCount === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-800 bg-slate-950/40 px-3 py-4 text-center text-[11px] text-slate-500">
+            No Main Game cards match this filter. Try switching to <strong class="text-purple-300">All Unbought</strong> or clearing your search.
+          </div>
+        `;
+        return;
+      }
+
+      visibleCards.forEach(card => {
+        const isBought = Boolean(boughtArr[card.index]);
+        const queued = Boolean(queuedMainGame[card.index]);
+        const prio = getMainGameCardPriority(card);
+        const pMeta = WATCHLIST_PRIORITIES[prio] || WATCHLIST_PRIORITIES.standard;
+        const pctOfBudget = BigNum.gt(totalFries, BigNum.ZERO) ? BigNum.ratioPercent(card.costBn, totalFries) : 0;
+        const affordable = BigNum.gt(totalFries, BigNum.ZERO) && BigNum.lte(card.costBn, totalFries);
+        const pctLabel = BigNum.gt(totalFries, BigNum.ZERO)
+          ? (affordable ? `${pctOfBudget < 0.1 ? '<0.1' : pctOfBudget.toFixed(1)}%` : `${Math.round(Math.pow(10, Math.min(4, BigNum.log10(card.costBn) - BigNum.log10(totalFries))))}×`)
+          : '';
+
+        const row = document.createElement('div');
+        row.className = `rounded-xl px-2.5 py-2 border transition flex flex-wrap items-center justify-between gap-2 ${
+          isBought
+            ? 'bg-slate-950/35 border-slate-800/50 opacity-55'
+            : (queued
+              ? 'bg-slate-850/90 border-emerald-500/40 shadow-sm'
+              : (prio === 'skip'
+                ? 'bg-slate-950/45 border-slate-800/60 opacity-65'
+                : 'bg-slate-950/75 border-slate-800/90 hover:border-slate-700'))
+        }`;
+
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold ${isBought ? 'text-slate-400 line-through' : 'text-white'} truncate">${escapeHtml(card.name)}</span>
+              ${card.effect ? `<span class="text-[10px] text-slate-400 hidden sm:inline">${escapeHtml(card.effect)}</span>` : ''}
+              ${queued ? '<span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Queued</span>' : ''}
+              ${isBought ? '<span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">Bought</span>' : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="text-right min-w-[76px]">
+              <div class="font-mono text-[11px] font-bold ${affordable && !isBought ? 'text-purple-300' : 'text-slate-400'}">${BigNum.format(card.costBn)}</div>
+              ${!isBought && pctLabel ? `<div class="font-mono text-[9px] ${affordable ? (pctOfBudget <= state.uniqueCapPct ? 'text-emerald-400' : 'text-amber-400') : 'text-slate-500'}">${affordable ? pctLabel + ' Fries' : pctLabel + ' budget'}</div>` : ''}
+            </div>
+            ${!isBought ? `
+              <select data-mg-prio="${card.index}" class="mg-prio-select text-[10px] font-semibold bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-slate-200 outline-none">
+                <option value="milestone" ${prio === 'milestone' ? 'selected' : ''}>Milestone</option>
+                <option value="high" ${prio === 'high' ? 'selected' : ''}>High</option>
+                <option value="standard" ${prio === 'standard' ? 'selected' : ''}>Standard</option>
+                <option value="skip" ${prio === 'skip' ? 'selected' : ''}>Skip</option>
+              </select>
+            ` : ''}
+            <button
+              type="button"
+              data-mg-toggle="${card.index}"
+              title="${isBought ? 'Mark as unbought' : 'Mark as bought in-game'}"
+              class="btn-mg-toggle px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
+                isBought
+                  ? 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-400'
+                  : 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/30 text-emerald-300'
+              }"
+            >${isBought ? '↺' : '✓'}</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      // Bind Main Game catalog controls
+      container.querySelectorAll('.mg-prio-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const idx = parseInt(sel.getAttribute('data-mg-prio'), 10);
+          state.mainGamePriorities[idx] = e.target.value;
+          recalculateAndRender();
+        });
+      });
+
+      container.querySelectorAll('.btn-mg-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-mg-toggle'), 10);
+          const card = UNIQUE_MAIN_GAME_CATALOG[idx];
+          state.mainGameBought[idx] = state.mainGameBought[idx] ? 0 : 1;
+          state.levels['uniq_main_game'] = state.mainGameBought.filter(Boolean).length;
+          recalculateAndRender();
+          if (card) {
+            showToast(state.mainGameBought[idx] ? `Marked "${card.name}" bought` : `Restored "${card.name}" to unbought`, state.mainGameBought[idx] ? '✅' : '↺');
+          }
+        });
+      });
+
+      // Bind optional custom box controls
+      container.querySelectorAll('.watch-cost-edit').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const id = inp.getAttribute('data-watch-cost');
+          const item = state.uniqueWatchlist.find(w => w.id === id);
+          if (item) {
+            item.costStr = e.target.value.trim();
+            recalculateAndRender();
+          }
+        });
+      });
+
+      container.querySelectorAll('.watch-prio-edit').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const id = sel.getAttribute('data-watch-prio');
+          const item = state.uniqueWatchlist.find(w => w.id === id);
+          if (item) {
+            item.priority = e.target.value;
+            recalculateAndRender();
+          }
+        });
+      });
+
+      container.querySelectorAll('.btn-watch-del').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-watch-del');
+          state.uniqueWatchlist = state.uniqueWatchlist.filter(w => w.id !== id);
+          recalculateAndRender();
+        });
+      });
+    }
+
+    function renderCalibrationTable() {
+      const tbody = document.getElementById('calibrationTableBody');
+      tbody.innerHTML = '';
+
+      DEFAULT_UPGRADES.forEach(upg => {
+        const custom = state.customFormulas[upg.id] || {};
+        const baseVal = custom.baseCost || upg.baseCost;
+        const multVal = custom.costMult || upg.costMult;
+        const weightVal = custom.weightOverride || upg.weights[state.strategy];
+        const overrideVal = state.costOverrides[upg.id] || '';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 pr-3">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${upg.shop === 'unique' ? 'bg-purple-500/15 text-purple-300' : 'bg-amber-500/15 text-amber-300'}">
+              ${upg.shop === 'unique' ? 'Unique' : 'Corner'}
+            </span>
+          </td>
+          <td class="py-2 px-3 font-medium text-slate-200">${upg.name}</td>
+          <td class="py-2 px-3">
+            <input type="text" data-cal-id="${upg.id}" data-cal-field="baseCost" value="${baseVal}" class="cal-input w-20 font-mono text-xs bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-slate-200" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="number" step="0.01" data-cal-id="${upg.id}" data-cal-field="costMult" value="${multVal}" class="cal-input w-20 font-mono text-xs bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-slate-200" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="number" step="0.05" data-cal-id="${upg.id}" data-cal-field="weightOverride" value="${weightVal}" class="cal-input w-16 font-mono text-xs bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-slate-200" />
+          </td>
+          <td class="py-2 pl-3 text-right">
+            <input type="text" placeholder="Auto" data-cal-override="${upg.id}" value="${overrideVal}" class="cal-override-input w-24 text-right font-mono text-xs bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-amber-300" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('.cal-input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const id = inp.getAttribute('data-cal-id');
+          const field = inp.getAttribute('data-cal-field');
+          if (!state.customFormulas[id]) state.customFormulas[id] = {};
+          state.customFormulas[id][field] = field === 'baseCost' ? e.target.value.trim() : parseFloat(e.target.value);
+          recalculateAndRender();
+        });
+      });
+
+      tbody.querySelectorAll('.cal-override-input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const id = inp.getAttribute('data-cal-override');
+          const val = e.target.value.trim();
+          if (val) {
+            state.costOverrides[id] = val;
+          } else {
+            delete state.costOverrides[id];
+          }
+          recalculateAndRender();
+        });
+      });
+    }
+
+    function renderPlanResults(plan) {
+      const { totalFries, spentRegular, spentUnique, remaining, savedReason, steps } = plan;
+
+      document.getElementById('parsedFriesBadge').textContent = `${BigNum.format(totalFries)} Fries`;
+      const metaStrip = document.getElementById('saveMetaStrip');
+      if (metaStrip && state.saveMeta) {
+        const parts = [];
+        if (state.saveMeta.totalFries) parts.push(`Lifetime: ${state.saveMeta.totalFries}`);
+        if (typeof state.saveMeta.farmingPrestiges === 'number') parts.push(`${state.saveMeta.farmingPrestiges} Farm Prestiges`);
+        metaStrip.textContent = parts.join(' • ');
+      }
+
+      const pctReg = BigNum.ratioPercent(spentRegular, totalFries);
+      const pctUniq = BigNum.ratioPercent(spentUnique, totalFries);
+      const pctSav = Math.max(0, 100 - pctReg - pctUniq);
+
+      document.getElementById('barRegular').style.width = `${pctReg.toFixed(1)}%`;
+      document.getElementById('barUnique').style.width = `${pctUniq.toFixed(1)}%`;
+      document.getElementById('barSaved').style.width = `${pctSav.toFixed(1)}%`;
+
+      document.getElementById('pctRegular').textContent = `${pctReg.toFixed(1)}%`;
+      document.getElementById('amtRegular').textContent = BigNum.format(spentRegular);
+      const regCount = steps.filter(s => s.shop === 'regular').reduce((acc, s) => acc + s.count, 0);
+      document.getElementById('cntRegular').textContent = `${regCount} level${regCount === 1 ? '' : 's'} queued`;
+
+      document.getElementById('pctUnique').textContent = `${pctUniq.toFixed(1)}%`;
+      document.getElementById('amtUnique').textContent = BigNum.format(spentUnique);
+      const uniqCount = steps.filter(s => s.shop === 'unique').reduce((acc, s) => acc + s.count, 0);
+      document.getElementById('cntUnique').textContent = `${uniqCount} level${uniqCount === 1 ? '' : 's'} queued`;
+
+      document.getElementById('pctSaved').textContent = `${pctSav.toFixed(1)}%`;
+      document.getElementById('amtSaved').textContent = BigNum.format(remaining);
+      document.getElementById('savedReason').textContent = savedReason;
+
+      const totalLevels = regCount + uniqCount;
+      document.getElementById('totalStepsBadge').textContent = `${totalLevels} total level${totalLevels === 1 ? '' : 's'}`;
+
+      const adviceTag = document.getElementById('strategyAdviceTag');
+      adviceTag.textContent = state.strategy === 'farm'
+        ? `Farm Speed mode • Up to ${state.uniqueCapPct}% Unique, max Fry multipliers`
+        : `Balanced Push mode • Up to ${state.uniqueCapPct}% Unique + Ascension breakpoints`;
+
+      const listEl = document.getElementById('shoppingListContainer');
+      const applyBtn = document.getElementById('btnApplyPurchases');
+
+      if (steps.length === 0) {
+        applyBtn.disabled = true;
+        listEl.innerHTML = `
+          <div class="p-6 text-center text-xs text-slate-400">
+            No upgrades affordable within current budget or saving threshold. Increase Available Fries or adjust your levels.
+          </div>
+        `;
+        return;
+      }
+
+      applyBtn.disabled = false;
+      listEl.innerHTML = steps.map((step, idx) => {
+        const isUnique = step.shop === 'unique';
+        const isOneTime = step.isMainGame || step.isWatchlist;
+        const pillText = step.isMainGame ? 'Main Game' : (step.isWatchlist ? 'Custom' : (isUnique ? 'Unique' : 'Corner'));
+        const pillClass = isOneTime
+          ? 'bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40'
+          : (isUnique ? 'bg-purple-500/15 text-purple-300 border border-purple-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30');
+        const levelText = isOneTime
+          ? '<span class="text-emerald-400 font-bold">One-time</span>'
+          : `<span class="text-slate-400">Lv ${step.fromLevel} → <strong class="text-emerald-400">${step.toLevel}</strong> (+${step.count})</span>`;
+        return `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-slate-900/60 transition">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="font-mono text-[11px] font-bold text-slate-500 w-5 pt-0.5">#${idx + 1}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${pillClass}">
+                ${pillText}
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-200 truncate">${escapeHtml(step.name)}</div>
+                ${step.reason ? `<div class="text-[10px] text-slate-400 truncate">${escapeHtml(step.reason)}</div>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 font-mono text-xs">
+              ${levelText}
+              <span class="font-bold text-amber-300 min-w-[78px] text-right">${BigNum.format(step.cost)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function recalculateAndRender() {
+      saveState();
+      lastPlan = computeAllocationPlan();
+      renderPlanResults(lastPlan);
+      renderShopLists(lastPlan);
+      if (!document.getElementById('calibrationDrawer').classList.contains('hidden')) {
+        renderCalibrationTable();
+      }
+    }
+
+    function openCostOverrideModal(id) {
+      const upg = DEFAULT_UPGRADES.find(u => u.id === id);
+      if (!upg) return;
+      activeCostOverrideId = id;
+      document.getElementById('costOverrideTitle').textContent = `Override Next Cost — ${upg.name}`;
+      document.getElementById('costOverrideInput').value = state.costOverrides[id] || '';
+      document.getElementById('costOverrideModal').classList.remove('hidden');
+      document.getElementById('costOverrideInput').focus();
+    }
+
+    /**
+     * ============================================================================
+     * 7. EVENT LISTENERS & INITIALIZATION
+     * ============================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      const friesInput = document.getElementById('friesInput');
+      const uniqueCapSlider = document.getElementById('uniqueCapSlider');
+      const uniqueCapValue = document.getElementById('uniqueCapValue');
+      const saveForAscensionChk = document.getElementById('saveForAscensionChk');
+      const prioritizeAutoPlotChk = document.getElementById('prioritizeAutoPlotChk');
+
+      friesInput.value = state.availableFriesStr;
+      uniqueCapSlider.value = state.uniqueCapPct;
+      uniqueCapValue.textContent = `${state.uniqueCapPct}%`;
+      saveForAscensionChk.checked = state.saveForAscension;
+      prioritizeAutoPlotChk.checked = state.prioritizeAutoPlot;
+
+      renderStrategyButtons();
+      recalculateAndRender();
+
+      // Fries input
+      friesInput.addEventListener('input', (e) => {
+        state.availableFriesStr = e.target.value;
+        recalculateAndRender();
+      });
+
+      document.getElementById('btnMultiply10').addEventListener('click', () => {
+        const cur = BigNum.parse(state.availableFriesStr);
+        const next = BigNum.mul(cur, BigNum.fromNumber(10));
+        state.availableFriesStr = BigNum.format(next);
+        friesInput.value = state.availableFriesStr;
+        recalculateAndRender();
+        showToast(`Simulated ×10 Fries: ${state.availableFriesStr}`, '⚡');
+      });
+
+      document.getElementById('btnPreset2e19').addEventListener('click', () => {
+        state.availableFriesStr = '2.17e19';
+        friesInput.value = state.availableFriesStr;
+        recalculateAndRender();
+        showToast('Set Available Fries to 2.17e19', '🍟');
+      });
+
+      // Strategy buttons
+      document.querySelectorAll('.strategy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.strategy = btn.getAttribute('data-strategy');
+          renderStrategyButtons();
+          recalculateAndRender();
+        });
+      });
+
+      // Unique cap slider, Ascension breakpoint & Auto Plot priority checkboxes
+      uniqueCapSlider.addEventListener('input', (e) => {
+        state.uniqueCapPct = parseInt(e.target.value, 10);
+        uniqueCapValue.textContent = `${state.uniqueCapPct}%`;
+        recalculateAndRender();
+      });
+
+      saveForAscensionChk.addEventListener('change', (e) => {
+        state.saveForAscension = e.target.checked;
+        recalculateAndRender();
+      });
+
+      prioritizeAutoPlotChk.addEventListener('change', (e) => {
+        state.prioritizeAutoPlot = e.target.checked;
+        recalculateAndRender();
+      });
+
+      document.getElementById('btnRecalculate').addEventListener('click', () => {
+        recalculateAndRender();
+        showToast('Recalculated optimal Fry split', '✨');
+      });
+
+      // Apply Recommended Purchases (advances overrides, marks Main Game cards & custom boxes bought!)
+      document.getElementById('btnApplyPurchases').addEventListener('click', () => {
+        if (!lastPlan || lastPlan.steps.length === 0) return;
+        lastPlan.steps.forEach(step => {
+          if (step.isMainGame) {
+            state.mainGameBought[step.mgIndex] = 1;
+            state.levels['uniq_main_game'] = state.mainGameBought.filter(Boolean).length;
+            return;
+          }
+          if (step.isWatchlist) {
+            state.uniqueWatchlist = state.uniqueWatchlist.filter(w => w.id !== step.watchId);
+            return;
+          }
+          const upg = DEFAULT_UPGRADES.find(u => u.id === step.id);
+          if (upg && state.costOverrides[step.id]) {
+            const curOverride = BigNum.parse(state.costOverrides[step.id]);
+            if (BigNum.gt(curOverride, BigNum.ZERO)) {
+              const { costMult } = getEffectiveFormula(upg);
+              const scaledNext = BigNum.powScale(curOverride, costMult, step.count);
+              state.costOverrides[step.id] = BigNum.format(scaledNext);
+            }
+          }
+          state.levels[step.id] = step.toLevel;
+        });
+        state.availableFriesStr = BigNum.format(lastPlan.remaining);
+        friesInput.value = state.availableFriesStr;
+        recalculateAndRender();
+        showToast(`Applied ${lastPlan.steps.length} upgrade batches!`, '✅');
+      });
+
+      // Main Game Catalog Filter, Search & Collapsible Custom Box Toggle
+      document.querySelectorAll('.mg-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mainGameFilter = btn.getAttribute('data-mg-filter') || 'near';
+          renderUniqueWatchlist(lastPlan);
+          saveState();
+        });
+      });
+
+      const mgSearchInput = document.getElementById('mgSearchInput');
+      if (mgSearchInput) {
+        mgSearchInput.addEventListener('input', (e) => {
+          state.mainGameSearch = e.target.value;
+          renderUniqueWatchlist(lastPlan);
+        });
+      }
+
+      const btnToggleCustomWatch = document.getElementById('btnToggleCustomWatch');
+      if (btnToggleCustomWatch) {
+        btnToggleCustomWatch.addEventListener('click', () => {
+          const wrap = document.getElementById('customWatchFormWrap');
+          wrap.classList.toggle('hidden');
+          if (!wrap.classList.contains('hidden')) document.getElementById('watchNameInput').focus();
+        });
+      }
+
+      // Custom Unique Main Game Watchlist Quick-Add Handler
+      const addWatchlistFromInputs = () => {
+        const nameEl = document.getElementById('watchNameInput');
+        const costEl = document.getElementById('watchCostInput');
+        const prioEl = document.getElementById('watchPrioritySelect');
+        const name = nameEl.value.trim();
+        const costStr = costEl.value.trim();
+        const parsedCost = BigNum.parse(costStr);
+
+        if (!name) {
+          showToast('Enter a Main Game box name first', 'ℹ️');
+          nameEl.focus();
+          return;
+        }
+        if (!BigNum.gt(parsedCost, BigNum.ZERO)) {
+          showToast('Enter a valid Fry cost (e.g. 5e18)', '⚠️');
+          costEl.focus();
+          return;
+        }
+
+        state.uniqueWatchlist.push({
+          id: `watch_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+          name,
+          costStr: BigNum.format(parsedCost),
+          priority: prioEl.value || 'high'
+        });
+        nameEl.value = '';
+        costEl.value = '';
+        recalculateAndRender();
+        showToast(`Added "${name}" (${BigNum.format(parsedCost)}) to Watchlist`, '🎯');
+      };
+
+      document.getElementById('btnAddWatchlistItem').addEventListener('click', addWatchlistFromInputs);
+      ['watchNameInput', 'watchCostInput'].forEach(elId => {
+        document.getElementById(elId).addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addWatchlistFromInputs();
+          }
+        });
+      });
+
+      // Calibration drawer
+      document.getElementById('btnToggleCalibration').addEventListener('click', () => {
+        const drawer = document.getElementById('calibrationDrawer');
+        drawer.classList.toggle('hidden');
+        if (!drawer.classList.contains('hidden')) renderCalibrationTable();
+      });
+      document.getElementById('btnCloseCalibration').addEventListener('click', () => {
+        document.getElementById('calibrationDrawer').classList.add('hidden');
+      });
+
+      // Inline Cost Override Modal
+      const closeCostModal = () => {
+        document.getElementById('costOverrideModal').classList.add('hidden');
+        activeCostOverrideId = null;
+      };
+      document.getElementById('btnCloseCostModal').addEventListener('click', closeCostModal);
+      document.getElementById('btnClearCostOverride').addEventListener('click', () => {
+        if (activeCostOverrideId) {
+          delete state.costOverrides[activeCostOverrideId];
+          recalculateAndRender();
+          showToast('Reverted to formula cost', '🔄');
+        }
+        closeCostModal();
+      });
+      document.getElementById('btnSaveCostOverride').addEventListener('click', () => {
+        if (activeCostOverrideId) {
+          const val = document.getElementById('costOverrideInput').value.trim();
+          if (val) {
+            state.costOverrides[activeCostOverrideId] = val;
+            showToast(`Overrode next cost to ${val}`, '✏️');
+          } else {
+            delete state.costOverrides[activeCostOverrideId];
+          }
+          recalculateAndRender();
+        }
+        closeCostModal();
+      });
+
+      // Zero All Levels & Reset Defaults
+      document.getElementById('btnZeroLevels').addEventListener('click', () => {
+        DEFAULT_UPGRADES.forEach(u => { state.levels[u.id] = 0; });
+        state.mainGameBought = new Array(133).fill(0);
+        state.costOverrides = {};
+        recalculateAndRender();
+        showToast('All upgrade levels & Main Game cards set to 0', '🧹');
+      });
+
+      document.getElementById('btnResetDefaults').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        loadState();
+        friesInput.value = state.availableFriesStr;
+        uniqueCapSlider.value = state.uniqueCapPct;
+        uniqueCapValue.textContent = `${state.uniqueCapPct}%`;
+        saveForAscensionChk.checked = state.saveForAscension;
+        prioritizeAutoPlotChk.checked = state.prioritizeAutoPlot;
+        renderStrategyButtons();
+        recalculateAndRender();
+        showToast('Reset to current save defaults', '🔄');
+      });
+
+      // Profile JSON Export / Import
+      const jsonModal = document.getElementById('jsonModal');
+      document.getElementById('btnExportProfile').addEventListener('click', () => {
+        document.getElementById('jsonModalTitle').textContent = 'Export Calculator Profile (JSON)';
+        document.getElementById('jsonModalDesc').textContent = 'Copy this JSON backup of your levels, overrides, and strategy settings.';
+        document.getElementById('jsonModalText').value = JSON.stringify(state, null, 2);
+        document.getElementById('btnConfirmImport').classList.add('hidden');
+        jsonModal.classList.remove('hidden');
+      });
+      document.getElementById('btnImportProfile').addEventListener('click', () => {
+        document.getElementById('jsonModalTitle').textContent = 'Import Calculator Profile (JSON)';
+        document.getElementById('jsonModalDesc').textContent = 'Paste an exported calculator JSON backup below and click Load Profile.';
+        document.getElementById('jsonModalText').value = '';
+        document.getElementById('btnConfirmImport').classList.remove('hidden');
+        jsonModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseJsonModal').addEventListener('click', () => jsonModal.classList.add('hidden'));
+      document.getElementById('btnCopyJson').addEventListener('click', () => {
+        const ta = document.getElementById('jsonModalText');
+        ta.select();
+        document.execCommand('copy');
+        showToast('Copied JSON to clipboard!', '📋');
+      });
+      document.getElementById('btnConfirmImport').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(document.getElementById('jsonModalText').value);
+          state = { ...state, ...parsed };
+          friesInput.value = state.availableFriesStr;
+          uniqueCapSlider.value = state.uniqueCapPct;
+          uniqueCapValue.textContent = `${state.uniqueCapPct}%`;
+          saveForAscensionChk.checked = state.saveForAscension;
+          prioritizeAutoPlotChk.checked = state.prioritizeAutoPlot !== false;
+          renderStrategyButtons();
+          recalculateAndRender();
+          jsonModal.classList.add('hidden');
+          showToast('Profile imported successfully!', '✅');
+        } catch (err) {
+          showToast('Invalid JSON format', '⚠️');
+        }
+      });
+
+      // ========================================================================
+      // UPGRADED SAVE FILE IMPORTER (FileReader.readAsArrayBuffer)
+      // ========================================================================
+      const saveModal = document.getElementById('saveImportModal');
+      const saveDropZone = document.getElementById('saveDropZone');
+      const saveFileInput = document.getElementById('saveFileInput');
+      const savePasteInput = document.getElementById('savePasteInput');
+
+      document.getElementById('btnOpenSaveModal').addEventListener('click', () => {
+        saveModal.classList.remove('hidden');
+      });
+      const closeSaveModal = () => saveModal.classList.add('hidden');
+      document.getElementById('btnCloseSaveModal').addEventListener('click', closeSaveModal);
+      document.getElementById('btnCancelSaveImport').addEventListener('click', closeSaveModal);
+
+      document.getElementById('btnCopySavePath').addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = '%APPDATA%\\..\\LocalLow\\Oni Gaming\\Farmer Against Potatoes Idle';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Windows save path copied!', '📋');
+      });
+
+      const handleUploadedFile = (file) => {
+        if (!file) return;
+        document.getElementById('saveFileNameLabel').textContent = `Selected: ${file.name} (${file.size.toLocaleString()} bytes)`;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          const arrayBuffer = ev.target.result;
+          const uint8View = new Uint8Array(arrayBuffer);
+          await processSaveBytesOrText(uint8View, file.name);
+        };
+        reader.onerror = () => {
+          showToast(`Failed to read file: ${reader.error?.message || 'Unknown I/O error'}`, '⚠️');
+        };
+        // Read raw ArrayBuffer instead of readAsText() so GZip/Zlib/binary headers stay intact
+        reader.readAsArrayBuffer(file);
+      };
+
+      saveDropZone.addEventListener('click', () => saveFileInput.click());
+      saveFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleUploadedFile(e.target.files[0]);
+        }
+      });
+
+      saveDropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        saveDropZone.classList.add('border-amber-500', 'bg-amber-500/5');
+      });
+      saveDropZone.addEventListener('dragleave', () => {
+        saveDropZone.classList.remove('border-amber-500', 'bg-amber-500/5');
+      });
+      saveDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        saveDropZone.classList.remove('border-amber-500', 'bg-amber-500/5');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleUploadedFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Helper: Apply a decoded save session with smart override preservation + live bonus extraction
+      const applyParsedSaveSession = (session, closeAfter = true) => {
+        if (!session) return { updatedCount: 0, preservedOverrides: 0, scaledOverrides: 0 };
+        const { rootObj, scan, mapping } = session;
+
+        const availObj = scan.fryCandidates.find(c => c.path === mapping.availFryPath);
+        if (availObj) {
+          state.availableFriesStr = BigNum.format(availObj.bn);
+          friesInput.value = state.availableFriesStr;
+        }
+
+        const totalObj = scan.fryCandidates.find(c => c.path === mapping.totalFryPath);
+        if (totalObj) {
+          state.saveMeta.totalFries = BigNum.format(totalObj.bn);
+        }
+        if (rootObj && typeof rootObj.FarmingPrestigeDone === 'number') {
+          state.saveMeta.farmingPrestiges = rootObj.FarmingPrestigeDone;
+        }
+        // Sync all 133 individual Unique Main Game card flags 1:1 from fapi-save.txt!
+        if (rootObj && Array.isArray(rootObj.FarmingShopUniqueMainGame) && rootObj.FarmingShopUniqueMainGame.length >= 133) {
+          state.mainGameBought = rootObj.FarmingShopUniqueMainGame.slice(0, 133).map(v => v ? 1 : 0);
+        }
+
+        let updatedCount = 0;
+        let preservedOverrides = 0;
+        let scaledOverrides = 0;
+
+        DEFAULT_UPGRADES.forEach(upg => {
+          // Pull live multiplier bonus from save if present
+          if (upg.bonusKey && rootObj && rootObj[upg.bonusKey] !== undefined) {
+            const bonusBn = tryParseBigNumValue(rootObj[upg.bonusKey]);
+            if (bonusBn && BigNum.gt(bonusBn, BigNum.ZERO)) {
+              state.liveBonuses[upg.id] = BigNum.formatMultiplier(bonusBn);
+            }
+          }
+
+          const srcPath = upg.shop === 'unique' ? mapping.uniqSourcePath : mapping.regSourcePath;
+          const src = scan.upgradeSources.find(s => s.path === srcPath);
+          const chosenKey = mapping.upgradeKeyMap[upg.id];
+          if (src && chosenKey) {
+            const entry = src.entries.find(e => e.key === chosenKey);
+            if (entry && typeof entry.level === 'number') {
+              const prevLvl = state.levels[upg.id] || 0;
+              let newLvl = Math.max(0, entry.level);
+              if (upg.maxLevel !== null) newLvl = Math.min(upg.maxLevel, newLvl);
+
+              // Smart override preservation: keep unchanged overrides, scale forward if level rose
+              if (state.costOverrides[upg.id]) {
+                if (newLvl === prevLvl) {
+                  preservedOverrides++;
+                } else if (newLvl > prevLvl) {
+                  const curOverride = BigNum.parse(state.costOverrides[upg.id]);
+                  if (BigNum.gt(curOverride, BigNum.ZERO)) {
+                    const { costMult } = getEffectiveFormula(upg);
+                    state.costOverrides[upg.id] = BigNum.format(BigNum.powScale(curOverride, costMult, newLvl - prevLvl));
+                    scaledOverrides++;
+                  }
+                } else {
+                  delete state.costOverrides[upg.id];
+                }
+              }
+
+              state.levels[upg.id] = newLvl;
+              updatedCount++;
+            }
+          }
+        });
+
+        state.savedFieldMapping = JSON.parse(JSON.stringify(mapping));
+        recalculateAndRender();
+        if (closeAfter) closeSaveModal();
+        return { updatedCount, preservedOverrides, scaledOverrides };
+      };
+
+      // 1-Click Clipboard Paste for FAPI's in-game "copysave" code
+      document.getElementById('btnPasteClipboard').addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.readText) {
+            showToast('Clipboard read blocked by browser — paste manually with Ctrl+V', 'ℹ️');
+            savePasteInput.focus();
+            return;
+          }
+          const clipText = (await navigator.clipboard.readText()).trim();
+          if (!clipText) {
+            showToast('Clipboard is empty — type "copysave" in FAPI first', 'ℹ️');
+            return;
+          }
+          savePasteInput.value = clipText;
+          await processSaveBytesOrText(clipText, 'clipboard (copysave)');
+        } catch (err) {
+          showToast('Clipboard permission denied — press Ctrl+V in the box instead', '⚠️');
+          savePasteInput.focus();
+        }
+      });
+
+      document.getElementById('btnParseSaveText').addEventListener('click', async () => {
+        const txt = savePasteInput.value.trim();
+        if (!txt) {
+          showToast('Paste a save string first', 'ℹ️');
+          return;
+        }
+        await processSaveBytesOrText(txt, 'pasted save string');
+      });
+
+      // Chrome/Edge File System Access API: Pin fapi-save.txt for 1-Click Refresh
+      const btnPinSaveFile = document.getElementById('btnPinSaveFile');
+      const btnQuickRefreshSave = document.getElementById('btnQuickRefreshSave');
+      if (typeof window.showOpenFilePicker === 'function') {
+        btnPinSaveFile.classList.remove('hidden');
+
+        btnPinSaveFile.addEventListener('click', async () => {
+          try {
+            const [handle] = await window.showOpenFilePicker({
+              multiple: false,
+              types: [{ description: 'FAPI Save File', accept: { 'text/plain': ['.txt'] } }]
+            });
+            pinnedSaveFileHandle = handle;
+            document.getElementById('btnPinSaveLabel').textContent = `Pinned: ${handle.name} (1-Click Refresh active)`;
+            btnQuickRefreshSave.classList.remove('hidden');
+            const file = await handle.getFile();
+            document.getElementById('saveFileNameLabel').textContent = `Pinned: ${file.name} (${file.size.toLocaleString()} bytes)`;
+            const buf = await file.arrayBuffer();
+            await processSaveBytesOrText(new Uint8Array(buf), file.name);
+            showToast(`Pinned ${file.name} — use "Refresh Save" in the header anytime!`, '📌');
+          } catch (err) {
+            if (err && err.name !== 'AbortError') {
+              showToast(`Could not pin file: ${err.message}`, '⚠️');
+            }
+          }
+        });
+
+        btnQuickRefreshSave.addEventListener('click', async () => {
+          if (!pinnedSaveFileHandle) return;
+          try {
+            const file = await pinnedSaveFileHandle.getFile();
+            const buf = await file.arrayBuffer();
+            const rawBytes = new Uint8Array(buf);
+            const { rootObj, formatSummary } = await decodeSaveBytesPipeline(rawBytes);
+            const scan = scanSaveObject(rootObj);
+            const mapping = autoSelectSaveMappings(scan, state.savedFieldMapping);
+            const res = applyParsedSaveSession({ rootObj, scan, mapping, formatSummary }, false);
+            showToast(`Refreshed ${file.name}: ${res.updatedCount} upgrades & ${state.availableFriesStr} Fries!`, '🔄');
+          } catch (err) {
+            showToast(`Refresh failed: ${err.message}`, '⚠️');
+          }
+        });
+      }
+
+      document.getElementById('btnToggleRawInspector').addEventListener('click', () => {
+        const body = document.getElementById('rawInspectorBody');
+        const chev = document.getElementById('rawInspectorChevron');
+        body.classList.toggle('hidden');
+        chev.textContent = body.classList.contains('hidden') ? 'Show ▼' : 'Hide ▲';
+      });
+
+      document.getElementById('btnApplySaveImport').addEventListener('click', () => {
+        if (!saveImportSession) return;
+        const { updatedCount, preservedOverrides, scaledOverrides } = applyParsedSaveSession(saveImportSession, true);
+        const note = (preservedOverrides + scaledOverrides > 0)
+          ? ` (${preservedOverrides} overrides kept, ${scaledOverrides} scaled)`
+          : '';
+        showToast(`Imported save: ${updatedCount} upgrades & ${state.availableFriesStr} Fries${note}!`, '✅');
+      });
+    });
+  </script>
+</body>
+</html>
